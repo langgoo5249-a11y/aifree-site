@@ -512,6 +512,15 @@
   @media (max-width:600px){ .brand-bot{width:44px} .brand-bot .face{width:36px;height:36px;font-size:14px} }
   .stage>svg,.stage .coin,.stage .spark{display:none !important}
   .hero{position:relative}
+
+  .logo-hero{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-content:center;padding:18px;z-index:3}
+  .logo-hero-item{background:rgba(255,255,255,.94);border-radius:24px;padding:16px 6px 12px;text-align:center;
+    box-shadow:0 16px 30px rgba(20,10,70,.28);animation:logobob 2.6s ease-in-out infinite}
+  .logo-hero-item img{width:52px;height:52px;display:block;margin:0 auto}
+  .logo-hero-item span{display:block;margin-top:8px;font-size:12px;font-weight:900;color:#2b2140}
+  @keyframes logobob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+  @media (max-width:600px){ .logo-hero{gap:7px;padding:6px} .logo-hero-item{border-radius:16px;padding:9px 2px 7px}
+    .logo-hero-item img{width:30px;height:30px} .logo-hero-item span{font-size:9px;margin-top:4px} }
 </style>
 </head>
 <body>
@@ -571,36 +580,7 @@
       <p class="preview-note">当前为<b>预览版</b>，用于确认页面结构与内容方向；正式域名确定后上线。</p>
     </div>
     <div class="stage"><div class="bot-bubble" id="botBubble">点我试试！</div>
-      <div class="stage-base"></div><div class="mascot-hero"><svg class="mascot-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小团子吉祥物">
-<style>
-.ms-body{animation:msbob 1.1s ease-in-out infinite;transform-origin:120px 205px}
-.ms-arm-r{animation:mswave 1.4s ease-in-out infinite;transform-origin:182px 140px}
-.ms-arm-l{animation:msswing 1.1s ease-in-out infinite;transform-origin:58px 140px}
-.ms-eye{animation:msblink 3.6s infinite;transform-box:fill-box;transform-origin:center}
-.ms-mouth{animation:msmouth 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.ms-foot-l{animation:msstep 1.1s ease-in-out infinite;transform-origin:94px 218px}
-.ms-foot-r{animation:msstep 1.1s ease-in-out infinite reverse;transform-origin:146px 218px}
-@keyframes msbob{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-10px) scale(.98,1.03)}65%{transform:translateY(3px) scale(1.03,.96)}}
-@keyframes mswave{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-36deg)}}
-@keyframes msswing{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-14deg)}}
-@keyframes msblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes msmouth{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-@keyframes msstep{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg) translateY(-6px)}}
-</style>
-<g class="ms-body">
- <g class="ms-foot-l"><ellipse cx="94" cy="220" rx="24" ry="12" fill="#ffb3cc"/></g>
- <g class="ms-foot-r"><ellipse cx="146" cy="220" rx="24" ry="12" fill="#ffb3cc"/></g>
- <g class="ms-arm-l"><ellipse cx="44" cy="158" rx="15" ry="26" fill="#ffd9e8" transform="rotate(24 44 158)"/></g>
- <path d="M120 28 C176 28 202 76 202 130 C202 184 168 216 120 216 C72 216 38 184 38 130 C38 76 64 28 120 28Z" fill="#ffeef5"/>
- <ellipse cx="90" cy="66" rx="30" ry="16" fill="#fff" opacity=".9" transform="rotate(-18 90 66)"/>
- <g class="ms-arm-r"><ellipse cx="196" cy="128" rx="15" ry="27" fill="#ffd9e8" transform="rotate(-32 196 128)"/></g>
- <g class="ms-eye"><circle cx="94" cy="112" r="10" fill="#3a2430"/><circle cx="97.5" cy="108" r="3.5" fill="#fff"/></g>
- <g class="ms-eye"><circle cx="146" cy="112" r="10" fill="#3a2430"/><circle cx="149.5" cy="108" r="3.5" fill="#fff"/></g>
- <ellipse cx="72" cy="134" rx="12" ry="7" fill="#ffb3cc"/><ellipse cx="168" cy="134" rx="12" ry="7" fill="#ffb3cc"/>
- <g class="ms-mouth"><path d="M108 132 Q120 146 132 132" stroke="#3a2430" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-</g></svg>
-</div>
-      <svg class="spark" style="left:6%;top:6%" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffe066"/></svg>
+      <div class="stage-base"></div><div class="logo-hero"><div class="logo-hero-item" style="animation-delay:0.0s"><img src="/logos/deepseek.svg" alt="DeepSeek标志"><span>DeepSeek</span></div><div class="logo-hero-item" style="animation-delay:0.22s"><img src="/logos/doubao.svg" alt="豆包标志"><span>豆包</span></div><div class="logo-hero-item" style="animation-delay:0.44s"><img src="/logos/kimi.svg" alt="Kimi标志"><span>Kimi</span></div><div class="logo-hero-item" style="animation-delay:0.66s"><img src="/logos/qwen.svg" alt="通义千问标志"><span>通义千问</span></div><div class="logo-hero-item" style="animation-delay:0.88s"><img src="/logos/wenxin.svg" alt="文心一言标志"><span>文心一言</span></div><div class="logo-hero-item" style="animation-delay:1.1s"><img src="/logos/chatgpt.svg" alt="ChatGPT标志"><span>ChatGPT</span></div><div class="logo-hero-item" style="animation-delay:1.32s"><img src="/logos/claude.svg" alt="Claude标志"><span>Claude</span></div><div class="logo-hero-item" style="animation-delay:1.54s"><img src="/logos/gemini.svg" alt="Gemini标志"><span>Gemini</span></div></div><svg class="spark" style="left:6%;top:6%" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffe066"/></svg>
       <svg class="spark" style="right:8%;top:2%;animation-delay:.8s" width="18" height="18" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffd34d"/></svg>
       <svg class="spark" style="right:22%;top:44%;animation-delay:1.5s" width="15" height="15" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#a5f3e0"/></svg>
       <svg class="bot-mini bot-orange" viewBox="0 0 200 200" aria-hidden="true">

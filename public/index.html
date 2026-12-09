@@ -367,6 +367,41 @@
     #wheelRotor,.heat-bar i{transition:none}
     *{transition-duration:.01ms !important}
   }
+
+  /* 移动端全面优化（2026-12-09） */
+  html,body{overflow-x:hidden}
+  img,svg{max-width:100%}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  @media (max-width:1080px){ .burger{margin-left:0} }
+  @media (max-width:600px){
+    .wrap{padding:0 14px}
+    .nav{gap:8px;padding:8px 0;flex-wrap:nowrap}
+    .logo{font-size:1rem;gap:6px}.logo-mark{width:32px;height:32px}
+    .logo small{display:none}
+    .account-pill{padding:7px 12px;font-size:.82rem}
+    .coin-pill{padding:5px 10px 5px 6px;font-size:.82rem}
+    .burger{width:42px;height:42px}
+    .mobile-menu a{min-height:50px;padding:13px 4px}
+    .hero h1{font-size:1.72rem;padding-right:96px}
+    .hero .lead{font-size:.95rem}
+    .hero-cta .btn{flex:1 1 100%;min-height:50px}
+    .stage{width:124px;height:140px;top:22px}
+    .bot-main{width:96px;left:16px}
+    .bot-bubble{font-size:11px;padding:5px 10px;top:-14px;left:auto;right:0;transform:rotate(-2deg)}
+    @keyframes bubblebob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+    h2{font-size:1.42rem}
+    .sec-sub{font-size:.92rem}
+    table{min-width:560px;font-size:.86rem}
+    .btn,.gbtn,button{min-height:44px}
+    input,select{font-size:16px} /* 防 iOS 聚焦自动缩放 */
+    footer .cols{gap:16px}
+  }
+  @media (max-width:380px){
+    .account-pill svg{display:none}
+    .hero h1{padding-right:84px;font-size:1.55rem}
+    .stage{width:108px}
+    .bot-main{width:84px;left:12px}
+  }
 </style>
 </head>
 <body>
@@ -391,6 +426,7 @@
     </div>
     <nav class="mobile-menu" id="mobileMenu" aria-label="移动端导航">
       <a href="#top">首页 <small>回到顶部</small></a>
+      <a href="#rank">热门领取榜 <small>大家都在领什么</small></a>
       <a href="#free">免费领算力 <small>12 家平台</small></a>
       <a href="#buy">便宜买会员 <small>价格对比</small></a>
       <a href="#api">API专区 <small>开发者必看</small></a>
@@ -399,7 +435,8 @@
       <a href="#tasks">金币任务 <small>打卡 · 农场 · 转盘</small></a>
       <a href="#events">活动专区 <small>本月活动</small></a>
       <a href="#tools">工具推荐 <small>写作 · 视频 · 代码</small></a>
-      <a href="#rank">热门领取榜 <small>排行榜</small></a>
+      <a href="/api.html">API 目录 <small>平台一站看清</small></a>
+      <a href="/account.html">个人中心 <small>金币与打卡</small></a>
       <a href="#faq">常见问题 <small>FAQ</small></a>
     </nav>
   </div>

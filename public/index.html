@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI算力站 — 免费领算力 · 预览版</title>
+<style>
+  :root{
+    --bg:#eef3ff; --surface:#ffffff; --surface2:#e8eefc; --ink:#182642; --muted:#5a6a8a; --line:#d7e0f5;
+    --teal:#0aa37e; --teal-d:#07795d; --coral:#ff6a3d; --violet:#7c5cff; --amber:#ffb020; --amber-ink:#8a5a00;
+    --pink:#ff5d8f; --sky:#2ea8ff; --gold:#f5b921;
+    --chip:#e2f6ef; --chip-ink:#07795d;
+    --shadow:0 10px 30px rgba(38,64,160,.12);
+    --shadow-lg:0 18px 44px rgba(38,64,160,.20);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1327; --surface:#16203c; --surface2:#1e2a4d; --ink:#e9eefc; --muted:#9fb0d4; --line:#2a3a63;
+      --teal:#2fd3a7; --teal-d:#2fd3a7; --chip:#0f3a30; --chip-ink:#7fe3c8;
+      --shadow:0 10px 30px rgba(0,0,0,.4); --shadow-lg:0 18px 44px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  a{color:var(--teal-d);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+  /* Nav */
+  header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap;position:relative}
+  .logo{font-weight:900;font-size:1.18rem;color:var(--ink);display:flex;align-items:center;gap:9px;flex:none}
+  .logo:hover{text-decoration:none}
+  .logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--teal));color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:900;flex:none;box-shadow:0 6px 16px rgba(124,92,255,.4)}
+  .logo small{font-weight:700;font-size:.72rem;color:var(--violet);border:1.5px solid var(--violet);border-radius:99px;padding:1px 9px}
+  .nav nav.main-nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto;align-items:center}
+  .nav-item{position:relative}
+  .nav-item>a,.nav-item>button{color:var(--ink);font-size:.9rem;font-weight:700;padding:8px 10px;border-radius:99px;min-height:38px;display:inline-flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .nav-item>a:hover,.nav-item>button:hover{background:var(--surface2);text-decoration:none}
+  .nav-item .caret{font-size:.65rem;opacity:.6}
+  .dropdown{position:absolute;top:calc(100% + 6px);left:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:8px;min-width:190px;display:none;z-index:50}
+  .dropdown a{display:flex;flex-direction:column;padding:9px 12px;border-radius:10px;color:var(--ink);font-size:.9rem;font-weight:700}
+  .dropdown a small{font-weight:500;color:var(--muted);font-size:.78rem}
+  .dropdown a:hover{background:var(--surface2);text-decoration:none}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+  .coin-pill{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#ffd34d,var(--amber));color:#5c3a00;font-weight:900;font-size:.9rem;border-radius:99px;padding:6px 14px 6px 8px;box-shadow:0 6px 16px rgba(255,176,32,.4);flex:none}
+  .burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;place-items:center;flex:none}
+  .burger svg{display:block}
+  .mobile-menu{display:none;border-top:1px solid var(--line);padding:10px 0 16px}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:12px 6px;font-weight:800;color:var(--ink);border-bottom:1px dashed var(--line);font-size:1rem}
+  .mobile-menu a small{color:var(--muted);font-weight:600;font-size:.8rem}
+  .mobile-menu a:hover{text-decoration:none;color:var(--violet)}
+  .coin-ic{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe98a,#f5b921 70%);border:2px solid #d99a06;display:grid;place-items:center;font-size:.68rem;color:#8a5a00;flex:none}
+  /* Hero */
+  .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(118deg,#5b3df0 0%,#7c5cff 30%,#2ea8ff 68%,#0aa37e 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 85% 8%,rgba(255,255,255,.28),transparent 65%),radial-gradient(480px 320px at 6% 96%,rgba(255,176,32,.30),transparent 65%)}
+  #coinRain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .coin{position:absolute;top:-40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffefa8,#f5b921 68%,#d99a06);border:2px solid rgba(217,154,6,.85);display:grid;place-items:center;color:#8a5a00;font-weight:900;animation-name:coinfall;animation-timing-function:linear;animation-iteration-count:infinite;opacity:.92}
+  @keyframes coinfall{0%{transform:translate3d(0,-6vh,0) rotate(0deg)}50%{transform:translate3d(14px,52vh,0) rotate(200deg)}100%{transform:translate3d(-8px,108vh,0) rotate(380deg)}}
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:10px;align-items:center;padding:54px 0 40px}
+  .hero h1{font-size:clamp(2.05rem,5.2vw,3.25rem);line-height:1.22;margin:0 0 16px;font-weight:900;letter-spacing:.01em;text-shadow:0 3px 18px rgba(30,10,90,.25)}
+  .hero h1 .hl{color:#ffe066;text-decoration:underline;text-decoration-color:rgba(255,224,102,.55);text-decoration-thickness:6px;text-underline-offset:6px}
+  .hero p.lead{color:rgba(255,255,255,.88);font-size:1.07rem;margin:0 0 26px;max-width:600px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:13px 26px;font-weight:800;font-size:1rem;min-height:52px;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn-gold{background:linear-gradient(135deg,#ffd34d,var(--amber));color:#5c3a00;box-shadow:0 10px 24px rgba(255,176,32,.45)}
+  .btn-gold:hover{box-shadow:0 14px 30px rgba(255,176,32,.55)}
+  .btn-glass{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+  .btn-glass:hover{background:rgba(255,255,255,.24)}
+  .hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+  .hp{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:15px 17px;backdrop-filter:blur(4px)}
+  .hp b{display:block;font-size:1.02rem;margin-bottom:3px}
+  .hp span{color:rgba(255,255,255,.82);font-size:.87rem}
+  .preview-note{margin-top:18px;font-size:.85rem;color:rgba(255,255,255,.75)}
+  .preview-note b{color:#ffe066}
+  /* Mascot stage */
+  .stage{position:relative;height:340px}
+  .bot{position:absolute;filter:drop-shadow(0 16px 22px rgba(20,10,70,.35));animation:floaty 4.6s ease-in-out infinite}
+  .bot .eye{transform-origin:center;animation:blink 4.2s infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+  .bot-main{width:210px;left:50%;margin-left:-105px;top:26px;z-index:3}
+  .bot-teal{width:118px;left:2%;top:168px;animation-delay:.7s;z-index:2}
+  .bot-pink{width:104px;right:1%;top:180px;animation-delay:1.3s;z-index:2}
+  .spark{position:absolute;color:#ffe066;animation:twinkle 2.6s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+  .stage-base{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:270px;height:44px;border-radius:50%;background:rgba(10,20,80,.28);filter:blur(6px)}
+  /* Marquee */
+  .marquee{background:#182642;color:#ffe9a8;overflow:hidden;padding:10px 0;border-block:3px solid var(--amber)}
+  @media (prefers-color-scheme: dark){.marquee{background:#0a0f22}}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 30s linear infinite;font-weight:700;font-size:.93rem;white-space:nowrap}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+  .marquee-track span{padding:0 14px}
+  .marquee-track i{color:var(--amber);font-style:normal}
+  /* Sections */
+  section{padding:52px 0 8px}
+  h2{font-size:clamp(1.5rem,3.4vw,1.9rem);margin:0 0 8px;line-height:1.3;font-weight:900}
+  h2 .grad{background:linear-gradient(92deg,var(--violet),var(--sky) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sec-sub{color:var(--muted);margin:0 0 24px;max-width:700px}
+  /* Four things */
+  .four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .fcard{position:relative;overflow:hidden;border-radius:26px;padding:24px 20px 22px;color:#fff;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease}
+  .fcard:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:var(--shadow-lg)}
+  .fcard::after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .fcard.c1{background:linear-gradient(150deg,#12b981,#0aa37e 55%,#07795d)}
+  .fcard.c2{background:linear-gradient(150deg,#ffb020,#ff8a3d 60%,#ff6a3d)}
+  .fcard.c3{background:linear-gradient(150deg,#9a7bff,#7c5cff 55%,#5b3df0)}
+  .fcard.c4{background:linear-gradient(150deg,#ff7ba9,#ff5d8f 55%,#e83e77)}
+  .fcard .ic{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;margin-bottom:14px;position:relative;z-index:1}
+  .fcard:hover .ic svg{animation:wiggle .5s ease}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.08)}60%{transform:rotate(9deg)}}
+  .fcard .num{position:absolute;right:16px;bottom:8px;font-size:2.6rem;font-weight:900;color:rgba(255,255,255,.22);line-height:1}
+  .fcard h3{margin:0 0 7px;font-size:1.22rem;position:relative;z-index:1}
+  .fcard p{margin:0;color:rgba(255,255,255,.88);font-size:.92rem;position:relative;z-index:1}
+  .fcard a{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:800;font-size:.93rem;color:#fff;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.45);padding:8px 16px;border-radius:99px;min-height:40px;position:relative;z-index:1}
+  .fcard a:hover{background:rgba(255,255,255,.34);text-decoration:none}
+  /* Directory */
+  .dir{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .dcard{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:0 20px 20px;display:flex;flex-direction:column;box-shadow:var(--shadow);overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
+  .dcard:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg)}
+  .dband{height:8px;margin:0 -20px 16px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 45%,#fff))}
+  .dhead{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+  .avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:1.08rem;flex:none;background:var(--acc);box-shadow:0 6px 14px color-mix(in srgb,var(--acc) 45%,transparent)}
+  .dcard h3{margin:0;font-size:1.08rem;line-height:1.3}
+  .dcard .tag{font-size:.74rem;background:var(--chip);color:var(--chip-ink);border-radius:99px;padding:1px 8px;font-weight:700}
+  .quota{margin-left:auto;flex:none;background:linear-gradient(135deg,#ffd34d,var(--amber));color:#5c3a00;font-size:.74rem;font-weight:900;border-radius:99px;padding:4px 10px;box-shadow:0 4px 10px rgba(255,176,32,.35)}
+  .dcard p{margin:4px 0 12px;color:var(--muted);font-size:.92rem}
+  .heat{margin-bottom:14px}
+  .heat-top{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--muted);margin-bottom:5px}
+  .heat-top b{color:var(--coral)}
+  .heat-bar{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
+  .heat-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--coral))}
+  .steps{margin:0 0 16px;padding:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;font-size:.88rem;color:var(--muted);padding:3px 0 3px 27px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:19px;height:19px;border-radius:50%;background:var(--acc);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center}
+  .btn-claim{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;min-height:46px;border-radius:99px;color:#fff;background:var(--acc);box-shadow:0 8px 18px color-mix(in srgb,var(--acc) 40%,transparent);transition:transform .18s ease,filter .18s ease}
+  .btn-claim:hover{text-decoration:none;transform:translateY(-2px);filter:brightness(1.08)}
+  .disclaimer{margin-top:18px;font-size:.85rem;color:var(--muted);background:var(--surface);border:1.5px dashed var(--line);border-radius:16px;padding:13px 17px}
+  /* Routes */
+  .tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:10px 20px;font-size:.95rem;font-weight:800;cursor:pointer;min-height:46px;transition:all .18s ease}
+  .tab:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-2px)}
+  .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--violet),var(--sky));border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(124,92,255,.35)}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 4px;font-size:1.22rem}
+  .panel .who{color:var(--muted);margin:0 0 16px;font-size:.93rem}
+  .route-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .rs{background:var(--surface2);border-radius:18px;padding:16px 18px;border-top:5px solid var(--violet)}
+  .rs:nth-child(2){border-top-color:var(--sky)}
+  .rs:nth-child(3){border-top-color:var(--teal)}
+  .rs b{display:block;margin-bottom:5px;font-size:.97rem}
+  .rs span{font-size:.88rem;color:var(--muted)}
+  /* Game zone */
+  .game-zone{background:linear-gradient(140deg,#2b1a63,#4b2ea6 55%,#274b9f);border-radius:32px;padding:30px 28px;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+  .game-zone::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 92% 0%,rgba(255,211,77,.25),transparent 65%),radial-gradient(380px 260px at 0% 100%,rgba(46,168,255,.22),transparent 65%)}
+  .game-zone>*{position:relative;z-index:1}
+  .game-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+  .game-head h2{color:#fff;margin:0}
+  .balance{margin-left:auto;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:20px;padding:10px 18px}
+  .balance .coin-ic{width:34px;height:34px;font-size:.85rem}
+  .balance b{font-size:1.5rem;line-height:1;color:#ffe066}
+  .balance small{display:block;color:rgba(255,255,255,.75);font-size:.74rem;font-weight:700}
+  .game-sub{color:rgba(255,255,255,.82);margin:0 0 22px;max-width:640px}
+  .games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .gcard{background:var(--surface);color:var(--ink);border-radius:24px;padding:20px;box-shadow:0 14px 30px rgba(10,5,40,.35);display:flex;flex-direction:column;position:relative}
+  .gcard .g-ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;margin-bottom:10px}
+  .gcard h3{margin:0 0 4px;font-size:1.1rem}
+  .gcard p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+  .gbtn{margin-top:auto;border:none;border-radius:99px;padding:12px 18px;font-weight:900;font-size:.95rem;cursor:pointer;min-height:48px;color:#fff;transition:transform .15s ease,filter .15s ease,opacity .15s}
+  .gbtn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}
+  .gbtn:disabled{opacity:.55;cursor:default}
+  .gbtn.g-teal{background:linear-gradient(135deg,#12b981,var(--teal-d))}
+  .gbtn.g-violet{background:linear-gradient(135deg,#9a7bff,#5b3df0)}
+  .gbtn.g-coral{background:linear-gradient(135deg,#ff8a3d,var(--coral))}
+  .week{display:flex;gap:6px;margin-bottom:16px}
+  .day{flex:1;text-align:center}
+  .day .dot{width:100%;aspect-ratio:1;max-width:38px;margin:0 auto;border-radius:50%;background:var(--surface2);border:2px dashed var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem;color:var(--muted);transition:all .3s}
+  .day small{display:block;margin-top:4px;font-size:.7rem;color:var(--muted);font-weight:700}
+  .day.done .dot{background:linear-gradient(135deg,#ffd34d,var(--amber));border:2px solid #d99a06;color:#5c3a00}
+  .day.today .dot{border-color:var(--coral);border-style:solid;color:var(--coral)}
+  .day.today.done .dot{color:#5c3a00;border-color:#d99a06}
+  .farm{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+  .plot{aspect-ratio:1;border-radius:16px;background:linear-gradient(180deg,#b07a45,#8a5a2b);border:3px solid #6f4520;display:grid;place-items:center;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s}
+  .plot:hover{transform:scale(1.04)}
+  .plot .soil{position:absolute;inset:auto 0 0 0;height:34%;background:rgba(0,0,0,.18)}
+  .plot svg{position:relative;z-index:1;transition:transform .5s ease}
+  .plot .hint{position:absolute;inset:auto 0 5px 0;text-align:center;font-size:.64rem;color:#ffe9c9;font-weight:800;z-index:1}
+  .wheel-wrap{position:relative;width:196px;height:196px;margin:2px auto 14px}
+  .wheel-pointer{position:absolute;left:50%;top:-7px;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:22px solid var(--coral);filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+  #wheelSvg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 18px rgba(20,10,60,.35))}
+  #wheelRotor{transform-origin:100px 100px;transition:transform 4.4s cubic-bezier(.12,.72,.08,1)}
+  .wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe98a,#f5b921 72%);border:3px solid #d99a06;display:grid;place-items:center;font-weight:900;color:#8a5a00;font-size:.8rem;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  .game-note{margin-top:18px;font-size:.83rem;color:rgba(255,255,255,.72)}
+  .fly-coin{position:absolute;z-index:5;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffefa8,#f5b921 70%);border:2px solid #d99a06;display:grid;place-items:center;font-size:.66rem;font-weight:900;color:#8a5a00;pointer-events:none}
+  /* Slot machine */
+  .machine{background:linear-gradient(160deg,#3a1470,#5b21b6 60%,#7c3aed);border-radius:32px;padding:28px;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+  .machine::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 240px at 50% -60px,rgba(255,211,77,.35),transparent 70%)}
+  .machine>*{position:relative;z-index:1}
+  .bulbs{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
+  .bulbs i{width:13px;height:13px;border-radius:50%;background:#ffd34d;box-shadow:0 0 12px #ffd34d;animation:bulb 1s ease-in-out infinite}
+  .bulbs i:nth-child(even){background:#ff5d8f;box-shadow:0 0 12px #ff5d8f;animation-delay:.5s}
+  @keyframes bulb{0%,100%{opacity:1}50%{opacity:.35}}
+  .machine h2{color:#fff;text-align:center}
+  .machine .sec-sub{color:rgba(255,255,255,.82);text-align:center;margin-inline:auto}
+  .spin-form{display:flex;gap:10px;flex-wrap:wrap;max-width:640px;margin:0 auto}
+  .spin-form input{flex:1 1 240px;background:rgba(255,255,255,.96);border:none;color:#182642;border-radius:99px;padding:13px 20px;font-size:1rem;min-height:52px}
+  .btn-spin{background:linear-gradient(135deg,#ffd34d,var(--amber));color:#5c3a00;font-weight:900;border:none;box-shadow:0 10px 24px rgba(255,176,32,.45);font-size:1.02rem}
+  .btn-spin:disabled{opacity:.6}
+  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  .reel{background:#fff;border-radius:20px;padding:14px 14px 12px;color:#182642;box-shadow:inset 0 0 0 3px rgba(255,176,32,.55),0 12px 24px rgba(10,5,40,.35)}
+  .reel .k{font-size:.74rem;color:#8a5a00;letter-spacing:.12em;font-weight:900;text-align:center}
+  .reel-window{height:64px;overflow:hidden;margin:8px 0 6px;border-radius:12px;background:linear-gradient(180deg,#eef1fb,#fff 30%,#fff 70%,#eef1fb);position:relative}
+  .reel-strip{will-change:transform}
+  .reel-item{height:64px;display:flex;align-items:center;justify-content:center;font-size:1.18rem;font-weight:900;text-align:center;padding:0 6px}
+  .reel .d{font-size:.84rem;color:#5a6a8a;text-align:center;min-height:2.6em}
+  .reel.landed{animation:pop .45s ease}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+  .spin-why{margin:16px auto 0;max-width:680px;text-align:center;font-size:.95rem;color:rgba(255,255,255,.88);min-height:1.6em}
+  .spin-why b{color:#ffe066}
+  /* Concepts */
+  .concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ccard{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px 22px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+  .ccard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .ccard .c-ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin-bottom:12px}
+  .ccard h3{margin:0 0 2px;font-size:1.18rem}
+  .ccard .en{color:var(--muted);font-size:.8rem;margin-bottom:9px;font-weight:700}
+  .ccard p{margin:0;color:var(--muted);font-size:.93rem}
+  .ccard p b{color:var(--ink)}
+  /* Buy placeholder */
+  .soon{background:var(--surface);border:2.5px dashed var(--amber);border-radius:26px;padding:26px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .soon h3{margin:0 0 5px;font-size:1.15rem}
+  .soon p{margin:0;color:var(--muted);max-width:660px}
+  .soon .badge{background:linear-gradient(135deg,#ffd34d,var(--amber));color:#5c3a00;font-weight:900;font-size:.84rem;border-radius:99px;padding:7px 15px;white-space:nowrap;box-shadow:0 6px 14px rgba(255,176,32,.35)}
+  /* FAQ */
+  details{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:11px;box-shadow:var(--shadow);overflow:hidden}
+  summary{cursor:pointer;font-weight:800;padding:16px 20px;min-height:52px;display:flex;align-items:center;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--violet);font-weight:900;transition:transform .25s}
+  details[open ] summary::after{transform:rotate(45deg)}
+  details p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:.94rem}
+  /* Filter, tables, new sections */
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  .filter-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 18px;font-weight:800;font-size:.9rem;cursor:pointer;min-height:42px}
+  .filter-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .filter-count{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700}
+  .dcard[hidden]{display:none}
+  .steps-toggle{margin:0 0 12px;background:none;border:none;color:var(--acc);font-weight:800;font-size:.86rem;cursor:pointer;padding:4px 0;text-align:left;min-height:32px}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;min-width:640px;font-size:.92rem}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--surface2);font-size:.82rem;letter-spacing:.02em}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--ink)}
+  .price{font-weight:900;color:var(--violet);white-space:nowrap}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .acard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .acard h3{margin:8px 0 6px;font-size:1.05rem;line-height:1.4}
+  .acard p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+  .meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tag2{font-size:.74rem;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--surface2);color:var(--muted)}
+  .tag2.hot{background:#ffe9ef;color:#c2185b}
+  .tag2.new{background:#e2f6ef;color:#07795d}
+  .tag2.vip{background:#fdf0dc;color:#8a5a00}
+  .read-meta{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:.83rem;color:var(--muted);font-weight:700}
+  .read-meta a{font-weight:800}
+  .event-card{border-radius:24px;padding:22px;color:#fff;position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column}
+  .event-card h3{margin:6px 0 6px;font-size:1.18rem}
+  .event-card p{margin:0;color:rgba(255,255,255,.88);font-size:.9rem;flex:1}
+  .event-card .date{font-size:.78rem;font-weight:900;background:rgba(255,255,255,.22);display:inline-block;padding:3px 10px;border-radius:99px;align-self:flex-start}
+  .event-card a{margin-top:14px;color:#fff;font-weight:800;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.45);padding:8px 14px;border-radius:99px;align-self:flex-start;font-size:.88rem}
+  .event-card a:hover{text-decoration:none;background:rgba(255,255,255,.32)}
+  .tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .tool-card .t-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:1.05rem;margin-bottom:10px}
+  .tool-card h3{margin:0 0 4px;font-size:1.02rem}
+  .tool-card p{margin:0 0 10px;color:var(--muted);font-size:.89rem}
+  .stars{color:var(--amber);font-size:.9rem;letter-spacing:2px}
+  .rank-list{list-style:none;margin:0;padding:0;counter-reset:rk}
+  .rank-list li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .rank-list li:last-child{border-bottom:none}
+  .rank-no{width:30px;height:30px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:900;font-size:.85rem;flex:none}
+  .rank-list li:nth-child(1) .rank-no{background:linear-gradient(135deg,#ffd34d,var(--amber));color:#5c3a00}
+  .rank-list li:nth-child(2) .rank-no{background:#e8eefc;color:var(--ink)}
+  .rank-list li:nth-child(3) .rank-no{background:#fde8d8;color:#8a4a00}
+  .rank-list b{font-size:.95rem}
+  .rank-list small{display:block;color:var(--muted)}
+  .trend{margin-left:auto;font-weight:900;font-size:.85rem;flex:none}
+  .trend.up{color:var(--teal-d)} .trend.hot{color:var(--coral)}
+  .story{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+  .story p{margin:0 0 14px;font-size:.95rem;line-height:1.75}
+  .story .who2{display:flex;gap:10px;align-items:center}
+  .story .who2 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;flex:none}
+  .story .who2 b{display:block;font-size:.92rem;line-height:1.3}
+  .story .who2 span{color:var(--muted);font-size:.82rem}
+  .quick-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .quick-strip a{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;font-weight:800;color:var(--ink);box-shadow:var(--shadow)}
+  .quick-strip a:hover{text-decoration:none;border-color:var(--violet);color:var(--violet)}
+  .quick-strip a small{display:block;color:var(--muted);font-weight:600;font-size:.8rem;margin-top:2px}
+  footer{margin-top:56px;background:#182642;color:#aebadd;padding:36px 0 38px;font-size:.87rem}
+  @media (prefers-color-scheme: dark){footer{background:#080d1d}}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+  footer h4{color:#fff;margin:0 0 12px;font-size:.95rem}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin-bottom:8px}
+  footer a{color:#aebadd}
+  footer a:hover{color:#fff}
+  footer .f-logo{color:#fff;font-weight:900;font-size:1.05rem}
+  footer .bottom{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;font-size:.82rem;color:#8b9bc4}
+  /* Reveal on scroll */
+  /* 内容默认可见：入场感由悬浮、浮动与游戏动效承担，不隐藏正文 */
+  @media (max-width:1080px){ .nav nav.main-nav{display:none} .burger{display:grid} .coin-pill{margin-left:0} }
+  @media (max-width:900px){
+    .four{grid-template-columns:repeat(2,1fr)}
+    .dir,.grid3{grid-template-columns:repeat(2,1fr)}
+    .grid2{grid-template-columns:1fr}
+    .quick-strip{grid-template-columns:repeat(2,1fr)}
+    footer .cols{grid-template-columns:1fr 1fr}
+    .games{grid-template-columns:1fr}
+    .hero-in{grid-template-columns:1fr;padding-top:40px}
+    .stage{position:absolute;right:0;top:30px;width:150px;height:160px;z-index:1}
+    .bot-main{width:112px;margin-left:0;left:26px;top:0}
+    .bot-teal,.bot-pink,.stage-base{display:none}
+    .hero h1{padding-right:106px}
+  }
+  @media (max-width:600px){
+    .hero-points,.dir,.concepts,.route-steps,.reels,.grid3,.quick-strip{grid-template-columns:1fr}
+    .four{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr}
+    .coin-pill{margin-left:auto}
+    section{padding:40px 0 4px}
+    .game-zone,.machine{padding:22px 16px;border-radius:26px}
+    #coinRain{opacity:.45}
+    .balance{margin-left:0}
+    .reel .d{min-height:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .bot,.coin,.marquee-track,.bulbs i,.spark{animation:none !important}
+    #wheelRotor,.heat-bar i{transition:none}
+    *{transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="nav">
+    <a class="logo" href="#top"><span class="logo-mark">算</span>AI算力站 <small>预览版</small></a>
+    <nav class="main-nav" aria-label="主导航">
+      <div class="nav-item"><a href="#top">首页</a></div>
+      <div class="nav-item"><button type="button" aria-haspopup="true">免费领算力 <span class="caret">▾</span></button><div class="dropdown"><a href="#free" data-filter-link="all">全部平台<small>12 家一次看齐</small></a><a href="#free" data-filter-link="domestic">国内平台<small>DeepSeek · 豆包 · Kimi 等</small></a><a href="#free" data-filter-link="overseas">海外平台<small>ChatGPT · Claude · Gemini</small></a><a href="#free" data-filter-link="cloud">云厂商<small>百炼 · 千帆 · 腾讯云</small></a><a href="#rank">热门领取榜<small>大家都在领什么</small></a></div></div>
+      <div class="nav-item"><button type="button" aria-haspopup="true">便宜买会员 <span class="caret">▾</span></button><div class="dropdown"><a href="#buy">会员价格对比<small>官方价一表看清</small></a><a href="#api">API 专区<small>按量付费怎么选</small></a><a href="#events">本月活动<small>官方优惠别错过</small></a></div></div>
+      <div class="nav-item"><a href="#api">API专区</a></div>
+      <div class="nav-item"><button type="button" aria-haspopup="true">新手教程 <span class="caret">▾</span></button><div class="dropdown"><a href="#routes">新手路线<small>按人群分四条路</small></a><a href="#tutorials">教程文章<small>分类文章卡片墙</small></a><a href="#concepts">看懂三词<small>Token · 金币 · API</small></a><a href="#spin">摇一摇推荐<small>配一套适合你的组合</small></a></div></div>
+      <div class="nav-item"><a href="#tasks">金币任务</a></div>
+      <div class="nav-item"><a href="#events">活动专区</a></div>
+      <div class="nav-item"><a href="#tools">工具推荐</a></div>
+      <div class="nav-item"><a href="#faq">常见问题</a></div>
+    </nav>
+    <span class="coin-pill" title="我的金币（演示）"><span class="coin-ic">币</span><span class="coinBal">120</span></span>
+    <button class="burger" id="burgerBtn" type="button" aria-label="打开菜单" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="移动端导航">
+      <a href="#top">首页 <small>回到顶部</small></a>
+      <a href="#free">免费领算力 <small>12 家平台</small></a>
+      <a href="#buy">便宜买会员 <small>价格对比</small></a>
+      <a href="#api">API专区 <small>开发者必看</small></a>
+      <a href="#routes">新手教程 <small>路线 + 文章</small></a>
+      <a href="#tutorials">教程文章 <small>6 篇精选</small></a>
+      <a href="#tasks">金币任务 <small>打卡 · 农场 · 转盘</small></a>
+      <a href="#events">活动专区 <small>本月活动</small></a>
+      <a href="#tools">工具推荐 <small>写作 · 视频 · 代码</small></a>
+      <a href="#rank">热门领取榜 <small>排行榜</small></a>
+      <a href="#faq">常见问题 <small>FAQ</small></a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div id="coinRain" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div>
+      <h1>AI 先免费用起来，<br>别急着花钱。<span class="hl">算力都在这儿领。</span></h1>
+      <p class="lead">各大平台的免费额度散落在十几个官网里，找起来费劲。我们把入口、领取步骤和新手路线整理到一处：先领免费的，用顺手了再考虑买，买也只走官方合规渠道。</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#free">去领免费额度</a>
+        <a class="btn btn-glass" href="#tasks">玩任务攒金币</a>
+        <a class="btn btn-glass" href="#spin">摇一摇配一套</a>
+      </div>
+      <div class="hero-points">
+        <div class="hp"><b>免费领算力</b><span>12 个平台的免费额度入口与领取步骤，按国内 / 海外 / 云厂商分类找齐</span></div>
+        <div class="hp"><b>便宜买会员和 API</b><span>只推荐官方与合规渠道，价格以官网为准，不碰代充</span></div>
+        <div class="hp"><b>教程用顺手</b><span>按人群分路线：写作、视频、代码、API 接入，照着走就行</span></div>
+      </div>
+      <p class="preview-note">当前为<b>预览版</b>，用于确认页面结构与内容方向；正式域名确定后上线。</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="stage-base"></div>
+      <svg class="spark" style="left:6%;top:6%" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffe066"/></svg>
+      <svg class="spark" style="right:8%;top:2%;animation-delay:.8s" width="18" height="18" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffd34d"/></svg>
+      <svg class="spark" style="right:22%;top:44%;animation-delay:1.5s" width="15" height="15" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#a5f3e0"/></svg>
+      <svg class="bot bot-main" viewBox="0 0 200 220" role="img" aria-label="算力机器人吉祥物">
+        <line x1="100" y1="10" x2="100" y2="32" stroke="#ffd34d" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="100" cy="10" r="9" fill="#ffd34d" stroke="#d99a06" stroke-width="2.5"/>
+        <rect x="12" y="74" width="15" height="36" rx="7.5" fill="#5b3df0"/>
+        <rect x="173" y="74" width="15" height="36" rx="7.5" fill="#5b3df0"/>
+        <rect x="26" y="30" width="148" height="120" rx="42" fill="#7c5cff"/>
+        <rect x="45" y="51" width="110" height="79" rx="27" fill="#241457"/>
+        <g class="eye" style="transform-box:fill-box;transform-origin:center"><circle cx="79" cy="85" r="10.5" fill="#7dfce8"/></g>
+        <g class="eye" style="transform-box:fill-box;transform-origin:center"><circle cx="121" cy="85" r="10.5" fill="#7dfce8"/></g>
+        <circle cx="60" cy="104" r="6" fill="#ff8fb5" opacity=".8"/>
+        <circle cx="140" cy="104" r="6" fill="#ff8fb5" opacity=".8"/>
+        <path d="M85 106 Q100 119 115 106" stroke="#7dfce8" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="28" y="158" width="20" height="48" rx="10" fill="#7c5cff" transform="rotate(16 38 162)"/>
+        <rect x="150" y="138" width="20" height="48" rx="10" fill="#7c5cff" transform="rotate(-34 160 142)"/>
+        <circle cx="184" cy="122" r="16" fill="#ffd34d" stroke="#d99a06" stroke-width="3"/>
+        <text x="184" y="129" text-anchor="middle" font-size="14" font-weight="900" fill="#8a5a00">币</text>
+        <rect x="57" y="154" width="86" height="54" rx="21" fill="#5b3df0"/>
+        <circle cx="100" cy="181" r="14" fill="#ffd34d" stroke="#d99a06" stroke-width="3"/>
+        <text x="100" y="188" text-anchor="middle" font-size="13" font-weight="900" fill="#8a5a00">算</text>
+      </svg>
+      <svg class="bot bot-teal" viewBox="0 0 200 220" role="img" aria-label="绿色小机器人">
+        <line x1="100" y1="12" x2="100" y2="34" stroke="#ffe066" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="100" cy="12" r="10" fill="#ffe066"/>
+        <rect x="24" y="32" width="152" height="118" rx="42" fill="#0aa37e"/>
+        <rect x="44" y="52" width="112" height="78" rx="26" fill="#063f31"/>
+        <g class="eye" style="transform-box:fill-box;transform-origin:center"><circle cx="80" cy="86" r="10" fill="#ffe066"/></g>
+        <path d="M110 86 L132 86" stroke="#ffe066" stroke-width="6" stroke-linecap="round"/>
+        <path d="M84 108 Q100 119 116 108" stroke="#ffe066" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="60" y="154" width="80" height="50" rx="20" fill="#07795d"/>
+        <circle cx="100" cy="179" r="12" fill="#ffe066"/>
+      </svg>
+      <svg class="bot bot-pink" viewBox="0 0 200 220" role="img" aria-label="粉色小机器人">
+        <polygon points="100,26 66,4 70,38" fill="#e83e77"/>
+        <polygon points="100,26 134,4 130,38" fill="#e83e77"/>
+        <circle cx="100" cy="26" r="8" fill="#ffd34d"/>
+        <rect x="24" y="36" width="152" height="116" rx="42" fill="#ff5d8f"/>
+        <rect x="44" y="56" width="112" height="76" rx="26" fill="#57122e"/>
+        <g class="eye" style="transform-box:fill-box;transform-origin:center"><circle cx="80" cy="88" r="10" fill="#fff"/></g>
+        <g class="eye" style="transform-box:fill-box;transform-origin:center"><circle cx="120" cy="88" r="10" fill="#fff"/></g>
+        <path d="M86 109 Q100 119 114 109" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="60" y="156" width="80" height="48" rx="20" fill="#e83e77"/>
+        <path d="M100 168 l4.7 9.5 10.5 1.5 -7.6 7.4 1.8 10.4 -9.4 -4.9 -9.4 4.9 1.8 -10.4 -7.6 -7.4 10.5 -1.5 Z" fill="#ffd34d"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<main class="wrap">
+
+  <section aria-labelledby="four-h">
+    <h2 id="four-h">这个站帮你办 <span class="grad">四件事</span></h2>
+    <p class="sec-sub">从第一次打开 AI，到天天用它干活，路径就这四步。</p>
+    <div class="four">
+      <div class="fcard c1 rv">
+        <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12 v8 h14 v-8"/><path d="M12 8 v12"/><path d="M12 8 C9 8 7 6.6 7 4.8 C7 3.4 8 2.5 9.2 2.5 C11 2.5 12 5 12 8 Z"/><path d="M12 8 c3 0 5 -1.4 5 -3.2 C17 3.4 16 2.5 14.8 2.5 C13 2.5 12 5 12 8 Z"/></svg></div>
+        <h3>免费领算力</h3>
+        <p>主流平台都有新用户免费额度，够你把主流模型挨个试一遍。入口和步骤都整理好了。</p>
+        <a href="#free">看额度目录 <span aria-hidden="true">→</span></a>
+        <span class="num">01</span>
+      </div>
+      <div class="fcard c2 rv">
+        <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 L11 3.8 A2 2 0 0 0 9.6 3.2 H4 a1 1 0 0 0 -1 1 v5.6 c0 .5 .2 1 .6 1.4 l9.6 9.6 a2 2 0 0 0 2.8 0 l4.6 -4.6 a2 2 0 0 0 0 -2.8 Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="#fff"/></svg></div>
+        <h3>便宜买</h3>
+        <p>免费额度用完再花钱。会员和 API 只走官方及合规渠道，赶上官方活动价时我们会标注出来。</p>
+        <a href="#buy">看购买说明 <span aria-hidden="true">→</span></a>
+        <span class="num">02</span>
+      </div>
+      <div class="fcard c3 rv">
+        <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.2 13.2 8.5 15.5 10.8 10.8" fill="#fff" stroke="none"/></svg></div>
+        <h3>用顺手</h3>
+        <p>工具再多，不会用也是白搭。按你想做的事分了四条新手路线，每条三步走完就能上手。</p>
+        <a href="#routes">选我的路线 <span aria-hidden="true">→</span></a>
+        <span class="num">03</span>
+      </div>
+      <div class="fcard c4 rv">
+        <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"/><path d="M14.5 5.6 a6 6 0 1 1 -8.1 8.1"/><path d="M9 6.2 v5.6 M6.8 8 h4.4 M6.8 10.8 h4.4"/></svg></div>
+        <h3>攒金币换算力</h3>
+        <p>签到、完成教程、参与活动都能攒金币，金币可兑换站内算力额度。下面就有能玩的演示版。</p>
+        <a href="#tasks">去攒金币 <span aria-hidden="true">→</span></a>
+        <span class="num">04</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="free" aria-labelledby="free-h">
+    <h2 id="free-h">免费额度 <span class="grad">卡片墙 · 12 家平台</span></h2>
+    <p class="sec-sub">以下均为各平台官方公开的免费政策整理，额度数量和有效期经常调整，<strong>一律以平台官网最新说明为准</strong>。点「去官网领取」直达官方页面，本站不经手你的账号和额度。人气条为站内浏览热度示意。点分类筛选，快速找到适合你的那一类。</p>
+    <div class="filter-row" role="group" aria-label="平台分类筛选">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部 12 家</button>
+      <button class="filter-btn" type="button" data-filter="domestic" aria-pressed="false">国内平台</button>
+      <button class="filter-btn" type="button" data-filter="overseas" aria-pressed="false">海外平台</button>
+      <button class="filter-btn" type="button" data-filter="cloud" aria-pressed="false">云厂商</button>
+      <span class="filter-count" id="filterCount">显示 12 / 12 家</span>
+    </div>
+    <div class="dir" id="dirGrid">
+      <article class="dcard rv" data-cat="domestic" style="--acc:#2b4acb">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">D</span><div><h3>DeepSeek</h3><span class="tag">对话 · 代码</span></div><span class="quota">注册送额度</span></div>
+        <p>国产大模型，中文对话和写代码都拿手。开放平台注册后有新用户赠送额度，网页版和 App 可直接免费聊。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>96</b></div><div class="heat-bar"><i data-w="96" style="width:96%"></i></div></div>
+        <ol class="steps"><li>打开官网，用手机号注册</li><li>网页版直接开聊，零门槛</li><li>要 API 的去开放平台领赠送额度</li></ol>
+        <a class="btn-claim" href="https://www.deepseek.com" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="domestic" style="--acc:#6c3ce9">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">通</span><div><h3>通义千问</h3><span class="tag">对话 · 多模态</span></div><span class="quota">网页版免费</span></div>
+        <p>阿里出品，网页版免费使用，长文档解析和图片理解是强项。开发者可走阿里云百炼领模型免费额度。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>93</b></div><div class="heat-bar"><i data-w="93" style="width:93%"></i></div></div>
+        <ol class="steps"><li>官网或 App 用阿里账号登录</li><li>网页版直接免费使用</li><li>开发者转百炼平台领 API 额度</li></ol>
+        <a class="btn-claim" href="https://tongyi.aliyun.com" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="domestic" style="--acc:#3859e8">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">智</span><div><h3>智谱 AI</h3><span class="tag">对话 · API</span></div><span class="quota">新用户体验包</span></div>
+        <p>清华系大模型，开放平台对新用户有赠送 Token 体验包，适合想试 API 又不想先充钱的人。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>88</b></div><div class="heat-bar"><i data-w="88" style="width:88%"></i></div></div>
+        <ol class="steps"><li>开放平台注册并实名认证</li><li>在控制台领取新用户体验包</li><li>创建 API Key 即可调用</li></ol>
+        <a class="btn-claim" href="https://open.bigmodel.cn" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="domestic" style="--acc:#0aa37e">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">硅</span><div><h3>硅基流动</h3><span class="tag">API 聚合</span></div><span class="quota">注册赠送额度</span></div>
+        <p>一个 Key 调用几十个开源模型，新用户注册赠送体验额度，单价低，适合开发者练手和比价。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>91</b></div><div class="heat-bar"><i data-w="91" style="width:91%"></i></div></div>
+        <ol class="steps"><li>官网注册账号</li><li>实名后领取新用户赠送额度</li><li>创建 API Key，按量扣费</li></ol>
+        <a class="btn-claim" href="https://siliconflow.cn" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="cloud" style="--acc:#ff6a3d">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">炼</span><div><h3>阿里云百炼</h3><span class="tag">企业 · API</span></div><span class="quota">多模型免费额度</span></div>
+        <p>阿里云的大模型服务平台，主流模型大多有新用户免费额度，适合正经做产品、要稳定性的团队。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>85</b></div><div class="heat-bar"><i data-w="85" style="width:85%"></i></div></div>
+        <ol class="steps"><li>用阿里云账号开通百炼</li><li>在模型广场领取各模型免费额度</li><li>按模型分别开通、分别调用</li></ol>
+        <a class="btn-claim" href="https://bailian.console.aliyun.com" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="overseas" style="--acc:#2ea8ff">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">G</span><div><h3>Google AI Studio</h3><span class="tag">海外 · 多模态</span></div><span class="quota">免费层开放</span></div>
+        <p>Gemini 系列模型的官方试验场，免费层额度对个人开发者友好，适合体验多模态和长上下文。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>90</b></div><div class="heat-bar"><i data-w="90" style="width:90%"></i></div></div>
+        <ol class="steps"><li>用 Google 账号登录 AI Studio</li><li>免费层直接创建 API Key</li><li>在 Playground 里先试再接入</li></ol>
+        <a class="btn-claim" href="https://aistudio.google.com" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="domestic" style="--acc:#5b8cff">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">豆</span><div><h3>豆包</h3><span class="tag">对话 · 创作</span></div><span class="quota">网页版免费</span></div>
+        <p>字节跳动出品，上手最友好，写作、翻译、做图、语音对话都在一个 App 里，新手第一站很合适。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>89</b></div><div class="heat-bar"><i data-w="89" style="width:89%"></i></div></div>
+        <ol class="steps"><li>官网或应用商店下载豆包</li><li>手机号登录即可免费使用</li><li>开发者版去火山引擎看豆包模型 API</li></ol>
+        <a class="btn-claim" href="https://www.doubao.com" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="domestic" style="--acc:#111827">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">K</span><div><h3>Kimi</h3><span class="tag">长文本 · 读文档</span></div><span class="quota">网页版免费</span></div>
+        <p>月之暗面出品，长上下文是招牌：几十页的 PDF、合同、论文丢进去直接问，学生和研究者很爱用。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>87</b></div><div class="heat-bar"><i data-w="87" style="width:87%"></i></div></div>
+        <ol class="steps"><li>官网用手机号或微信登录</li><li>直接上传文档开始提问</li><li>API 用户去开放平台看免费额度说明</li></ol>
+        <a class="btn-claim" href="https://www.kimi.com" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="cloud" style="--acc:#2932e1">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">文</span><div><h3>百度千帆 · 文心</h3><span class="tag">云厂商 · 企业</span></div><span class="quota">新用户免费额度</span></div>
+        <p>百度智能云的大模型平台，文心系列模型齐全，企业合规、发票、SLA 都有，适合公司项目选型。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>78</b></div><div class="heat-bar"><i data-w="78" style="width:78%"></i></div></div>
+        <ol class="steps"><li>百度智能云账号登录千帆</li><li>在模型服务里开通并领免费额度</li><li>创建应用获取 API 凭证</li></ol>
+        <a class="btn-claim" href="https://cloud.baidu.com/product/wenxinworkshop.html" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="cloud" style="--acc:#0052d9">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">腾</span><div><h3>腾讯云 · 混元</h3><span class="tag">云厂商 · 多模态</span></div><span class="quota">免费体验额度</span></div>
+        <p>腾讯混元大模型走腾讯云发放体验额度，和微信生态、腾讯文档等产品打通，企业用户接入方便。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>76</b></div><div class="heat-bar"><i data-w="76" style="width:76%"></i></div></div>
+        <ol class="steps"><li>腾讯云账号登录混元控制台</li><li>开通服务领取免费体验包</li><li>按文档创建密钥调用</li></ol>
+        <a class="btn-claim" href="https://cloud.tencent.com/product/hunyuan" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="overseas" style="--acc:#10a37f">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">C</span><div><h3>ChatGPT</h3><span class="tag">海外 · 通用</span></div><span class="quota">免费版可用</span></div>
+        <p>OpenAI 出品，免费版可使用主力模型（有次数限制），Plus 会员解锁更高额度与高级功能，以官网为准。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>94</b></div><div class="heat-bar"><i data-w="94" style="width:94%"></i></div></div>
+        <ol class="steps"><li>官网注册 OpenAI 账号</li><li>免费版直接开始对话</li><li>API 另在 platform.openai.com 开通</li></ol>
+        <a class="btn-claim" href="https://chatgpt.com" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+      <article class="dcard rv" data-cat="overseas" style="--acc:#d97757">
+        <div class="dband"></div>
+        <div class="dhead"><span class="avatar">Cl</span><div><h3>Claude</h3><span class="tag">海外 · 写作代码</span></div><span class="quota">免费版可用</span></div>
+        <p>Anthropic 出品，长文写作和代码口碑很好，免费版有每日额度，适合写作者和程序员体验对比。</p>
+        <div class="heat"><div class="heat-top"><span>站内人气</span><b>86</b></div><div class="heat-bar"><i data-w="86" style="width:86%"></i></div></div>
+        <ol class="steps"><li>官网注册账号并验证</li><li>免费版直接对话体验</li><li>API 在 console.anthropic.com 申请</li></ol>
+        <a class="btn-claim" href="https://claude.ai" target="_blank" rel="noopener">去官网领取 ↗</a>
+      </article>
+    </div>
+    <p class="disclaimer">提醒：免费额度多为限时或限量体验，平台可随时调整。涉及实名、绑卡的步骤请在官网页面自行确认，本站不会索要你的任何账号密码。</p>
+  </section>
+
+  <section id="rank" aria-labelledby="rank-h">
+    <h2 id="rank-h">热门领取榜 <span class="grad">· 大家都在领什么</span></h2>
+    <p class="sec-sub">按站内点击与领取热度整理的示意榜单，帮你快速判断先领哪家。热度不代表适合你，拿不准就回新手路线看。</p>
+    <div class="grid2">
+      <div class="panel rv"><h3 style="margin-top:0">本周热门领取 TOP 5</h3><ol class="rank-list">
+        <li><span class="rank-no">1</span><div><b>DeepSeek</b><small>免费开聊 · 中文与代码强</small></div><span class="trend hot">热度 96</span></li>
+        <li><span class="rank-no">2</span><div><b>ChatGPT 免费版</b><small>通用能力标杆 · 先体验再决定</small></div><span class="trend hot">热度 94</span></li>
+        <li><span class="rank-no">3</span><div><b>通义千问</b><small>长文档 + 看图 · 网页版免费</small></div><span class="trend up">↑ 持续升温</span></li>
+        <li><span class="rank-no">4</span><div><b>硅基流动</b><small>开发者最爱 · 一个 Key 多模型</small></div><span class="trend up">↑ 开发者热领</span></li>
+        <li><span class="rank-no">5</span><div><b>Google AI Studio</b><small>Gemini 免费层 · 多模态体验</small></div><span class="trend up">↑ 海外人气王</span></li>
+      </ol></div>
+      <div class="panel rv"><h3 style="margin-top:0">新手最容易领错的 3 件事</h3><ol class="rank-list">
+        <li><span class="rank-no">!</span><div><b>绑卡前先看清规则</b><small>部分云厂商开通按量付费需绑卡，免费额度用完可能转付费</small></div></li>
+        <li><span class="rank-no">!</span><div><b>API Key 别截图发群</b><small>Key 等于钱包钥匙，泄露后别人能花你的额度</small></div></li>
+        <li><span class="rank-no">!</span><div><b>别只领一家就充值</b><small>12 家先领一圈、真实任务各跑一遍，再决定为谁付费</small></div></li>
+      </ol><p style="color:var(--muted);font-size:.9rem;margin:14px 0 0">一句话原则：先免费、再对比、后付费；只走官网、只用自己账号。</p></div>
+    </div>
+    <div class="quick-strip">
+      <a href="#buy">会员对比<small>官方价一表看清</small></a>
+      <a href="#api">API 专区<small>开发者选型指南</small></a>
+      <a href="#tutorials">教程文章<small>6 篇精选上手文</small></a>
+      <a href="#tools">工具推荐<small>写作 / 视频 / 代码</small></a>
+    </div>
+  </section>
+
+  <section id="routes" aria-labelledby="routes-h">
+    <h2 id="routes-h">新手路线：<span class="grad">你想用 AI 做什么？</span></h2>
+    <p class="sec-sub">不用先学一堆概念。选一条和你最接近的路线，照着三步走，今天就能出成果。</p>
+    <div class="tabs" role="tablist" aria-label="新手路线分类">
+      <button class="tab" role="tab" aria-selected="true" data-route="write">聊天写作</button>
+      <button class="tab" role="tab" aria-selected="false" data-route="video">做视频</button>
+      <button class="tab" role="tab" aria-selected="false" data-route="code">写代码</button>
+      <button class="tab" role="tab" aria-selected="false" data-route="api">API 接入</button>
+    </div>
+    <div class="panel rv" id="routePanel" role="tabpanel"></div>
+  </section>
+
+  <section id="tutorials" aria-labelledby="tut-h">
+    <h2 id="tut-h">教程文章 <span class="grad">卡片墙</span></h2>
+    <p class="sec-sub">不讲空概念，每篇都解决一个具体问题。按分类挑一篇，跟着做一遍，比收藏十篇都管用。以下为预览版文章目录，正式版点击进入全文。</p>
+    <div class="grid3">
+      <article class="acard rv"><div class="meta-row"><span class="tag2 hot">写作</span><span class="tag2">新手必读</span></div><h3>第一次用 AI 写文案：把需求说清楚的 4 句话模板</h3><p>身份、目标、素材、语气——四句话说全，AI 出的第一稿就能用。附小红书、公众号、简历三个现成例子。</p><div class="read-meta"><span>约 6 分钟 · 入门</span><a href="#routes">看写作路线 →</a></div></article>
+      <article class="acard rv"><div class="meta-row"><span class="tag2 hot">视频</span><span class="tag2 new">实操</span></div><h3>零基础做一条口播短视频：脚本、配音、字幕全流程</h3><p>从选题到发布拆成 5 步，手机就能完成。重点讲钩子怎么写、AI 配音怎么选音色、字幕怎么自动上。</p><div class="read-meta"><span>约 9 分钟 · 入门</span><a href="#routes">看视频路线 →</a></div></article>
+      <article class="acard rv"><div class="meta-row"><span class="tag2">代码</span><span class="tag2">提效</span></div><h3>不会代码也能让 AI 帮你做小工具：文件批量改名实战</h3><p>用大白话描述需求、让 AI 写脚本并逐行解释、一步步跑通。做完你会明白对话式编程到底怎么玩。</p><div class="read-meta"><span>约 8 分钟 · 入门</span><a href="#routes">看代码路线 →</a></div></article>
+      <article class="acard rv"><div class="meta-row"><span class="tag2">API</span><span class="tag2 vip">开发者</span></div><h3>API 第一次调用避坑指南：Key 放哪、报错怎么看、费用怎么控</h3><p>领额度、拿 Key、跑通请求只是开始。这一篇讲清密钥安全、限流重试和用量告警，上线前必看。</p><div class="read-meta"><span>约 10 分钟 · 进阶</span><a href="#api">去 API 专区 →</a></div></article>
+      <article class="acard rv"><div class="meta-row"><span class="tag2">省钱</span><span class="tag2 new">对比</span></div><h3>12 家免费额度怎么领最划算：顺序、有效期与避坑清单</h3><p>哪些先领、哪些会过期、哪些要实名绑卡，一张清单理清。照着顺序领，一圈下来够你用很久。</p><div class="read-meta"><span>约 7 分钟 · 入门</span><a href="#free">去领额度 →</a></div></article>
+      <article class="acard rv"><div class="meta-row"><span class="tag2">进阶</span><span class="tag2">工作流</span></div><h3>把 AI 接进日常工作：周报、会议纪要、表格三件套自动化</h3><p>三个高频场景的完整提示词与操作步骤，复制就能用。适合已经上手、想把效率再翻一倍的人。</p><div class="read-meta"><span>约 11 分钟 · 进阶</span><a href="#tools">看工具推荐 →</a></div></article>
+    </div>
+  </section>
+
+  <section id="events" aria-labelledby="events-h">
+    <h2 id="events-h">活动专区 <span class="grad">· 本月别错过</span></h2>
+    <p class="sec-sub">站内活动和官方优惠汇总放在一处。预览版为活动框架演示，具体时间和奖励以正式版公告为准。</p>
+    <div class="grid2">
+      <div class="event-card rv" style="background:linear-gradient(140deg,#7c5cff,#5b3df0)"><span class="date">本月 · 长期活动</span><h3>新手七日打卡挑战</h3><p>连续打卡 7 天，每天完成一个小任务（领一家额度、读一篇教程、摇一次推荐），集齐可兑换站内体验额度。</p><a href="#tasks">去打卡 →</a></div>
+      <div class="event-card rv" style="background:linear-gradient(140deg,#ff8a3d,#ff6a3d)"><span class="date">本月 · 限时</span><h3>算力农场丰收周</h3><p>活动期间农场收获金币翻倍，转盘大奖概率提升。适合刚注册的新朋友快速攒第一桶金币。</p><a href="#tasks">去农场 →</a></div>
+      <div class="event-card rv" style="background:linear-gradient(140deg,#0aa37e,#07795d)"><span class="date">教程 · 征集</span><h3>我的 AI 提效故事征集</h3><p>写下你用 AI 省时间的一个真实小故事，被选中的故事展示在用户故事区，并获得站内金币奖励。</p><a href="#stories">看故事区 →</a></div>
+      <div class="event-card rv" style="background:linear-gradient(140deg,#2ea8ff,#3859e8)"><span class="date">官方 · 提醒</span><h3>官方优惠雷达</h3><p>各平台官方大促、学生优惠、开发者扶持计划一有动静就在这里更新，只报官方消息，不报来路不明的低价。</p><a href="#buy">看价格对比 →</a></div>
+    </div>
+  </section>
+
+  <section id="tasks" aria-labelledby="tasks-h">
+    <div class="game-zone rv">
+      <div class="game-head">
+        <h2 id="tasks-h">金币任务乐园</h2>
+        <div class="balance"><span class="coin-ic">币</span><div><b class="coinBal">120</b><small>我的金币 · 演示余额</small></div></div>
+      </div>
+      <p class="game-sub">签到、种算力菜、转大转盘——金币就是这么攒出来的。下面三样现在就能上手玩，先感受正式版的玩法。</p>
+      <div class="games">
+        <div class="gcard" id="checkinCard">
+          <div class="g-ic" style="background:#e2f6ef"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#07795d" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10 h18 M8 3 v4 M16 3 v4"/><path d="M9 16.5 l2 2 4 -4.5" stroke="#0aa37e"/></svg></div>
+          <h3>每日打卡</h3>
+          <p>每天来点一下，金币自动进账。坚持一周，攒下的金币够换一笔小额度。</p>
+          <div class="week" id="weekRow"></div>
+          <button class="gbtn g-teal" id="checkinBtn" type="button">打卡 +20 金币</button>
+        </div>
+        <div class="gcard" id="farmCard">
+          <div class="g-ic" style="background:#fdf0dc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b97a06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 v-8"/><path d="M12 13 C12 9 9 6.5 5 6.5 c0 4 3 6.5 7 6.5 Z"/><path d="M12 11 c0 -4 3 -6.5 7 -6.5 c0 4 -3 6.5 -7 6.5 Z"/></svg></div>
+          <h3>算力农场</h3>
+          <p>点任意一块空地播种，看它发芽、长大；结出金币果后，再点一下收获。</p>
+          <div class="farm" id="farmRow"></div>
+          <button class="gbtn g-violet" id="farmBtn" type="button">一键播种三块地</button>
+        </div>
+        <div class="gcard" id="wheelCard">
+          <div class="g-ic" style="background:#ffe9ef"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e83e77" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#e83e77"/></svg></div>
+          <h3>幸运大转盘</h3>
+          <p>转到多少拿多少，最高一格 50 金币。手气怎么样，试一把就知道。</p>
+          <div class="wheel-wrap">
+            <div class="wheel-pointer"></div>
+            <svg id="wheelSvg" viewBox="0 0 200 200" role="img" aria-label="金币抽奖转盘"><g id="wheelRotor"></g></svg>
+            <div class="wheel-hub">GO</div>
+          </div>
+          <button class="gbtn g-coral" id="wheelBtn" type="button">转一次</button>
+        </div>
+      </div>
+      <p class="game-note">预览演示：以上金币均为页面内模拟，不保存、不计入真实账户。正式版上线后，金币可兑换站内算力额度，兑换规则一并公布。</p>
+    </div>
+  </section>
+
+  <section id="spin" aria-labelledby="spin-h">
+    <div class="machine rv">
+      <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 id="spin-h">摇一摇推荐</h2>
+      <p class="sec-sub">说一句你想做的事，拉动老虎机——三个滚轮哗哗转起来再依次停稳，摇出一套「智能体 + 模型 + 技能」组合。拿不准用啥的时候，摇一下就有方向。</p>
+      <form class="spin-form" id="spinForm">
+        <input id="spinInput" type="text" placeholder="例如：我想给小店写小红书文案 / 我想自动整理发票" maxlength="60" aria-label="你想做的事" />
+        <button class="btn btn-spin" type="submit" id="spinBtn">拉杆摇一摇</button>
+      </form>
+      <div class="reels" aria-live="polite">
+        <div class="reel" id="reelAgent"><div class="k">AGENT · 智能体</div><div class="reel-window"><div class="reel-strip" id="stripAgent"></div></div><div class="d" id="descAgent">负责理解任务、拆步骤、调用工具干活的那一位。</div></div>
+        <div class="reel" id="reelModel"><div class="k">MODEL · 模型</div><div class="reel-window"><div class="reel-strip" id="stripModel"></div></div><div class="d" id="descModel">负责动脑的那一位，决定回答的质量和速度。</div></div>
+        <div class="reel" id="reelSkill"><div class="k">SKILL · 技能</div><div class="reel-window"><div class="reel-strip" id="stripSkill"></div></div><div class="d" id="descSkill">给智能体加的专项本事，比如查资料、做表格、剪视频。</div></div>
+      </div>
+      <p class="spin-why" id="spinWhy">输入你想做的事再摇，推荐会更贴合；不输入也能摇，纯靠运气。</p>
+    </div>
+  </section>
+
+  <section id="concepts" aria-labelledby="concepts-h">
+    <h2 id="concepts-h">三个词看懂，<span class="grad">少交学费</span></h2>
+    <p class="sec-sub">Token、金币、API——把这三个词弄明白，你就不会被各种宣传绕晕。</p>
+    <div class="concepts">
+      <div class="ccard rv">
+        <div class="c-ic" style="background:#efeaff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5b3df0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 a2 2 0 0 1 2 -2 h12 a2 2 0 0 1 2 2 v2 a2.5 2.5 0 0 0 0 5 v2 a2 2 0 0 1 -2 2 H6 a2 2 0 0 1 -2 -2 v-2 a2.5 2.5 0 0 0 0 -5 Z"/><path d="M13 7 v2 M13 11 v2 M13 15 v2"/></svg></div>
+        <h3>Token</h3><div class="en">TOKEN · 计量单位</div>
+        <p>AI 读和写文字的<b>计费单位</b>，可以粗略理解为「字数券」。一个汉字大约占 1–2 个 Token。平台说「送 100 万 Token」，就是送你一笔能聊很久的额度，聊完为止，不按时间算。</p>
+      </div>
+      <div class="ccard rv">
+        <div class="c-ic" style="background:#fdf0dc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b97a06" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8 v8 M9.3 10 h5.4 M9.3 13.4 h5.4"/></svg></div>
+        <h3>金币</h3><div class="en">COINS · 站内积分</div>
+        <p>本站的<b>站内积分</b>，靠签到、学教程、做活动攒，不用花钱买。金币能兑换站内提供的算力额度。金币不是钱，不能提现，也不能私下交易，规则上线时一并公布。</p>
+      </div>
+      <div class="ccard rv">
+        <div class="c-ic" style="background:#e3f2ff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d7fd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 V3.5 M15 7 V3.5"/><path d="M6 7 h12 v4 a6 6 0 0 1 -12 0 Z"/><path d="M12 17 v3.5"/></svg></div>
+        <h3>API</h3><div class="en">API · 程序接口</div>
+        <p>让<b>你的程序直接调用 AI</b> 的通道。你不用打开网页一问一答，而是把 AI 嵌进自己的软件、网站或自动化流程里，按调用量付费。用一个叫 API Key 的密钥来开通，密钥要保管好，别外传。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">工具推荐 <span class="grad">· 按场景挑，不贪多</span></h2>
+    <p class="sec-sub">工具贵精不贵多。下面按写作、视频、代码、办公、API、学习六个场景各推一个代表方向，先把一个用顺手再换下一个。</p>
+    <div class="grid3">
+      <div class="tool-card rv"><div class="t-ic" style="background:#7c5cff">写</div><h3>对话写作助手</h3><p>代表：DeepSeek / 通义千问网页版。文案、总结、改稿、起名都靠它，新手从这里开始成本最低。</p><div class="stars" aria-label="推荐指数 5 星">★★★★★</div><p style="margin-top:8px"><b>适合：</b>自媒体、运营、学生</p></div>
+      <div class="tool-card rv"><div class="t-ic" style="background:#ff6a3d">剪</div><h3>AI 视频与配音</h3><p>代表方向：脚本生成 + AI 配音 + 自动字幕。先用免费额度做 3 条练手片，跑通流程再谈质量。</p><div class="stars" aria-label="推荐指数 4 星">★★★★☆</div><p style="margin-top:8px"><b>适合：</b>短视频创作者、小店店主</p></div>
+      <div class="tool-card rv"><div class="t-ic" style="background:#2b4acb">码</div><h3>AI 编程助手</h3><p>代表方向：对话编程 + 编辑器补全。不会代码能做小工具，会代码能成倍提速，报错直接问它。</p><div class="stars" aria-label="推荐指数 5 星">★★★★★</div><p style="margin-top:8px"><b>适合：</b>开发者、产品经理</p></div>
+      <div class="tool-card rv"><div class="t-ic" style="background:#0aa37e">表</div><h3>文档与表格处理</h3><p>代表：Kimi 长文档 + 通义解析。合同、报表、论文丢进去直接提问，省下大量翻页和复制时间。</p><div class="stars" aria-label="推荐指数 4 星">★★★★☆</div><p style="margin-top:8px"><b>适合：</b>职场办公、财务、研究</p></div>
+      <div class="tool-card rv"><div class="t-ic" style="background:#3859e8">API</div><h3>API 聚合平台</h3><p>代表：硅基流动。一个 Key 试几十个模型，最适合比价和练手；正式项目再切云厂商保稳定。</p><div class="stars" aria-label="推荐指数 5 星">★★★★★</div><p style="margin-top:8px"><b>适合：</b>开发者、独立团队</p></div>
+      <div class="tool-card rv"><div class="t-ic" style="background:#ff5d8f">学</div><h3>多模态体验场</h3><p>代表：Google AI Studio。看图、听音频、超长上下文都能免费试，想搞懂多模态先从这里玩起。</p><div class="stars" aria-label="推荐指数 4 星">★★★★☆</div><p style="margin-top:8px"><b>适合：</b>好奇型玩家、学生</p></div>
+    </div>
+  </section>
+
+  <section id="stories" aria-labelledby="stories-h">
+    <h2 id="stories-h">用户故事 <span class="grad">· 他们是怎么用起来的</span></h2>
+    <p class="sec-sub">以下为典型使用场景示例，帮助你对照自己的情况找灵感；正式版将替换为经授权的真实用户故事。</p>
+    <div class="grid3">
+      <div class="story rv"><div class="stars">★★★★★</div><p>“以前写商品文案一下午憋出两条。现在先领免费额度让 AI 出 5 版大纲，我挑一版改语气，半小时搞定一整批。没花一分钱，先把流程跑通了。”</p><div class="who2"><span class="av" style="background:#ff6a3d">林</span><div><b>小林 · 场景示例</b><span>小店运营 · 从写作路线上手</span></div></div></div>
+      <div class="story rv"><div class="stars">★★★★★</div><p>“做口播最怕对着镜头背稿。按视频路线先把脚本拆成钩子、正文、结尾，再用 AI 配音出样片听节奏，正式录的时候顺多了，剪辑时间砍掉一半。”</p><div class="who2"><span class="av" style="background:#7c5cff">陈</span><div><b>阿陈 · 场景示例</b><span>短视频新手 · 从视频路线上手</span></div></div></div>
+      <div class="story rv"><div class="stars">★★★★★</div><p>“团队要接 AI 功能，我把三家免费额度都领了，同一批真实任务各跑一遍比质量和单价，最后才定主力平台。先对比再付费，省下不少试错预算。”</p><div class="who2"><span class="av" style="background:#0aa37e">周</span><div><b>老周 · 场景示例</b><span>独立开发者 · 从 API 路线上手</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="buy" aria-labelledby="buy-h">
+    <h2 id="buy-h">便宜买会员：<span class="grad">官方价格对比</span></h2>
+    <p class="sec-sub">先看清官方价再决定买不买。下表为各平台官方公开定价的整理框架，<strong>具体价格、币种与权益以官网下单页为准</strong>，预览版不售卖、不代充。</p>
+    <div class="table-wrap rv"><table>
+      <thead><tr><th>产品</th><th>免费版</th><th>个人会员（官方参考）</th><th>适合谁</th><th>购买方式</th></tr></thead>
+      <tbody>
+        <tr><td><b>DeepSeek</b></td><td>网页版免费聊</td><td class="price">以官网为准</td><td>日常写作、代码，多数人免费够用</td><td>官网直接使用</td></tr>
+        <tr><td><b>通义千问</b></td><td>网页版免费</td><td class="price">以官网为准</td><td>办公文档、多模态处理</td><td>官网 / 阿里云</td></tr>
+        <tr><td><b>ChatGPT Plus</b></td><td>免费版限量可用</td><td class="price">以官网为准</td><td>高频使用、要高级模型与功能</td><td>官网订阅</td></tr>
+        <tr><td><b>Claude Pro</b></td><td>免费版每日额度</td><td class="price">以官网为准</td><td>长文写作、代码重度用户</td><td>官网订阅</td></tr>
+        <tr><td><b>豆包 / Kimi</b></td><td>网页版免费为主</td><td class="price">以官网为准</td><td>轻量用户，先免费跑通再说</td><td>官网 / App 内</td></tr>
+      </tbody>
+    </table></div>
+    <div class="soon rv">
+      <span class="badge">合规渠道筹备中</span>
+      <div>
+        <h3>代充与转售位保留，合规渠道谈妥再上架</h3>
+        <p>我们只接官方直营和有授权的合规渠道，明码标价、能开发票。账号代充、共享会员、低价来路不明的 API 转售——这类容易封号跑路的生意，本站一律不做。渠道谈妥后在本页更新购买入口，预览版先占位。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="api" aria-labelledby="api-h">
+    <h2 id="api-h">API 专区：<span class="grad">开发者怎么选最省钱</span></h2>
+    <p class="sec-sub">API 按量付费，看起来单价都很低，真正决定成本的是：模型档位、上下文长度、失败重试和你选的平台。先领免费额度实测，再看下表定主力。</p>
+    <div class="table-wrap rv"><table>
+      <thead><tr><th>平台</th><th>计费方式</th><th>免费起步</th><th>优势</th><th>注意事项</th></tr></thead>
+      <tbody>
+        <tr><td><b>硅基流动</b></td><td>按 Token 量</td><td>注册赠送额度</td><td>一个 Key 多模型、比价方便</td><td>热门模型高峰可能限流</td></tr>
+        <tr><td><b>智谱 AI</b></td><td>按 Token 量</td><td>新用户体验包</td><td>中文理解稳、文档齐全</td><td>体验包有有效期，先领先用</td></tr>
+        <tr><td><b>阿里云百炼</b></td><td>按 Token 量</td><td>多模型免费额度</td><td>稳定、企业级支持与发票</td><td>按模型分别开通，注意配额</td></tr>
+        <tr><td><b>百度千帆</b></td><td>按 Token 量 / 并发包</td><td>新用户免费额度</td><td>企业合规、生态完整</td><td>开通流程相对多几步</td></tr>
+        <tr><td><b>Google AI Studio</b></td><td>免费层 + 按量</td><td>免费层开放</td><td>Gemini 多模态与长上下文</td><td>注意地区与账号要求</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid3">
+      <div class="acard rv"><span class="tag2 new">第一步</span><h3>先跑通，再谈优化</h3><p>创建 Key 后先发一个最小请求确认连通，Key 只放服务端环境变量，绝不写进前端或发到群里。</p></div>
+      <div class="acard rv"><span class="tag2">第二步</span><h3>用真实任务比三家</h3><p>拿你产品里最典型的 20 条请求，在三家各跑一遍，记录质量、延迟和实际 Token 消耗，再定主力。</p></div>
+      <div class="acard rv"><span class="tag2 vip">第三步</span><h3>给用量装上刹车</h3><p>设置每日限额与告警、失败自动重试上限、长文本先截断。省钱的关键往往不是单价，而是别浪费。</p></div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">常见问题</h2>
+    <p class="sec-sub">先把大家最常问的说清楚。</p>
+    <details class="rv">
+      <summary>免费额度是真的免费吗？会不会偷偷扣费？</summary>
+      <p>目录里列的都是各平台官网公开的新用户政策，领到的是平台直接发到你官方账号里的额度，不经过本站。要注意两点：一是部分平台开通按量付费服务时可能要求绑卡，绑之前看清官网提示；二是免费额度用完后是否自动转付费，各家规则不同，以官网说明为准。</p>
+    </details>
+    <details class="rv">
+      <summary>这么多平台，我到底该先用哪个？</summary>
+      <p>只聊天写作，先用 DeepSeek 或通义千问的网页版，免费且不用折腾；想做视频、写代码或接 API，先看上面的「新手路线」，或者用「摇一摇」说一句你想做的事，让它帮你配一套。</p>
+    </details>
+    <details class="rv">
+      <summary>金币怎么攒？能换钱吗？</summary>
+      <p>金币可以靠每日打卡、算力农场、幸运转盘和完成新手教程获得，可兑换站内算力额度。金币是站内积分，不是货币，不能提现、不能转让交易。上面的任务乐园是预览演示，正式版上线后金币才会记入你的账户。</p>
+    </details>
+    <details class="rv">
+      <summary>为什么不在这里直接卖便宜的会员和 API？</summary>
+      <p>市面上很多低价会员和 API 来自账号共享或违规转售，轻则封号、余额清零，重则牵扯纠纷。本站只做官方与合规授权渠道，价格以官网为准，偶尔有官方活动价会标注出来。慢一点，但你的账号和钱是安全的。</p>
+    </details>
+    <details class="rv">
+      <summary>我是开发者，API 接入从哪开始？</summary>
+      <p>先去免费额度目录领两三家的赠送额度（推荐智谱、硅基流动、阿里云百炼），再看「API 接入」路线：领额度 → 拿 Key → 跑通第一次调用 → 比价选主力平台。四步走完再决定为哪家付费。</p>
+    </details>
+    <details class="rv">
+      <summary>免费额度用完了怎么办？</summary>
+      <p>先别急着充值。第一，把其他平台的免费额度也领一遍，不同平台的强项不同，换着用能撑很久；第二，回看自己的用量，很多消耗花在了重复试错上，用好新手路线里的提问模板能省一半；第三，确实高频使用再考虑付费，届时只选官方渠道，按月付、随时停。</p>
+    </details>
+
+    <details class="rv">
+      <summary>海外平台用不了怎么办？</summary>
+      <p>先看你所在地区的官方可用范围与账号要求，遵守平台条款。国内平台（DeepSeek、通义、豆包、Kimi 等）已经能覆盖绝大多数日常需求，不必执着于某一家海外产品。</p>
+    </details>
+    <details class="rv">
+      <summary>活动和金币奖励什么时候正式上线？</summary>
+      <p>本页的打卡、农场、转盘均为预览演示，金币不保存、不入账。正式版上线后会公布完整的活动日历、金币兑换规则与防刷机制，请以正式公告为准。</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="f-logo">AI算力站 <span style="font-size:.78rem;border:1px solid #5a6a9b;border-radius:99px;padding:1px 8px">预览版</span></div>
+        <p style="margin:12px 0 0;line-height:1.7">帮新手把 AI 先免费用起来：免费额度目录、新手路线、教程文章、金币任务与合规购买指引，一站整理清楚。</p>
+        <p style="margin:10px 0 0">原则：不代充 · 不转售 · 不碰共享账号</p>
+      </div>
+      <div><h4>快速导航</h4><ul>
+        <li><a href="#free">免费领算力</a></li>
+        <li><a href="#buy">便宜买会员</a></li>
+        <li><a href="#api">API 专区</a></li>
+        <li><a href="#tutorials">新手教程</a></li>
+        <li><a href="#events">活动专区</a></li>
+        <li><a href="#tools">工具推荐</a></li>
+      </ul></div>
+      <div><h4>关于我们</h4><ul>
+        <li><a href="#concepts">看懂 Token / 金币 / API</a></li>
+        <li><a href="#stories">用户故事</a></li>
+        <li><a href="#rank">热门领取榜</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#tasks">金币任务乐园</a></li>
+        <li><a href="#spin">摇一摇推荐</a></li>
+      </ul></div>
+      <div><h4>友情链接</h4><ul>
+        <li><a href="https://www.deepseek.com" target="_blank" rel="noopener">DeepSeek 官网</a></li>
+        <li><a href="https://tongyi.aliyun.com" target="_blank" rel="noopener">通义千问</a></li>
+        <li><a href="https://siliconflow.cn" target="_blank" rel="noopener">硅基流动</a></li>
+        <li><a href="https://aistudio.google.com" target="_blank" rel="noopener">Google AI Studio</a></li>
+        <li><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></li>
+      </ul></div>
+    </div>
+    <div class="bottom">
+      <span>联系与反馈：正式版上线后公布官方邮箱与社群入口，预览版先通过本页审核反馈。</span>
+      <span>免责声明：免费额度、价格与活动信息均整理自各平台官方公开信息，可能随时调整，请以官网为准；本站不经手账号、密码与支付。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- 滚动字幕条 ----
+  var tickerItems = ['DeepSeek 网页版免费开聊','通义千问长文档解析免费体验','智谱 AI 新用户体验包','硅基流动注册赠送额度','阿里云百炼多模型免费额度','Google AI Studio 免费层','豆包 Kimi 网页版免费','ChatGPT Claude 免费版可用','新手路线三步上手','打卡种菜转盘 天天攒金币'];
+  var half = tickerItems.map(function(t){ return '<span>' + t + '</span><i>✦</i>'; }).join('');
+  document.getElementById('marqueeTrack').innerHTML = half + half;
+
+  // ---- Hero 金币雨 ----
+  if(!reduced){
+    var rain = document.getElementById('coinRain');
+    var coinCount = window.innerWidth < 640 ? 7 : 16;
+    for(var i=0;i<coinCount;i++){
+      var c = document.createElement('span');
+      c.className = 'coin';
+      var size = 18 + Math.random()*20;
+      c.style.width = size + 'px'; c.style.height = size + 'px';
+      c.style.left = (Math.random()*97) + '%';
+      c.style.fontSize = (size*0.42) + 'px';
+      c.style.animationDuration = (7 + Math.random()*7) + 's';
+      c.style.animationDelay = (-Math.random()*12) + 's';
+      c.textContent = '币';
+      rain.appendChild(c);
+    }
+  }
+
+  // ---- 移动端汉堡菜单 ----
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if(burgerBtn && mobileMenu){
+    burgerBtn.addEventListener('click', function(){
+      var open = mobileMenu.classList.toggle('open');
+      burgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burgerBtn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    });
+    mobileMenu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); burgerBtn.setAttribute('aria-expanded','false'); });
+    });
+  }
+
+  // ---- 免费额度分类筛选 ----
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var filterCount = document.getElementById('filterCount');
+  function applyFilter(cat){
+    var cards = document.querySelectorAll('#dirGrid .dcard');
+    var shown = 0;
+    cards.forEach(function(card){
+      var ok = (cat === 'all' || card.getAttribute('data-cat') === cat);
+      card.hidden = !ok;
+      if(ok) shown++;
+    });
+    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === cat ? 'true' : 'false'); });
+    if(filterCount) filterCount.textContent = '显示 ' + shown + ' / ' + cards.length + ' 家';
+  }
+  filterBtns.forEach(function(b){
+    b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-filter')); });
+  });
+  document.querySelectorAll('[data-filter-link]').forEach(function(a){
+    a.addEventListener('click', function(){ applyFilter(a.getAttribute('data-filter-link')); });
+  });
+
+  // ---- 热度条（宽度已在 HTML 中按 data-w 渲染，这里仅同步一次） ----
+  function fillHeat(scope){
+    scope.querySelectorAll('.heat-bar i').forEach(function(bar){ bar.style.width = bar.getAttribute('data-w') + '%'; });
+  }
+  fillHeat(document);
+
+  // ---- 金币系统（页面内演示，不保存） ----
+  var coins = 120;
+  function renderCoins(){
+    document.querySelectorAll('.coinBal').forEach(function(el){ el.textContent = coins; });
+  }
+  function flyCoin(fromEl, done){
+    if(!fromEl || reduced || !fromEl.getBoundingClientRect){ if(done) done(); return; }
+    var target = document.querySelector('header .coin-pill');
+    var r1 = fromEl.getBoundingClientRect(), r2 = target.getBoundingClientRect();
+    var fly = document.createElement('span');
+    fly.className = 'fly-coin'; fly.textContent = '币';
+    fly.style.position = 'fixed';
+    fly.style.left = (r1.left + r1.width/2 - 13) + 'px';
+    fly.style.top = (r1.top + r1.height/2 - 13) + 'px';
+    document.body.appendChild(fly);
+    var dx = (r2.left + r2.width/2) - (r1.left + r1.width/2);
+    var dy = (r2.top + r2.height/2) - (r1.top + r1.height/2);
+    if(fly.animate){
+      var anim = fly.animate([
+        {transform:'translate(0,0) scale(1)', opacity:1},
+        {transform:'translate(' + dx*0.5 + 'px,' + (dy - 90) + 'px) scale(1.15)', opacity:1, offset:.55},
+        {transform:'translate(' + dx + 'px,' + dy + 'px) scale(.55)', opacity:.85}
+      ], {duration:750, easing:'cubic-bezier(.3,.7,.4,1)'});
+      anim.onfinish = function(){ fly.remove(); if(done) done(); };
+    } else {
+      setTimeout(function(){ fly.remove(); if(done) done(); }, 60);
+    }
+  }
+  function addCoins(n, fromEl){
+    flyCoin(fromEl, function(){
+      coins += n; renderCoins();
+      var pill = document.querySelector('header .coin-pill');
+      if(pill && pill.animate){ pill.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}], {duration:320}); }
+    });
+  }
+  renderCoins();
+
+  // ---- 每日打卡 ----
+  var weekRow = document.getElementById('weekRow');
+  var dayNames = ['一','二','三','四','五','六','日'];
+  var todayIdx = (new Date().getDay() + 6) % 7;
+  for(var d=0; d<7; d++){
+    var day = document.createElement('div');
+    day.className = 'day' + (d < todayIdx ? ' done' : '') + (d === todayIdx ? ' today' : '');
+    day.innerHTML = '<div class="dot">' + (d < todayIdx ? '✓' : dayNames[d]) + '</div><small>周' + dayNames[d] + '</small>';
+    weekRow.appendChild(day);
+  }
+  var checkinBtn = document.getElementById('checkinBtn');
+  checkinBtn.addEventListener('click', function(){
+    var todayEl = weekRow.children[todayIdx];
+    todayEl.classList.add('done');
+    todayEl.querySelector('.dot').textContent = '✓';
+    addCoins(20, checkinBtn);
+    checkinBtn.disabled = true;
+    checkinBtn.textContent = '今日已打卡，明天再来';
+  });
+
+  // ---- 算力农场 ----
+  var SPROUT = '<svg width="44" height="44" viewBox="0 0 60 60"><path d="M30 54 V32" stroke="#2e9e5b" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M30 34 C30 24 23 17 12 17 c0 11 7 17 18 17 Z" fill="#3cb96e"/><path d="M30 28 c0 -10 7 -15 16 -15 c0 10 -6 15 -16 15 Z" fill="#57d488"/></svg>';
+  var farmRow = document.getElementById('farmRow');
+  var plots = [];
+  function plotSVG(stage){
+    if(stage === 0) return '<span class="hint">点我播种</span>';
+    if(stage === 1) return '<svg width="30" height="30" viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="10" ry="7" fill="#5d3a14"/><path d="M30 32 q1 -8 7 -11" stroke="#3cb96e" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="hint">发芽中</span>';
+    if(stage === 2) return '<span style="display:block;transform:scale(.62)">' + SPROUT + '</span><span class="hint">生长中</span>';
+    if(stage === 3) return '<span style="display:block;transform:scale(.88)">' + SPROUT + '</span><span class="hint">快成熟了</span>';
+    return '<span style="display:block;position:relative">' + SPROUT + '<span style="position:absolute;right:-13px;top:-7px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffefa8,#f5b921 70%);border:2px solid #d99a06;display:grid;place-items:center;font-size:.62rem;font-weight:900;color:#8a5a00">币</span></span><span class="hint">点我收获 +15</span>';
+  }
+  function renderPlot(p){ p.el.innerHTML = '<span class="soil"></span>' + plotSVG(p.stage); }
+  function growPlot(p){
+    if(p.stage >= 4) return;
+    p.timer = setTimeout(function(){
+      p.stage++;
+      renderPlot(p);
+      if(p.stage < 4) growPlot(p);
+    }, reduced ? 60 : 850);
+  }
+  function plantPlot(p){ if(p.stage === 0){ p.stage = 1; renderPlot(p); growPlot(p); } }
+  for(var pi=0; pi<3; pi++){
+    var plotEl = document.createElement('div');
+    plotEl.className = 'plot';
+    plotEl.setAttribute('role','button');
+    plotEl.setAttribute('aria-label','农场土地，点按播种或收获');
+    var p = {el: plotEl, stage: 0, timer: null};
+    plots.push(p);
+    renderPlot(p);
+    (function(pp){
+      pp.el.addEventListener('click', function(){
+        if(pp.stage === 0){ plantPlot(pp); }
+        else if(pp.stage === 4){
+          addCoins(15, pp.el);
+          pp.stage = 0; renderPlot(pp);
+        }
+      });
+    })(p);
+    farmRow.appendChild(plotEl);
+  }
+  document.getElementById('farmBtn').addEventListener('click', function(){ plots.forEach(plantPlot); });
+
+  // ---- 幸运大转盘 ----
+  var prizes = [
+    {label:'10 金币', coins:10, color:'#7c5cff'},
+    {label:'50 金币', coins:50, color:'#ffb020'},
+    {label:'5 金币', coins:5, color:'#2ea8ff'},
+    {label:'20 金币', coins:20, color:'#ff5d8f'},
+    {label:'再接再厉', coins:0, color:'#5a6a8a'},
+    {label:'15 金币', coins:15, color:'#0aa37e'},
+    {label:'5 金币', coins:5, color:'#ff6a3d'},
+    {label:'30 金币', coins:30, color:'#3859e8'}
+  ];
+  var rotor = document.getElementById('wheelRotor');
+  function polar(cx, cy, r, deg){ var rad = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)]; }
+  var svgNS = 'http://www.w3.org/2000/svg';
+  var rim = document.createElementNS(svgNS, 'circle');
+  rim.setAttribute('cx', 100); rim.setAttribute('cy', 100); rim.setAttribute('r', 99); rim.setAttribute('fill', '#d99a06');
+  rotor.appendChild(rim);
+  prizes.forEach(function(pz, i){
+    var a0 = i * 45, a1 = a0 + 45;
+    var p1 = polar(100, 100, 94, a0), p2 = polar(100, 100, 94, a1);
+    var path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', 'M100 100 L' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' A94 94 0 0 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' Z');
+    path.setAttribute('fill', pz.color);
+    path.setAttribute('stroke', '#fff'); path.setAttribute('stroke-width', '2');
+    rotor.appendChild(path);
+    var tp = polar(100, 100, 66, a0 + 22.5);
+    var text = document.createElementNS(svgNS, 'text');
+    text.setAttribute('x', tp[0]); text.setAttribute('y', tp[1]);
+    text.setAttribute('text-anchor', 'middle'); text.setAttribute('dominant-baseline', 'middle');
+    text.setAttribute('fill', '#fff'); text.setAttribute('font-size', pz.coins ? '12.5' : '10.5'); text.setAttribute('font-weight', '900');
+    text.setAttribute('transform', 'rotate(' + (a0 + 22.5) + ' ' + tp[0] + ' ' + tp[1] + ')');
+    text.textContent = pz.label;
+    rotor.appendChild(text);
+  });
+  var wheelBtn = document.getElementById('wheelBtn');
+  var rotation = 0, spinning = false;
+  wheelBtn.addEventListener('click', function(){
+    if(spinning) return;
+    spinning = true; wheelBtn.disabled = true; wheelBtn.textContent = '转盘飞转中…';
+    var weights = [16, 4, 18, 10, 16, 14, 18, 6];
+    var totalW = weights.reduce(function(a, b){ return a + b; }, 0);
+    var roll = Math.random() * totalW, idx = 0;
+    for(var wi=0; wi<weights.length; wi++){ roll -= weights[wi]; if(roll <= 0){ idx = wi; break; } }
+    var centerAngle = idx * 45 + 22.5;
+    var target = 360 * 5 + (360 - centerAngle);
+    rotation += target - (rotation % 360);
+    rotor.style.transform = 'rotate(' + rotation + 'deg)';
+    setTimeout(function(){
+      spinning = false; wheelBtn.disabled = false;
+      var pz = prizes[idx];
+      if(pz.coins > 0){
+        addCoins(pz.coins, wheelBtn);
+        wheelBtn.textContent = '中了 ' + pz.coins + ' 金币，再转一次';
+      } else {
+        wheelBtn.textContent = '差一点点，再转一次';
+      }
+    }, reduced ? 80 : 4650);
+  });
+
+  // ---- 新手路线 ----
+  var routes = {
+    write: { title: "聊天写作路线", who: "适合：写文案、写总结、改简历、做小红书和公众号内容的人。零基础，第一天就能用上。", steps: [
+      ["第一步 · 先免费用", "打开 DeepSeek 或通义千问网页版，直接开聊。把你平时写的东西丢给它：先让它出大纲，你再改，比从零写快得多。"],
+      ["第二步 · 学会提要求", "好回答来自好问题：说清身份、目标、字数和语气。比如「你是小红书博主，帮我把这段产品介绍改成 200 字种草文案」。"],
+      ["第三步 · 固定成模板", "把好用的提问方式存下来反复用。写得多了，再考虑要不要开会员提速，免费版对多数人够用。"] ] },
+    video: { title: "做视频路线", who: "适合：想做短视频、口播、产品展示，又不会剪辑的人。从文案到成片，AI 能包大半。", steps: [
+      ["第一步 · 文案先行", "先用对话模型把选题和脚本写出来：钩子 3 秒、正文 40 秒、结尾一句话。用上面的写作路线就能搞定。"],
+      ["第二步 · 画面与配音", "用视频生成工具把脚本变成画面，配音用 AI 合成音色。先做 3 条练手，别一上来追求爆款。"],
+      ["第三步 · 剪辑成片", "用剪辑工具的 AI 功能自动加字幕、卡节奏。发布后看数据，哪类选题完播高就多做哪类。"] ] },
+    code: { title: "写代码路线", who: "适合：程序员提效，或完全不会代码、想让 AI 帮你做个小工具的人。", steps: [
+      ["第一步 · 对话式编程", "在 DeepSeek 网页版或编程助手里，用大白话描述你想要的功能，让它生成代码并逐行解释，先跑起来再说。"],
+      ["第二步 · 进编辑器", "把 AI 装进代码编辑器，边写边补全、报错直接问。不会读代码也没关系，先学会描述问题和验证结果。"],
+      ["第三步 · 做成小产品", "从小脚本开始：自动整理文件、批量改名、爬公开数据。做成一个能用的东西，比看十篇教程都管用。"] ] },
+    api: { title: "API 接入路线", who: "适合：开发者和团队，要把 AI 接进自己的产品、网站或自动化流程里。", steps: [
+      ["第一步 · 领免费额度", "去上方目录领智谱、硅基流动、阿里云百炼的赠送额度，三家都领，够你把接口全试一遍。"],
+      ["第二步 · 跑通第一次调用", "在控制台创建 API Key，照官方文档发第一个请求。注意：Key 只放服务端，别写进前端代码，更别发给别人。"],
+      ["第三步 · 比价定主力", "同一批真实任务在三家各跑一遍，比质量、速度和单价，再决定主力用哪家付费。别只看标价，看实际消耗。"] ] }
+  };
+  var panel = document.getElementById('routePanel');
+  function renderRoute(key){
+    var r = routes[key];
+    var html = '<h3>' + r.title + '</h3><p class="who">' + r.who + '</p><div class="route-steps">';
+    r.steps.forEach(function(s){ html += '<div class="rs"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; });
+    panel.innerHTML = html + '</div>';
+  }
+  renderRoute('write');
+  document.querySelectorAll('.tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(b){ b.setAttribute('aria-selected','false'); });
+      btn.setAttribute('aria-selected','true');
+      renderRoute(btn.getAttribute('data-route'));
+    });
+  });
+
+  // ---- 摇一摇老虎机 ----
+  var pools = {
+    general: {
+      agents: [["文案搭子","擅长把大白话改成能发的稿子，文案、标题、脚本都行"],["资料管家","擅长搜集、归类、总结长资料，交给他不会乱"],["效率秘书","擅长拆任务、排日程、盯进度，适合杂事多的人"],["数据助手","擅长读表格、算账、做图表，数字的事交给他"]],
+      models: [["DeepSeek","中文强、免费额度友好，日常任务性价比之选"],["通义千问","多模态全面，读文档看图都行"],["智谱 GLM","中文理解扎实，API 体验包好领"],["Gemini（AI Studio）","长上下文和多模态出色，免费层大方"]],
+      skills: [["长文总结","把几万字的资料压成一页要点"],["表格处理","清洗、统计、透视，一句话出结果"],["联网搜索","先查最新资料再回答，不凭记忆乱编"],["图片理解","看图说话：识图、提取图中文字、比对差异"]]
+    },
+    video: {
+      agents: [["短视频策划","从选题、钩子到脚本结构，一条龙帮你想"],["口播教练","帮你把书面稿改成说出来顺嘴的口播稿"]],
+      models: [["通义千问","中文脚本和分镜描述都稳"],["DeepSeek","批量出选题和标题，速度快还省钱"]],
+      skills: [["分镜脚本","把文案拆成镜头表，照着拍就行"],["AI 配音","文字转语音，多音色可选，不用自己录"],["自动字幕","成片自动上字幕，还能顺手纠错别字"]]
+    },
+    code: {
+      agents: [["结对程序员","边写边解释，报错陪你一起查"],["代码审查员","专挑 bug 和坏味道，提交前先过他这关"]],
+      models: [["DeepSeek","代码能力强，API 价格低，练手不心疼"],["智谱 GLM","中文注释和需求理解到位"]],
+      skills: [["代码补全","在编辑器里实时续写，越用越懂你"],["报错翻译","把看不懂的报错翻成人话加解法"],["文档生成","根据代码自动写说明文档"]]
+    },
+    shop: {
+      agents: [["店铺文案手","商品标题、详情页、种草文案一套搞定"],["客服分身","按你的话术先答常见问题，答不了再转你"]],
+      models: [["通义千问","电商文案语感好，还能看商品图"],["DeepSeek","批量改写标题和卖点，量大管够"]],
+      skills: [["图片理解","看商品图自动提炼卖点"],["批量改写","一百个商品标题一次改完"],["评价总结","把几百条评价总结成三个优点两个槽点"]]
+    }
+  };
+  function pickCategory(text){
+    if(/视频|口播|剪辑|短视频|抖音/.test(text)) return 'video';
+    if(/代码|程序|编程|开发|脚本|bug/i.test(text)) return 'code';
+    if(/店|商品|电商|小红书|卖货|客服/.test(text)) return 'shop';
+    return 'general';
+  }
+  function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  var ITEM_H = 64, SPIN_LEN = 16;
+  var reelEls = [
+    {strip: document.getElementById('stripAgent'), desc: document.getElementById('descAgent'), box: document.getElementById('reelAgent')},
+    {strip: document.getElementById('stripModel'), desc: document.getElementById('descModel'), box: document.getElementById('reelModel')},
+    {strip: document.getElementById('stripSkill'), desc: document.getElementById('descSkill'), box: document.getElementById('reelSkill')}
+  ];
+  reelEls.forEach(function(r){ r.strip.innerHTML = '<div class="reel-item">等待摇取</div>'; });
+  function spinReel(reel, poolItems, result, duration, onStop){
+    var html = '';
+    for(var i=0;i<SPIN_LEN-1;i++){ html += '<div class="reel-item">' + rand(poolItems)[0] + '</div>'; }
+    html += '<div class="reel-item">' + result[0] + '</div>';
+    reel.strip.style.transition = 'none';
+    reel.strip.style.transform = 'translateY(0)';
+    reel.strip.innerHTML = html;
+    void reel.strip.offsetHeight;
+    reel.strip.style.transition = 'transform ' + duration + 'ms cubic-bezier(.12,.72,.1,1)';
+    reel.strip.style.transform = 'translateY(' + (-(SPIN_LEN-1)*ITEM_H) + 'px)';
+    setTimeout(function(){
+      reel.desc.textContent = result[1];
+      reel.box.classList.remove('landed'); void reel.box.offsetWidth; reel.box.classList.add('landed');
+      onStop();
+    }, reduced ? 60 : duration);
+  }
+  var spinForm = document.getElementById('spinForm');
+  var spinBtn = document.getElementById('spinBtn');
+  var spinWhy = document.getElementById('spinWhy');
+  spinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(spinBtn.disabled) return;
+    var text = document.getElementById('spinInput').value.trim();
+    var pool = pools[pickCategory(text)];
+    var results = [rand(pool.agents), rand(pool.models), rand(pool.skills)];
+    var poolLists = [pool.agents, pool.models, pool.skills];
+    spinBtn.disabled = true; spinBtn.textContent = '滚轮飞转中…';
+    spinWhy.textContent = '滚轮依次停稳中，好组合马上就来…';
+    reelEls.forEach(function(r){ r.desc.textContent = '···'; });
+    var stopped = 0;
+    reelEls.forEach(function(reel, k){
+      spinReel(reel, poolLists[k], results[k], 1150 + k*600, function(){
+        stopped++;
+        if(stopped === 3){
+          spinBtn.disabled = false; spinBtn.textContent = '再拉一次';
+          var esc = text.replace(/</g,'&lt;');
+          if(text){
+            spinWhy.innerHTML = '你想做的是「' + esc + '」——配了 <b>' + results[0][0] + '</b> 牵头、<b>' + results[1][0] + '</b> 动脑、加上「' + results[2][0] + '」技能。先去免费额度目录把 ' + results[1][0] + ' 的额度领了，今天就能开干。摇出组合，演示金币 +5 已到账。';
+          } else {
+            spinWhy.innerHTML = '这套是 <b>' + results[0][0] + ' + ' + results[1][0] + ' + ' + results[2][0] + '</b>。想更贴合的话，在上面写一句你想做的事再摇。演示金币 +5 已到账。';
+          }
+          addCoins(5, spinBtn);
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

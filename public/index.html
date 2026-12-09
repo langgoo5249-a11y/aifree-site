@@ -1721,5 +1721,21 @@ var sc=document.createElement('div');sc.className='scene';
 sc.innerHTML='<span class="sun">☀️</span><span class="cloud2" style="top:6%">☁️</span><span class="cloud2" style="top:18%;animation-delay:-12s;font-size:52px">☁️</span><span class="cloud2" style="top:30%;animation-delay:-20s;font-size:44px">☁️</span><div class="hill" style="right:-10%;width:72%;height:300px"></div><div class="hill" style="left:-18%;width:60%;height:240px;opacity:.75"></div><span class="island">🏝️</span><span class="balloon2">🎈</span><span class="castle">🏰</span><span class="bigtree">🌳</span><span class="falls">💦</span><span class="coin2" style="right:38%;bottom:44%">🪙</span><span class="coin2" style="right:20%;bottom:52%;animation-delay:-1.2s">🪙</span><span class="coin2" style="right:30%;top:22%;animation-delay:-2s">🪙</span>';
 h.insertBefore(sc,h.firstChild);})();
 </script>
+<style>
+.scene .rainbow{position:absolute;right:8%;top:2%;font-size:190px;opacity:.85;animation:castlefloat 9s ease-in-out infinite}
+.scene .ferris2{position:absolute;right:47%;bottom:26%;font-size:120px;animation:ferrisspin 18s linear infinite;opacity:.95}
+.scene .house{position:absolute;font-size:64px;animation:castlefloat 6.5s ease-in-out infinite}
+.scene .flower{position:absolute;font-size:34px;animation:treesway 2.8s ease-in-out infinite;transform-origin:50% 100%}
+.scene .bird{position:absolute;font-size:36px;animation:cloudmove 20s linear infinite}
+.scene .star2{position:absolute;color:#fff;font-size:28px;animation:starblink 1.7s ease-in-out infinite;text-shadow:0 0 12px #ffe066}
+.scene .mush{position:absolute;font-size:48px;animation:coinfloat 4s ease-in-out infinite}
+.scene .tent{position:absolute;font-size:76px;animation:castlefloat 7.5s ease-in-out infinite reverse}
+@media (max-width:900px){.scene .rainbow{font-size:110px}.scene .ferris2{font-size:76px;right:56%}}
+</style>
+<script>
+(function(){var sc=document.querySelector('.scene');if(!sc||sc.querySelector('.rainbow'))return;
+var extra='<span class="rainbow">🌈</span><span class="ferris2">🎡</span><span class="bird" style="top:12%">🕊️</span><span class="bird" style="top:24%;animation-delay:-9s;font-size:28px">🦋</span><span class="house" style="right:12%;bottom:34%">🏡</span><span class="house" style="right:40%;bottom:16%;font-size:52px;animation-delay:-3s">🏠</span><span class="tent" style="right:28%;bottom:6%">🎪</span><span class="mush" style="right:8%;bottom:8%">🍄</span><span class="mush" style="right:52%;bottom:10%;font-size:38px;animation-delay:-2s">🍄</span><span class="flower" style="right:18%;bottom:4%">🌸</span><span class="flower" style="right:36%;bottom:3%;animation-delay:-1s">🌻</span><span class="flower" style="right:58%;bottom:5%;animation-delay:-.6s">🌷</span><span class="flower" style="right:6%;bottom:16%;animation-delay:-1.8s">🌼</span><span class="star2" style="right:24%;top:14%">✦</span><span class="star2" style="right:54%;top:26%;animation-delay:-.8s">✦</span><span class="star2" style="right:14%;top:38%;animation-delay:-.4s">✦</span><span class="coin2" style="right:46%;bottom:58%;animation-delay:-.7s">🪙</span><span class="coin2" style="right:10%;bottom:46%;animation-delay:-1.9s">🪙</span>';
+sc.insertAdjacentHTML('beforeend',extra);})();
+</script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 
 ### D1 绑定步骤（老大/运维在 Cloudflare 后台或 wrangler 执行）
 1. 建库：`wrangler d1 create aifree-db`，记下返回的 database_id
-2. 取消 `wrangler.toml` 里 d1_databases 三行注释，把 `REPLACE_WITH_D1_DATABASE_ID` 换成真实 ID
+2. 取消 `wrangler.toml` 里 main、assets binding、d1_databases 注释，把 `REPLACE_WITH_D1_DATABASE_ID` 换成真实 ID
 3. 建表：`wrangler d1 execute aifree-db --remote --file=schema.sql`
 4. 推送仓库自动部署；部署后访问 /account.html 注册验证
    （若用 Pages 控制台部署，也可在 Pages 项目 Settings → Functions → D1 database bindings 添加绑定名 DB）

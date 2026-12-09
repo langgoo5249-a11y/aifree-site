@@ -1796,5 +1796,15 @@ header.top{background:linear-gradient(160deg,#1b0f4d,#2a1666) !important}
 for(var i=0;i<5;i++){var st=document.createElement('span');st.className='stream';st.style.top=(10+i*18)+'%';st.style.animationDelay=(-i*0.7)+'s';sc.appendChild(st);}
 var glow=document.createElement('div');glow.style.cssText='position:absolute;right:8%;bottom:6%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(110,231,255,.4),transparent 65%);animation:chippulse 2.6s ease-in-out infinite';sc.appendChild(glow);})();
 </script>
+<style>
+.aiscene .stream{transform:rotate(-14deg);opacity:.45 !important;box-shadow:none !important;height:3px !important}
+.aiscene .coin3{right:4% !important}
+.aiscene .token{right:auto !important}
+#gbot .bubble{right:96px !important;bottom:10px !important}
+</style>
+<script>
+(function(){document.querySelectorAll('.aiscene .coin3').forEach(function(c,i){c.style.right=(3+i*4)+'%';c.style.left='auto';});
+document.querySelectorAll('.aiscene .token').forEach(function(t,i){t.style.right=(6+i*9)+'%';t.style.top=(8+i*7)+'%';t.style.bottom='auto';});})();
+</script>
 </body>
 </html>

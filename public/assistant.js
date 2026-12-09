@@ -59,20 +59,7 @@
     }).join("") + "</div>" +
     '<button class="close" id="gbotClose" aria-label="收起机器人助手">×</button>' +
     '<button class="face" id="gbotFace" aria-label="机器人助手，点开引导菜单">' +
-    '<svg viewBox="0 0 200 210" width="100%" height="100%">' +
-    '<path d="M48 62 L38 18 L84 40 Z" fill="#ff8fb5"/><path d="M152 62 L162 18 L116 40 Z" fill="#ff8fb5"/>' +
-    '<path d="M52 54 L46 30 L72 42 Z" fill="#ffd3e2"/><path d="M148 54 L154 30 L128 42 Z" fill="#ffd3e2"/>' +
-    '<ellipse cx="100" cy="118" rx="76" ry="72" fill="#fff1f6"/>' +
-    '<ellipse cx="66" cy="76" rx="36" ry="18" fill="#fff" opacity=".75" transform="rotate(-22 66 76)"/>' +
-    '<path d="M100 30 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 Z" fill="#ffd34d"/>' +
-    '<ellipse cx="72" cy="112" rx="13" ry="17" fill="#3a2430"/><ellipse cx="128" cy="112" rx="13" ry="17" fill="#3a2430"/>' +
-    '<circle cx="77" cy="105" r="5" fill="#fff"/><circle cx="133" cy="105" r="5" fill="#fff"/>' +
-    '<circle cx="68" cy="120" r="2.6" fill="#fff"/><circle cx="124" cy="120" r="2.6" fill="#fff"/>' +
-    '<ellipse cx="46" cy="136" rx="12" ry="8" fill="#ffb3cc"/><ellipse cx="154" cy="136" rx="12" ry="8" fill="#ffb3cc"/>' +
-    '<path d="M88 136 Q100 150 112 136" stroke="#3a2430" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-    '<ellipse cx="68" cy="196" rx="17" ry="9" fill="#ff8fb5"/><ellipse cx="132" cy="196" rx="17" ry="9" fill="#ff8fb5"/>' +
-    '<circle cx="100" cy="168" r="12" fill="#ffd34d"/><text x="100" y="174" text-anchor="middle" font-size="13" font-weight="900" fill="#8a5a00">币</text>' +
-    '</svg></button>';
+    '<img src="/mascot.png" alt="机器人助手" style="width:100%;height:100%;object-fit:contain;pointer-events:none">'</button>';
   document.body.appendChild(root);
 
   var i = 0, bubble = root.querySelector("#gbotBubble");

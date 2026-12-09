@@ -1781,5 +1781,20 @@ header.top{background:linear-gradient(160deg,#1b0f4d,#2a1666) !important}
 .aiscene .orbit{width:380px !important;height:380px !important;right:11% !important;bottom:14% !important}
 .aiscene .token{font-size:14px}
 </style>
+<style>
+.aiscene .grid-bg{animation-duration:4s !important;background-size:44px 44px !important}
+.aiscene .stream{height:6px !important;width:260px !important;animation-duration:2.2s !important;box-shadow:0 0 18px #6ee7ff}
+.aiscene .chip{font-size:118px !important;right:21% !important;bottom:31% !important;animation-duration:2.4s !important}
+.aiscene .orbit{width:330px !important;height:330px !important;right:14% !important;bottom:18% !important;animation-duration:18s !important}
+.aiscene .orbit i{width:54px !important;height:54px !important}
+.aiscene .orbit img{width:36px !important;height:36px !important}
+.aiscene .coin3{font-size:34px !important}
+.roam-logo{display:none !important}
+</style>
+<script>
+(function(){var sc=document.querySelector('.aiscene');if(!sc)return;
+for(var i=0;i<5;i++){var st=document.createElement('span');st.className='stream';st.style.top=(10+i*18)+'%';st.style.animationDelay=(-i*0.7)+'s';sc.appendChild(st);}
+var glow=document.createElement('div');glow.style.cssText='position:absolute;right:8%;bottom:6%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(110,231,255,.4),transparent 65%);animation:chippulse 2.6s ease-in-out infinite';sc.appendChild(glow);})();
+</script>
 </body>
 </html>

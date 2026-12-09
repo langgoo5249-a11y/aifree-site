@@ -458,6 +458,32 @@
   header.top{position:fixed;top:0;left:0;right:0;z-index:80}
   body{padding-top:76px}
   @media (max-width:600px){ body{padding-top:68px} }
+
+  /* 整站升级包：动态胶囊/钱包面板/子菜单横幅/导览/页脚渐变/背景切换 */
+  .ticker-pill{display:none;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:700;color:var(--muted);max-width:300px;white-space:nowrap;overflow:hidden}
+  .ticker-pill .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none;animation:pulse 1.6s infinite}
+  @media (min-width:1400px){ .ticker-pill{display:inline-flex} }
+  .dropdown .drop-tag{font-size:.8rem;color:var(--muted);font-weight:700;padding:6px 12px 8px}
+  .dropdown .drop-banner{display:block;margin-top:8px;background:linear-gradient(90deg,#7c5cff,#0aa37e);color:#fff !important;
+    border-radius:14px;padding:11px 14px;font-weight:900;text-align:center}
+  .wallet{position:absolute;top:calc(100% + 10px);right:0;width:264px;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;box-shadow:var(--shadow-lg);padding:16px;display:none;z-index:90;color:var(--ink)}
+  .wallet.open{display:block;animation:dropin .18s ease}
+  .wallet .bal{font-size:1.7rem;font-weight:900}
+  .wallet .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .wallet .grid a{background:var(--surface2);border-radius:14px;padding:10px;color:var(--ink);font-weight:800;font-size:.85rem}
+  .wallet .grid a small{display:block;color:var(--muted);font-weight:600;font-size:.72rem;margin-top:2px}
+  .utility-wrap{position:relative;display:inline-flex}
+  .bg-btn{background:none;border:0;cursor:pointer;font-size:1rem;padding:6px;border-radius:99px}
+  .bg-btn:hover{background:var(--surface2)}
+  body.bg-aurora .hero{background:linear-gradient(120deg,#0f766e,#7c5cff 55%,#ec4899)}
+  body.bg-dots .hero{background:radial-gradient(circle at 20% 20%,#38bdf8,#7c5cff 60%,#312e81)}
+  footer{background:linear-gradient(90deg,#ffe4f1,#fff3c4) !important;color:#5b4a2f !important}
+  footer a{color:#7c4a12 !important}
+  .tour-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;background:#171321;color:#fff;
+    border-radius:999px;padding:12px 20px;font-weight:800;box-shadow:0 18px 40px rgba(0,0,0,.35);display:none;max-width:92vw;text-align:center}
+  .tour-bar.on{display:block}
 </style>
 </head>
 <body>
@@ -1414,6 +1440,72 @@
 // 顶栏吸顶：滚动后加阴影区分
 (function(){var h=document.querySelector('header.top');if(!h)return;
   addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>24);},{passive:true});})();
+</script>
+
+<script>
+// 整站升级包：动态胶囊 / 子菜单标语横幅 / 金币钱包 / 背景切换 / 新手导览
+(function(){
+  var nav=document.querySelector('.nav'); if(!nav) return;
+  // 实时动态胶囊（演示数据，明确标注）
+  var tick=document.createElement('span'); tick.className='ticker-pill';
+  tick.innerHTML='<span class="dot"></span><span id="tickText"></span>';
+  var util=document.querySelector('.utility-pill');
+  if(util){ var wrap=document.createElement('span'); wrap.className='utility-wrap';
+    util.parentNode.insertBefore(wrap,util); wrap.appendChild(util);
+    nav.insertBefore(tick,wrap);
+    // 背景切换按钮
+    var bg=document.createElement('button'); bg.className='bg-btn'; bg.title='换个背景'; bg.textContent='🎨';
+    util.insertBefore(bg,util.lastElementChild);
+    var modes=['','bg-aurora','bg-dots'],mi=0;
+    bg.addEventListener('click',function(){mi=(mi+1)%3;document.body.classList.remove('bg-aurora','bg-dots');
+      if(modes[mi])document.body.classList.add(modes[mi]);});
+    // 金币钱包面板
+    var w=document.createElement('div'); w.className='wallet';
+    w.innerHTML='<div style="color:var(--muted);font-weight:800;font-size:.8rem">我的金币（预览）</div>'+
+      '<div class="bal">币 120</div><div class="grid">'+
+      '<a href="#tasks">做任务赚金币<small>打卡 · 农场 · 转盘</small></a>'+
+      '<a href="/account.html">个人中心<small>余额 · 明细 · 订单</small></a>'+
+      '<a href="#free">免费领算力<small>12 家平台额度</small></a>'+
+      '<a href="#rank">热门领取榜<small>大家都在领</small></a></div>';
+    wrap.appendChild(w);
+    var coin=util.querySelector('.coin-pill');
+    if(coin){coin.style.cursor='pointer';coin.addEventListener('click',function(e){e.stopPropagation();w.classList.toggle('open');});
+      document.addEventListener('click',function(e){if(!wrap.contains(e.target))w.classList.remove('open');});}
+  }
+  var msgs=['演示动态：有人刚领了免费额度','演示动态：热门榜第一名更新了','演示动态：有人完成今日打卡 +10 币','演示动态：新手路线被收藏了'];
+  var ti=0,tt=document.getElementById('tickText');
+  if(tt){tt.textContent=msgs[0];setInterval(function(){ti=(ti+1)%msgs.length;tt.textContent=msgs[ti];},3600);}
+  // 子菜单标语+横幅
+  var tags={'免费领算力':['官方送的免费额度，先领了再说','#rank','先看热门领取榜 →'],
+    '便宜买会员':['官方价一表看清，不花冤枉钱','#buy','看价格对比 →'],
+    '新手教程':['按顺序点就行，不用懂技术','#routes','走新手路线 →'],
+    '金币任务':['做任务攒金币，换好东西','#tasks','进入金币乐园 →']};
+  document.querySelectorAll('.nav-item').forEach(function(item){
+    var btn=item.querySelector('button'),drop=item.querySelector('.dropdown'); if(!btn||!drop)return;
+    var key=Object.keys(tags).find(function(k){return btn.textContent.indexOf(k)>-1;}); if(!key)return;
+    var t=document.createElement('div');t.className='drop-tag';t.textContent=tags[key][0];
+    drop.insertBefore(t,drop.firstChild);
+    var b=document.createElement('a');b.className='drop-banner';b.href=tags[key][1];b.textContent=tags[key][2];
+    drop.appendChild(b);
+  });
+  // 新手导览
+  var cta=document.querySelector('.hero-cta');
+  if(cta){var tour=document.createElement('button');tour.className='btn btn-glass';tour.textContent='第一次来？带我逛一圈 →';
+    cta.appendChild(tour);
+    var bar=document.createElement('div');bar.className='tour-bar';document.body.appendChild(bar);
+    var stops=[['#rank','先看热门领取榜：大家都在领什么'],['#free','再领免费额度：12 家平台一次看齐'],
+      ['#routes','新手路线：按你的情况选一条路'],['#tasks','金币乐园：打卡攒币换好东西'],['#spin','摇一摇：配一套适合你的组合']];
+    var timer=null,idx=0;
+    function stop(){if(timer)clearInterval(timer);timer=null;bar.classList.remove('on');}
+    tour.addEventListener('click',function(e){e.stopPropagation();idx=0;bar.classList.add('on');
+      function go(){if(idx>=stops.length){stop();return;}
+        bar.textContent='🐱 '+stops[idx][1]+'（点击任意处停下）';
+        var el=document.querySelector(stops[idx][0]); if(el)el.scrollIntoView({behavior:'smooth'});
+        idx++;}
+      go();timer=setInterval(go,3400);});
+    document.addEventListener('click',function(){if(timer)stop();});
+  }
+})();
 </script>
 </body>
 </html>

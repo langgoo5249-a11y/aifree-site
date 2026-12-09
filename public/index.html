@@ -1817,5 +1817,35 @@ document.querySelectorAll('.aiscene .token').forEach(function(t,i){t.style.right
 sc.querySelectorAll('.stream').forEach(function(st,i){if(i>5)st.remove();});
 sc.querySelectorAll('.token').forEach(function(t,i){t.style.right=(8+i*10)+'%';t.style.left='auto';t.style.top=(10+i*6)+'%';});})();
 </script>
+<style>
+/* 强科技感重设计：大模型小机器人 */
+.aiscene .orbit,.aiscene .token{display:none !important}
+.bot-role{position:absolute;z-index:6;width:76px;text-align:center;cursor:pointer;pointer-events:auto}
+.bot-role .body{width:62px;height:70px;margin:0 auto;background:linear-gradient(180deg,#ffffff,#cfe6ff);border-radius:26px 26px 20px 20px;box-shadow:0 14px 28px rgba(0,0,0,.4),inset 0 -8px 0 rgba(90,140,255,.25);position:relative;animation:botbob 1.15s ease-in-out infinite}
+.bot-role .body:before{content:"";position:absolute;left:50%;top:-14px;width:4px;height:14px;background:#8fd8ff;transform:translateX(-50%)}
+.bot-role .body:after{content:"";position:absolute;left:50%;top:-22px;width:12px;height:12px;border-radius:50%;background:#ffe066;box-shadow:0 0 14px #ffe066;transform:translateX(-50%)}
+.bot-role .eyes{position:absolute;top:16px;left:0;right:0;font-size:15px;letter-spacing:8px;color:#1b2a5e;font-weight:900}
+.bot-role .badge{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:34px;height:34px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.bot-role .badge img{width:24px;height:24px}
+.bot-role .name{margin-top:5px;display:inline-block;background:rgba(10,16,60,.72);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
+.bot-role .say{position:absolute;bottom:104px;left:50%;transform:translateX(-50%);background:#fff;color:#2b1660;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.bot-role.show .say{opacity:1}
+@keyframes botbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@media (max-width:900px){.bot-role{width:58px}.bot-role .body{width:48px;height:56px}}
+</style>
+<script>
+(function(){var h=document.querySelector('.hero');if(!h||h.querySelector('.bot-role'))return;
+var brands=[['deepseek','DeepSeek'],['doubao','豆包'],['kimi','Kimi'],['qwen','通义千问'],['chatgpt','ChatGPT'],['claude','Claude'],['gemini','Gemini'],['wenxin','文心一言']];
+var bots=brands.map(function(b,i){
+ var el=document.createElement('div');el.className='bot-role';
+ el.innerHTML='<span class="say">来领我的额度！</span><div class="body"><span class="eyes">● ●</span><span class="badge"><img src="/logos/'+b[0]+'.svg" alt="'+b[1]+'"></span></div><span class="name">'+b[1]+'</span>';
+ h.appendChild(el);
+ el.addEventListener('click',function(){var cards=[].slice.call(document.querySelectorAll('#free [class*=card]'));var hit=cards.find(function(c){return c.textContent.indexOf(b[1])>-1;});(hit||document.querySelector('#free')).scrollIntoView({behavior:'smooth',block:'center'});if(hit){hit.style.outline='4px solid #ffd34d';setTimeout(function(){hit.style.outline='';},3200);}});
+ return {el:el,x:.52+Math.random()*.4,y:.12+Math.random()*.68,vx:(Math.random()-.5)*.0014,vy:(Math.random()-.5)*.001};
+});
+setInterval(function(){var b=bots[Math.floor(Math.random()*bots.length)];b.el.classList.add('show');setTimeout(function(){b.el.classList.remove('show')},2200);},3000);
+function tick(){var W=h.clientWidth,H=h.clientHeight;bots.forEach(function(b){b.x+=b.vx;b.y+=b.vy;if(b.x<.48||b.x>.92)b.vx*=-1;if(b.y<.06||b.y>.8)b.vy*=-1;b.el.style.left=(b.x*W)+'px';b.el.style.top=(b.y*H)+'px';});requestAnimationFrame(tick);}
+requestAnimationFrame(tick);})();
+</script>
 </body>
 </html>

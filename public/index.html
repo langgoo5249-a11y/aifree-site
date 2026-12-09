@@ -521,6 +521,16 @@
   @keyframes logobob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
   @media (max-width:600px){ .logo-hero{gap:7px;padding:6px} .logo-hero-item{border-radius:16px;padding:9px 2px 7px}
     .logo-hero-item img{width:30px;height:30px} .logo-hero-item span{font-size:9px;margin-top:4px} }
+
+  /* 设计部定稿：对标式顶部结构 */
+  .logo{background:#fff;border-radius:999px;padding:7px 16px 7px 8px;box-shadow:0 6px 20px rgba(40,20,110,.16);display:inline-flex;align-items:center;gap:9px}
+  .logo small{display:block;font-size:10px;color:#8a7fb8;font-weight:700;line-height:1}
+  .main-nav{background:rgba(255,255,255,.92);border-radius:999px;padding:5px;box-shadow:0 6px 20px rgba(40,20,110,.14)}
+  .ticker{background:linear-gradient(90deg,#2b2140,#4c2fb8);color:#ffe9a8;font-size:13px;overflow:hidden;white-space:nowrap}
+  .ticker-in{display:inline-block;padding:7px 0;animation:tick 36s linear infinite}
+  .ticker span{margin:0 26px}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (max-width:900px){.ticker{font-size:12px}}
 </style>
 </head>
 <body>
@@ -528,17 +538,12 @@
 <header class="top">
   <div class="wrap">
     <div class="nav">
-    <a class="logo" href="#top"><span class="logo-mark">算</span>AI算力站 <small>预览版</small></a>
+    <a class="logo" href="#top"><span class="logo-mark">算</span><span>AI算力站<small>tokenfind.cn</small></span></a>
     <nav class="main-nav" aria-label="主导航">
-      <div class="nav-item"><a href="#top">首页</a></div>
-      <div class="nav-item"><button type="button" aria-haspopup="true">免费领算力 <span class="caret">▾</span></button><div class="dropdown"><a href="#rank">热门领取榜<small>大家都在领什么</small></a><a href="#free" data-filter-link="all">全部平台<small>12 家一次看齐</small></a><a href="#free" data-filter-link="domestic">国内平台<small>DeepSeek · 豆包 · Kimi 等</small></a><a href="#free" data-filter-link="overseas">海外平台<small>ChatGPT · Claude · Gemini</small></a><a href="#free" data-filter-link="cloud">云厂商<small>百炼 · 千帆 · 腾讯云</small></a></div></div>
-      <div class="nav-item"><button type="button" aria-haspopup="true">便宜买会员 <span class="caret">▾</span></button><div class="dropdown"><a href="#buy">会员价格对比<small>官方价一表看清</small></a><a href="#api">API 专区<small>按量付费怎么选</small></a><a href="/api.html">API 目录<small>平台一站看清</small></a><a href="#events">本月活动<small>官方优惠别错过</small></a></div></div>
-      <div class="nav-item"><a href="#api">API专区</a></div>
-      <div class="nav-item"><button type="button" aria-haspopup="true">新手教程 <span class="caret">▾</span></button><div class="dropdown"><a href="#routes">新手路线<small>按人群分四条路</small></a><a href="#tutorials">教程文章<small>分类文章卡片墙</small></a><a href="#concepts">看懂三词<small>Token · 金币 · API</small></a><a href="#spin">摇一摇推荐<small>配一套适合你的组合</small></a></div></div>
-      <div class="nav-item"><a href="#tasks">金币任务<span class="badge-earn">赚</span></a></div>
-      <div class="nav-item"><a href="#events">活动专区</a></div>
-      <div class="nav-item"><a href="#tools">工具推荐</a></div>
-      <div class="nav-item"><a href="#faq">常见问题</a></div>
+      <div class="nav-item"><button type="button" aria-haspopup="true">白嫖算力 <span class="caret">▾</span></button><div class="dropdown"><a href="#rank">热门领取榜<small>大家都在领什么</small></a><a href="#free" data-filter-link="all">全部平台<small>12 家一次看齐</small></a><a href="#free" data-filter-link="domestic">国内平台<small>DeepSeek · 豆包 · Kimi 等</small></a><a href="#free" data-filter-link="overseas">海外平台<small>ChatGPT · Claude · Gemini</small></a><a href="#free" data-filter-link="cloud">云厂商<small>百炼 · 千帆 · 腾讯云</small></a></div></div>
+      <div class="nav-item"><button type="button" aria-haspopup="true">算力特惠 <span class="caret">▾</span></button><div class="dropdown"><a href="#buy">会员价格对比<small>官方价一表看清</small></a><a href="#api">API 专区<small>按量付费怎么选</small></a><a href="/api.html">API 目录<small>平台一站看清</small></a><a href="#events">本月活动<small>官方优惠别错过</small></a></div></div>
+      <div class="nav-item"><button type="button" aria-haspopup="true">AI工具箱 <span class="caret">▾</span></button><div class="dropdown"><a href="#tools">工具推荐<small>写作 · 视频 · 代码</small></a><a href="#routes">新手路线<small>按人群分四条路</small></a><a href="#tutorials">教程文章<small>分类文章卡片墙</small></a><a href="#spin">摇一摇推荐<small>配一套适合你的组合</small></a><a href="#faq">常见问题<small>FAQ</small></a></div></div>
+      <div class="nav-item"><button type="button" aria-haspopup="true">金币中心<span class="badge-earn">赚</span> <span class="caret">▾</span></button><div class="dropdown"><a href="#tasks">金币任务<small>打卡 · 农场 · 转盘</small></a><a href="/account.html">我的金币<small>个人中心看余额</small></a><a href="#events">金币活动<small>换算力别错过</small></a></div></div>
     </nav>
     <span class="utility-pill"><span class="coin-pill" title="我的金币（演示）"><span class="coin-ic">币</span><span class="coinBal">120</span></span><a class="account-pill" href="/account.html" title="个人中心：金币与打卡"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>个人中心</span></a></span></span>
     <button class="burger" id="burgerBtn" type="button" aria-label="打开菜单" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -560,6 +565,8 @@
     </nav>
   </div>
 </header>
+<div class="ticker" aria-label="站内动态"><div class="ticker-in"><span>🔥 热门领取榜更新：DeepSeek 免费额度最受欢迎</span><span>🪙 每日打卡领金币，金币可换算力</span><span>🎁 新用户注册即送 50 金币</span><span>📚 新手教程已更新，先领额度再花钱</span><span>🔥 热门领取榜更新：DeepSeek 免费额度最受欢迎</span><span>🪙 每日打卡领金币，金币可换算力</span><span>🎁 新用户注册即送 50 金币</span><span>📚 新手教程已更新，先领额度再花钱</span></div></div>
+
 
 <div class="hero" id="top">
   <div class="dots" aria-hidden="true"></div><div id="coinRain" aria-hidden="true"></div>

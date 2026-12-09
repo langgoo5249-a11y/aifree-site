@@ -1694,5 +1694,32 @@ var w=document.createElement('span');w.className='water-fx';w.textContent='💦'
 .balloon-fx{font-size:84px !important;right:41% !important;top:3% !important;animation:balloonfloat 4s ease-in-out infinite !important}
 .tree-sway{font-size:96px !important}
 </style>
+<style>
+/* 动态分层乐园背景：无静态图无色差 */
+.hero{background:linear-gradient(180deg,#7ec8ff 0%,#a8d8ff 34%,#d9c8ff 68%,#ffe3f1 100%) !important;min-height:720px}
+.hero:before{background:radial-gradient(600px 320px at 82% 10%,rgba(255,255,255,.55),transparent 65%),radial-gradient(520px 340px at 8% 96%,rgba(255,214,102,.35),transparent 65%) !important}
+.hero h1,.hero p.lead{color:#2b1660 !important;text-shadow:none !important}
+.hero .hp{background:rgba(255,255,255,.82) !important;color:#2b1660 !important}
+.scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.scene .cloud2{position:absolute;font-size:72px;animation:cloudmove 26s linear infinite;opacity:.95}
+@keyframes cloudmove{from{transform:translateX(-140px)}to{transform:translateX(110vw)}}
+.scene .sun{position:absolute;right:6%;top:5%;font-size:84px;animation:sunspin 24s linear infinite}
+@keyframes sunspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.scene .hill{position:absolute;bottom:-90px;border-radius:50%;background:linear-gradient(180deg,#7ee2a0,#37b96e)}
+.scene .bigtree{position:absolute;right:24%;bottom:9%;font-size:230px;transform-origin:50% 100%;animation:treesway 3.6s ease-in-out infinite;filter:drop-shadow(0 16px 20px rgba(20,80,40,.35))}
+.scene .castle{position:absolute;right:4%;bottom:20%;font-size:170px;animation:castlefloat 6s ease-in-out infinite;filter:drop-shadow(0 16px 20px rgba(60,30,120,.35))}
+@keyframes castlefloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.scene .balloon2{position:absolute;right:42%;top:7%;font-size:96px;animation:balloonfloat 5s ease-in-out infinite}
+.scene .falls{position:absolute;right:15%;bottom:2%;font-size:74px;animation:waterflow 1.5s ease-in-out infinite}
+.scene .coin2{position:absolute;font-size:38px;animation:coinfloat 3s ease-in-out infinite}
+.scene .island{position:absolute;right:34%;bottom:30%;font-size:64px;animation:castlefloat 7s ease-in-out infinite reverse}
+@media (max-width:900px){.scene .bigtree{font-size:140px;right:30%}.scene .castle{font-size:104px}.scene .balloon2{font-size:64px;right:52%}.hero{min-height:0}}
+</style>
+<script>
+(function(){var h=document.querySelector('.hero');if(!h||h.querySelector('.scene'))return;
+var sc=document.createElement('div');sc.className='scene';
+sc.innerHTML='<span class="sun">☀️</span><span class="cloud2" style="top:6%">☁️</span><span class="cloud2" style="top:18%;animation-delay:-12s;font-size:52px">☁️</span><span class="cloud2" style="top:30%;animation-delay:-20s;font-size:44px">☁️</span><div class="hill" style="right:-10%;width:72%;height:300px"></div><div class="hill" style="left:-18%;width:60%;height:240px;opacity:.75"></div><span class="island">🏝️</span><span class="balloon2">🎈</span><span class="castle">🏰</span><span class="bigtree">🌳</span><span class="falls">💦</span><span class="coin2" style="right:38%;bottom:44%">🪙</span><span class="coin2" style="right:20%;bottom:52%;animation-delay:-1.2s">🪙</span><span class="coin2" style="right:30%;top:22%;animation-delay:-2s">🪙</span>';
+h.insertBefore(sc,h.firstChild);})();
+</script>
 </body>
 </html>

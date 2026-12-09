@@ -1,12 +1,14 @@
 name = "aifree-site"
 compatibility_date = "2026-12-09"
 pages_build_output_dir = "public"
+main = "src/worker.js"
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
 
-# 二期个人中心 D1 绑定：建库后把 database_id 换成真实 ID（步骤见 README）
-[[d1_databases]]
-binding = "DB"
-database_name = "aifree-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+# 二期个人中心 D1 绑定：建库后取消下面注释并把 database_id 换成真实 ID（步骤见 README）
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "aifree-db"
+# database_id = "REPLACE_WITH_D1_DATABASE_ID"

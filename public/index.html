@@ -1663,5 +1663,17 @@ document.querySelectorAll('.logo-hero-item').forEach(function(el){
  stage.appendChild(tr);
 })();
 </script>
+<style>
+.hero{background:linear-gradient(100deg,rgba(43,25,110,.88) 0%,rgba(76,47,184,.62) 38%,rgba(20,90,160,.10) 72%),url('/hero-park.webp') right center/cover no-repeat !important}
+.balloon-fx{position:absolute;right:34%;top:8%;font-size:54px;animation:balloonfloat 5s ease-in-out infinite;z-index:4;pointer-events:none}
+@keyframes balloonfloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-26px) rotate(3deg)}}
+.water-fx{position:absolute;right:22%;bottom:6%;font-size:40px;animation:waterflow 1.6s ease-in-out infinite;z-index:4;pointer-events:none;opacity:.9}
+@keyframes waterflow{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(12px);opacity:1}}
+</style>
+<script>
+(function(){var h=document.querySelector('.hero');if(!h||h.querySelector('.balloon-fx'))return;
+var b=document.createElement('span');b.className='balloon-fx';b.textContent='🎈';h.appendChild(b);
+var w=document.createElement('span');w.className='water-fx';w.textContent='💦';h.appendChild(w);})();
+</script>
 </body>
 </html>

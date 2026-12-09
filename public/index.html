@@ -450,6 +450,9 @@
   .utility-pill .account-pill:hover{background:var(--surface2);filter:none}
   @media (max-width:1080px){ .utility-pill{margin-left:auto} }
   @media (max-width:600px){ .utility-pill .account-pill span{display:none} .utility-pill .account-pill{padding:7px 8px} }
+
+  header.top.scrolled .nav{box-shadow:0 18px 40px rgba(38,64,160,.28);
+    background:color-mix(in srgb,var(--surface) 96%,transparent)}
 </style>
 </head>
 <body>
@@ -1401,5 +1404,11 @@
 })();
 </script>
 <script src="/assistant.js" defer></script>
+
+<script>
+// 顶栏吸顶：滚动后加阴影区分
+(function(){var h=document.querySelector('header.top');if(!h)return;
+  addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>24);},{passive:true});})();
+</script>
 </body>
 </html>

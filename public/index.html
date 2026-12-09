@@ -1847,5 +1847,36 @@ setInterval(function(){var b=bots[Math.floor(Math.random()*bots.length)];b.el.cl
 function tick(){var W=h.clientWidth,H=h.clientHeight;bots.forEach(function(b){b.x+=b.vx;b.y+=b.vy;if(b.x<.48||b.x>.92)b.vx*=-1;if(b.y<.06||b.y>.8)b.vy*=-1;b.el.style.left=(b.x*W)+'px';b.el.style.top=(b.y*H)+'px';});requestAnimationFrame(tick);}
 requestAnimationFrame(tick);})();
 </script>
+<style>
+/* 高级科技感重做 */
+.ticker{display:none !important}
+.aiscene .chip,.aiscene .coin3,.aiscene .node{display:none !important}
+.aiscene .panel{position:absolute;right:5%;top:9%;width:300px;padding:16px 18px;border-radius:18px;background:rgba(13,24,72,.55);border:1px solid rgba(120,200,255,.45);color:#cfe9ff;backdrop-filter:blur(8px);font-size:13px;line-height:1.9}
+.aiscene .panel b{color:#fff;font-size:15px}
+.aiscene .panel .bar{height:7px;border-radius:7px;background:rgba(255,255,255,.18);overflow:hidden;margin:4px 0 10px}
+.aiscene .panel .bar i{display:block;height:100%;background:linear-gradient(90deg,#38e1ff,#7c5cff);animation:barfill 3.6s ease-in-out infinite}
+@keyframes barfill{0%{width:22%}55%{width:88%}100%{width:22%}}
+.bot-role .arm{position:absolute;top:30px;width:13px;height:34px;background:#cfe6ff;border-radius:9px;box-shadow:inset 0 -6px 0 rgba(90,140,255,.35)}
+.bot-role .arm.l{left:-13px;transform-origin:50% 6px;animation:armswing 1.15s ease-in-out infinite}
+.bot-role .arm.r{right:-13px;transform-origin:50% 6px;animation:armswing 1.15s ease-in-out infinite reverse}
+@keyframes armswing{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-26deg)}}
+.bot-role .leg{position:absolute;bottom:-17px;width:14px;height:19px;background:#9fc6ff;border-radius:7px}
+.bot-role .leg.l{left:13px;animation:legstep 1.15s ease-in-out infinite}
+.bot-role .leg.r{right:13px;animation:legstep 1.15s ease-in-out infinite reverse}
+@keyframes legstep{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (max-width:900px){.aiscene .panel{display:none}}
+</style>
+<script>
+(function(){
+ var sc=document.querySelector('.aiscene');
+ if(sc&&!sc.querySelector('.panel')){var pn=document.createElement('div');pn.className='panel';
+ pn.innerHTML='<b>算力调度面板</b><br>免费额度池<div class="bar"><i></i></div>API 通道<div class="bar"><i style="animation-delay:-1.4s"></i></div>金币任务<div class="bar"><i style="animation-delay:-2.4s"></i></div>';
+ sc.appendChild(pn);}
+ document.querySelectorAll('.bot-role .body').forEach(function(b){
+   if(b.querySelector('.arm'))return;
+   b.insertAdjacentHTML('beforeend','<span class="arm l"></span><span class="arm r"></span><span class="leg l"></span><span class="leg r"></span>');
+ });
+})();
+</script>
 </body>
 </html>

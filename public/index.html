@@ -453,6 +453,11 @@
 
   header.top.scrolled .nav{box-shadow:0 18px 40px rgba(38,64,160,.28);
     background:color-mix(in srgb,var(--surface) 96%,transparent)}
+
+  /* 顶栏全局常驻：fixed 吸顶（sticky 在本页被溢出容器影响，改 fixed 保底） */
+  header.top{position:fixed;top:0;left:0;right:0;z-index:80}
+  body{padding-top:76px}
+  @media (max-width:600px){ body{padding-top:68px} }
 </style>
 </head>
 <body>

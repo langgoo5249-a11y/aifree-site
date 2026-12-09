@@ -50,8 +50,12 @@
   .dropdown a{display:flex;flex-direction:column;padding:9px 12px;border-radius:10px;color:var(--ink);font-size:.9rem;font-weight:700}
   .dropdown a small{font-weight:500;color:var(--muted);font-size:.78rem}
   .dropdown a:hover{background:var(--surface2);text-decoration:none}
-  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+  .nav-item.open .dropdown,.nav-item:focus-within .dropdown{display:block}
+  .dropdown:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
   .coin-pill{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#ffd34d,var(--amber));color:#5c3a00;font-weight:900;font-size:.9rem;border-radius:99px;padding:6px 14px 6px 8px;box-shadow:0 6px 16px rgba(255,176,32,.4);flex:none}
+  .account-pill{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#fff;font-weight:800;font-size:.9rem;border-radius:99px;padding:8px 16px;box-shadow:0 6px 16px rgba(10,163,126,.35);flex:none;margin-left:auto}
+  .account-pill:hover{text-decoration:none;filter:brightness(1.07)}
+  .account-pill + .coin-pill{margin-left:0}
   .burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;place-items:center;flex:none}
   .burger svg{display:block}
   .mobile-menu{display:none;border-top:1px solid var(--line);padding:10px 0 16px}
@@ -373,8 +377,8 @@
     <a class="logo" href="#top"><span class="logo-mark">算</span>AI算力站 <small>预览版</small></a>
     <nav class="main-nav" aria-label="主导航">
       <div class="nav-item"><a href="#top">首页</a></div>
-      <div class="nav-item"><button type="button" aria-haspopup="true">免费领算力 <span class="caret">▾</span></button><div class="dropdown"><a href="#free" data-filter-link="all">全部平台<small>12 家一次看齐</small></a><a href="#free" data-filter-link="domestic">国内平台<small>DeepSeek · 豆包 · Kimi 等</small></a><a href="#free" data-filter-link="overseas">海外平台<small>ChatGPT · Claude · Gemini</small></a><a href="#free" data-filter-link="cloud">云厂商<small>百炼 · 千帆 · 腾讯云</small></a><a href="#rank">热门领取榜<small>大家都在领什么</small></a></div></div>
-      <div class="nav-item"><button type="button" aria-haspopup="true">便宜买会员 <span class="caret">▾</span></button><div class="dropdown"><a href="#buy">会员价格对比<small>官方价一表看清</small></a><a href="#api">API 专区<small>按量付费怎么选</small></a><a href="/api.html">API 目录<small>平台一站看清</small></a><a href="/account.html">个人中心<small>金币与打卡</small></a><a href="#events">本月活动<small>官方优惠别错过</small></a></div></div>
+      <div class="nav-item"><button type="button" aria-haspopup="true">免费领算力 <span class="caret">▾</span></button><div class="dropdown"><a href="#rank">热门领取榜<small>大家都在领什么</small></a><a href="#free" data-filter-link="all">全部平台<small>12 家一次看齐</small></a><a href="#free" data-filter-link="domestic">国内平台<small>DeepSeek · 豆包 · Kimi 等</small></a><a href="#free" data-filter-link="overseas">海外平台<small>ChatGPT · Claude · Gemini</small></a><a href="#free" data-filter-link="cloud">云厂商<small>百炼 · 千帆 · 腾讯云</small></a></div></div>
+      <div class="nav-item"><button type="button" aria-haspopup="true">便宜买会员 <span class="caret">▾</span></button><div class="dropdown"><a href="#buy">会员价格对比<small>官方价一表看清</small></a><a href="#api">API 专区<small>按量付费怎么选</small></a><a href="/api.html">API 目录<small>平台一站看清</small></a><a href="#events">本月活动<small>官方优惠别错过</small></a></div></div>
       <div class="nav-item"><a href="#api">API专区</a></div>
       <div class="nav-item"><button type="button" aria-haspopup="true">新手教程 <span class="caret">▾</span></button><div class="dropdown"><a href="#routes">新手路线<small>按人群分四条路</small></a><a href="#tutorials">教程文章<small>分类文章卡片墙</small></a><a href="#concepts">看懂三词<small>Token · 金币 · API</small></a><a href="#spin">摇一摇推荐<small>配一套适合你的组合</small></a></div></div>
       <div class="nav-item"><a href="#tasks">金币任务</a></div>
@@ -382,7 +386,7 @@
       <div class="nav-item"><a href="#tools">工具推荐</a></div>
       <div class="nav-item"><a href="#faq">常见问题</a></div>
     </nav>
-    <span class="coin-pill" title="我的金币（演示）"><span class="coin-ic">币</span><span class="coinBal">120</span></span>
+    <a class="account-pill" href="/account.html" title="个人中心：金币与打卡"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>个人中心</a><span class="coin-pill" title="我的金币（演示）"><span class="coin-ic">币</span><span class="coinBal">120</span></span>
     <button class="burger" id="burgerBtn" type="button" aria-label="打开菜单" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <nav class="mobile-menu" id="mobileMenu" aria-label="移动端导航">
@@ -512,6 +516,31 @@
     </div>
   </section>
 
+  <section id="rank" aria-labelledby="rank-h">
+    <h2 id="rank-h">热门领取榜 <span class="grad">· 大家都在领什么</span></h2>
+    <p class="sec-sub">按站内点击与领取热度整理的示意榜单，帮你快速判断先领哪家。热度不代表适合你，拿不准就回新手路线看。</p>
+    <div class="grid2">
+      <div class="panel rv"><h3 style="margin-top:0">本周热门领取 TOP 5</h3><ol class="rank-list">
+        <li><span class="rank-no">1</span><div><b>DeepSeek</b><small>免费开聊 · 中文与代码强</small></div><span class="trend hot">热度 96</span></li>
+        <li><span class="rank-no">2</span><div><b>ChatGPT 免费版</b><small>通用能力标杆 · 先体验再决定</small></div><span class="trend hot">热度 94</span></li>
+        <li><span class="rank-no">3</span><div><b>通义千问</b><small>长文档 + 看图 · 网页版免费</small></div><span class="trend up">↑ 持续升温</span></li>
+        <li><span class="rank-no">4</span><div><b>硅基流动</b><small>开发者最爱 · 一个 Key 多模型</small></div><span class="trend up">↑ 开发者热领</span></li>
+        <li><span class="rank-no">5</span><div><b>Google AI Studio</b><small>Gemini 免费层 · 多模态体验</small></div><span class="trend up">↑ 海外人气王</span></li>
+      </ol></div>
+      <div class="panel rv"><h3 style="margin-top:0">新手最容易领错的 3 件事</h3><ol class="rank-list">
+        <li><span class="rank-no">!</span><div><b>绑卡前先看清规则</b><small>部分云厂商开通按量付费需绑卡，免费额度用完可能转付费</small></div></li>
+        <li><span class="rank-no">!</span><div><b>API Key 别截图发群</b><small>Key 等于钱包钥匙，泄露后别人能花你的额度</small></div></li>
+        <li><span class="rank-no">!</span><div><b>别只领一家就充值</b><small>12 家先领一圈、真实任务各跑一遍，再决定为谁付费</small></div></li>
+      </ol><p style="color:var(--muted);font-size:.9rem;margin:14px 0 0">一句话原则：先免费、再对比、后付费；只走官网、只用自己账号。</p></div>
+    </div>
+    <div class="quick-strip">
+      <a href="#buy">会员对比<small>官方价一表看清</small></a>
+      <a href="#api">API 专区<small>开发者选型指南</small></a>
+      <a href="#tutorials">教程文章<small>6 篇精选上手文</small></a>
+      <a href="#tools">工具推荐<small>写作 / 视频 / 代码</small></a>
+    </div>
+  </section>
+
   <section id="free" aria-labelledby="free-h">
     <h2 id="free-h">免费额度 <span class="grad">卡片墙 · 12 家平台</span></h2>
     <p class="sec-sub">以下均为各平台官方公开的免费政策整理，额度数量和有效期经常调整，<strong>一律以平台官网最新说明为准</strong>。点「去官网领取」直达官方页面，本站不经手你的账号和额度。人气条为站内浏览热度示意。点分类筛选，快速找到适合你的那一类。</p>
@@ -623,30 +652,6 @@
     <p class="disclaimer">提醒：免费额度多为限时或限量体验，平台可随时调整。涉及实名、绑卡的步骤请在官网页面自行确认，本站不会索要你的任何账号密码。</p>
   </section>
 
-  <section id="rank" aria-labelledby="rank-h">
-    <h2 id="rank-h">热门领取榜 <span class="grad">· 大家都在领什么</span></h2>
-    <p class="sec-sub">按站内点击与领取热度整理的示意榜单，帮你快速判断先领哪家。热度不代表适合你，拿不准就回新手路线看。</p>
-    <div class="grid2">
-      <div class="panel rv"><h3 style="margin-top:0">本周热门领取 TOP 5</h3><ol class="rank-list">
-        <li><span class="rank-no">1</span><div><b>DeepSeek</b><small>免费开聊 · 中文与代码强</small></div><span class="trend hot">热度 96</span></li>
-        <li><span class="rank-no">2</span><div><b>ChatGPT 免费版</b><small>通用能力标杆 · 先体验再决定</small></div><span class="trend hot">热度 94</span></li>
-        <li><span class="rank-no">3</span><div><b>通义千问</b><small>长文档 + 看图 · 网页版免费</small></div><span class="trend up">↑ 持续升温</span></li>
-        <li><span class="rank-no">4</span><div><b>硅基流动</b><small>开发者最爱 · 一个 Key 多模型</small></div><span class="trend up">↑ 开发者热领</span></li>
-        <li><span class="rank-no">5</span><div><b>Google AI Studio</b><small>Gemini 免费层 · 多模态体验</small></div><span class="trend up">↑ 海外人气王</span></li>
-      </ol></div>
-      <div class="panel rv"><h3 style="margin-top:0">新手最容易领错的 3 件事</h3><ol class="rank-list">
-        <li><span class="rank-no">!</span><div><b>绑卡前先看清规则</b><small>部分云厂商开通按量付费需绑卡，免费额度用完可能转付费</small></div></li>
-        <li><span class="rank-no">!</span><div><b>API Key 别截图发群</b><small>Key 等于钱包钥匙，泄露后别人能花你的额度</small></div></li>
-        <li><span class="rank-no">!</span><div><b>别只领一家就充值</b><small>12 家先领一圈、真实任务各跑一遍，再决定为谁付费</small></div></li>
-      </ol><p style="color:var(--muted);font-size:.9rem;margin:14px 0 0">一句话原则：先免费、再对比、后付费；只走官网、只用自己账号。</p></div>
-    </div>
-    <div class="quick-strip">
-      <a href="#buy">会员对比<small>官方价一表看清</small></a>
-      <a href="#api">API 专区<small>开发者选型指南</small></a>
-      <a href="#tutorials">教程文章<small>6 篇精选上手文</small></a>
-      <a href="#tools">工具推荐<small>写作 / 视频 / 代码</small></a>
-    </div>
-  </section>
 
   <section id="routes" aria-labelledby="routes-h">
     <h2 id="routes-h">新手路线：<span class="grad">你想用 AI 做什么？</span></h2>
@@ -1280,6 +1285,18 @@
       stage.appendChild(h);
       setTimeout(function(el){ el.remove(); },1300,h);
     }
+  });
+})();
+</script>
+
+<script>
+// 顶部子菜单延迟容错：移出后 400ms 再收起，移回取消收起不闪烁
+(function(){
+  document.querySelectorAll('.nav-item').forEach(function(item){
+    if(!item.querySelector('.dropdown')) return;
+    var timer=null;
+    item.addEventListener('mouseenter',function(){ clearTimeout(timer); item.classList.add('open'); });
+    item.addEventListener('mouseleave',function(){ timer=setTimeout(function(){ item.classList.remove('open'); },400); });
   });
 })();
 </script>

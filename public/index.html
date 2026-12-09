@@ -1639,5 +1639,29 @@ document.querySelectorAll('.logo-hero-item').forEach(function(el){
 <script>
 (function(){var fx=document.querySelector('.park-fx');if(fx&&!fx.querySelector('.ferris')){var f=document.createElement('span');f.className='ferris';f.textContent='🎡';fx.appendChild(f);}})();
 </script>
+<style>
+/* 方案四整图首屏背景 */
+.hero{background:linear-gradient(100deg,rgba(43,25,110,.82) 0%,rgba(76,47,184,.55) 42%,rgba(20,90,160,.18) 75%),url('/hero-park.webp') center/cover no-repeat !important;min-height:640px}
+.hero-park{opacity:0 !important;pointer-events:none}
+.stage{height:560px !important}
+.tree-sway{position:absolute;bottom:4%;font-size:74px;transform-origin:50% 100%;animation:treesway 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(10,40,20,.4))}
+@keyframes treesway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-4px)}}
+.slide-track{position:absolute;right:6%;bottom:12%;width:230px;height:190px;pointer-events:none}
+.slide-track:before{content:"🛝";position:absolute;inset:0;font-size:170px;line-height:1}
+.slide-logo{position:absolute;width:56px;height:56px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px rgba(20,10,70,.35);animation:slideDown 5s ease-in-out infinite}
+.slide-logo img{width:36px;height:36px}
+@keyframes slideDown{0%{left:18px;top:-24px;transform:rotate(-8deg)}45%{left:118px;top:96px;transform:rotate(14deg)}70%{left:158px;top:128px;transform:rotate(0) scale(1.08)}100%{left:18px;top:-24px;transform:rotate(-8deg)}}
+@media (max-width:900px){.hero{min-height:0}.stage{height:400px !important}.tree-sway{font-size:52px}.slide-track{width:160px;height:140px}.slide-track:before{font-size:118px}.slide-logo{width:44px;height:44px}.slide-logo img{width:28px;height:28px}}
+</style>
+<script>
+(function(){
+ var stage=document.querySelector('.stage'); if(!stage||stage.querySelector('.slide-track'))return;
+ var t1=document.createElement('span');t1.className='tree-sway';t1.style.left='2%';t1.textContent='🌳';stage.appendChild(t1);
+ var t2=document.createElement('span');t2.className='tree-sway';t2.style.left='16%';t2.style.animationDelay='-1.6s';t2.style.fontSize='56px';t2.textContent='🌲';stage.appendChild(t2);
+ var tr=document.createElement('div');tr.className='slide-track';
+ tr.innerHTML='<span class="slide-logo"><img src="/logos/deepseek.svg" alt="DeepSeek"></span><span class="slide-logo" style="animation-delay:-2.5s"><img src="/logos/claude.svg" alt="Claude"></span>';
+ stage.appendChild(tr);
+})();
+</script>
 </body>
 </html>

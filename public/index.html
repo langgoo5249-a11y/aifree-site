@@ -402,6 +402,44 @@
     .stage{width:108px}
     .bot-main{width:84px;left:12px}
   }
+
+  /* 对标升级：背景氛围层次 + 顶部菜单质感（原创实现） */
+  .hero::after{content:"";position:absolute;inset:-20%;pointer-events:none;
+    background:
+      radial-gradient(420px 260px at 18% 22%,rgba(255,93,143,.35),transparent 65%),
+      radial-gradient(520px 320px at 82% 78%,rgba(76,201,240,.38),transparent 65%),
+      radial-gradient(300px 200px at 55% 8%,rgba(255,224,102,.30),transparent 65%);
+    animation:aurora 14s ease-in-out infinite alternate}
+  @keyframes aurora{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(2%,3%,0) scale(1.08)}}
+  .hero .dots{position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:radial-gradient(rgba(255,255,255,.5) 1.4px,transparent 1.5px);background-size:26px 26px;
+    mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+  .stage:before{content:"";position:absolute;left:50%;top:44%;width:300px;height:300px;transform:translate(-50%,-50%);
+    border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,transparent 70%);
+    box-shadow:0 0 0 2px rgba(255,255,255,.18) inset;animation:glowpulse 4.6s ease-in-out infinite}
+  @keyframes glowpulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.85}50%{transform:translate(-50%,-50%) scale(1.07);opacity:1}}
+  header.top{box-shadow:0 6px 24px rgba(24,38,66,.10)}
+  .dropdown{transform-origin:top left}
+  .nav-item.open .dropdown{animation:dropin .18s ease}
+  @keyframes dropin{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+  .nav-item .caret{transition:transform .2s ease;display:inline-block}
+  .nav-item.open .caret{transform:rotate(180deg)}
+  .nav-item>a:hover,.nav-item>button:hover{background:linear-gradient(135deg,var(--surface2),#fff)}
+
+  /* 对标差距升级二：悬浮胶囊菜单 / 糖果机器人群 / 明亮氛围 */
+  header.top{background:transparent;border-bottom:0;box-shadow:none}
+  header.top .nav{margin-top:10px;background:color-mix(in srgb,var(--surface) 88%,transparent);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+    box-shadow:0 14px 34px rgba(38,64,160,.16);backdrop-filter:blur(14px)}
+  .dropdown{min-width:248px;border-radius:20px;padding:10px}
+  .dropdown a{border-radius:14px;padding:10px 12px}
+  .badge-earn{display:inline-grid;place-items:center;background:#ff5d8f;color:#fff;font-size:.62rem;font-weight:900;
+    width:17px;height:17px;border-radius:50%;margin-left:3px;vertical-align:2px}
+  .hero{background:linear-gradient(118deg,#6a4df5 0%,#8a6bff 34%,#4db8ff 70%,#22c39a 100%)}
+  .bot-mini{position:absolute;z-index:2;filter:drop-shadow(0 12px 16px rgba(20,10,70,.3));animation:floaty 3.8s ease-in-out infinite}
+  .bot-orange{width:74px;left:6%;top:26px}
+  .bot-blue{width:66px;right:5%;top:52px;animation-delay:1s}
+  @media (max-width:900px){.bot-orange,.bot-blue{display:none}}
 </style>
 </head>
 <body>
@@ -416,7 +454,7 @@
       <div class="nav-item"><button type="button" aria-haspopup="true">便宜买会员 <span class="caret">▾</span></button><div class="dropdown"><a href="#buy">会员价格对比<small>官方价一表看清</small></a><a href="#api">API 专区<small>按量付费怎么选</small></a><a href="/api.html">API 目录<small>平台一站看清</small></a><a href="#events">本月活动<small>官方优惠别错过</small></a></div></div>
       <div class="nav-item"><a href="#api">API专区</a></div>
       <div class="nav-item"><button type="button" aria-haspopup="true">新手教程 <span class="caret">▾</span></button><div class="dropdown"><a href="#routes">新手路线<small>按人群分四条路</small></a><a href="#tutorials">教程文章<small>分类文章卡片墙</small></a><a href="#concepts">看懂三词<small>Token · 金币 · API</small></a><a href="#spin">摇一摇推荐<small>配一套适合你的组合</small></a></div></div>
-      <div class="nav-item"><a href="#tasks">金币任务</a></div>
+      <div class="nav-item"><a href="#tasks">金币任务<span class="badge-earn">赚</span></a></div>
       <div class="nav-item"><a href="#events">活动专区</a></div>
       <div class="nav-item"><a href="#tools">工具推荐</a></div>
       <div class="nav-item"><a href="#faq">常见问题</a></div>
@@ -443,7 +481,7 @@
 </header>
 
 <div class="hero" id="top">
-  <div id="coinRain" aria-hidden="true"></div>
+  <div class="dots" aria-hidden="true"></div><div id="coinRain" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div>
       <h1>AI 先免费用起来，<br>别急着花钱。<span class="hl">算力都在这儿领。</span></h1>
@@ -465,12 +503,27 @@
       <svg class="spark" style="left:6%;top:6%" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffe066"/></svg>
       <svg class="spark" style="right:8%;top:2%;animation-delay:.8s" width="18" height="18" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffd34d"/></svg>
       <svg class="spark" style="right:22%;top:44%;animation-delay:1.5s" width="15" height="15" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#a5f3e0"/></svg>
+      <svg class="bot-mini bot-orange" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="104" r="78" fill="#ffb020"/>
+        <ellipse cx="72" cy="66" rx="34" ry="18" fill="#fff" opacity=".35" transform="rotate(-24 72 66)"/>
+        <circle cx="76" cy="100" r="10" fill="#5c3a00"/><circle cx="124" cy="100" r="10" fill="#5c3a00"/>
+        <circle cx="80" cy="96" r="3.5" fill="#fff"/><circle cx="128" cy="96" r="3.5" fill="#fff"/>
+        <circle cx="58" cy="122" r="9" fill="#ff8fb5"/><circle cx="142" cy="122" r="9" fill="#ff8fb5"/>
+        <path d="M84 122 Q100 138 116 122" stroke="#5c3a00" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </svg>
+      <svg class="bot-mini bot-blue" viewBox="0 0 200 200" aria-hidden="true">
+        <polygon points="100,14 172,58 172,142 100,186 28,142 28,58" fill="#4db8ff"/>
+        <ellipse cx="70" cy="58" rx="32" ry="16" fill="#fff" opacity=".35" transform="rotate(-24 70 58)"/>
+        <circle cx="78" cy="98" r="9" fill="#0b3556"/><circle cx="122" cy="98" r="9" fill="#0b3556"/>
+        <path d="M86 122 Q100 134 114 122" stroke="#0b3556" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M100 30 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 Z" fill="#ffe066"/>
+      </svg>
       <svg class="bot bot-main" viewBox="0 0 200 220" role="img" aria-label="算力机器人吉祥物">
         <line x1="100" y1="10" x2="100" y2="32" stroke="#ffd34d" stroke-width="7" stroke-linecap="round"/>
         <circle class="antenna-ball" cx="100" cy="10" r="9" fill="#ffd34d" stroke="#d99a06" stroke-width="2.5"/>
         <rect x="12" y="74" width="15" height="36" rx="7.5" fill="#5b3df0"/>
         <rect x="173" y="74" width="15" height="36" rx="7.5" fill="#5b3df0"/>
-        <rect x="26" y="30" width="148" height="120" rx="42" fill="#7c5cff"/>
+        <rect x="26" y="30" width="148" height="120" rx="42" fill="#7c5cff"/><ellipse cx="70" cy="48" rx="42" ry="16" fill="#fff" opacity=".28" transform="rotate(-18 70 48)"/>
         <rect x="45" y="51" width="110" height="79" rx="27" fill="#241457"/>
         <g class="eye" style="transform-box:fill-box;transform-origin:center"><circle cx="79" cy="85" r="11.5" fill="#7dfce8"/><circle class="pupil" cx="79" cy="85" r="5" fill="#241457"/><circle cx="83" cy="80" r="3" fill="#fff"/></g>
         <g class="eye" style="transform-box:fill-box;transform-origin:center"><circle cx="121" cy="85" r="11.5" fill="#7dfce8"/><circle class="pupil" cx="121" cy="85" r="5" fill="#241457"/><circle cx="125" cy="80" r="3" fill="#fff"/></g>

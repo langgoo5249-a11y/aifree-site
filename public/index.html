@@ -496,6 +496,20 @@
   footer .logo,footer .brand,footer .foot-brand{color:#5b3410 !important}
   .mascot-hero .mascot-svg{height:100%;width:auto;display:block}
   .bot-teal,.bot-pink,.bot-mini{display:none !important}
+
+  /* 大模型头像小角色：品牌标识展示，首屏漫游玩耍 */
+  .brand-bots{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+  .brand-bot{position:absolute;width:58px;text-align:center;pointer-events:auto;cursor:pointer;
+    transition:none;will-change:left,top;filter:drop-shadow(0 10px 14px rgba(20,10,70,.35))}
+  .brand-bot .face{width:46px;height:46px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+    color:#fff;font-weight:900;font-size:17px;border:3px solid rgba(255,255,255,.9);
+    animation:bbob 1.05s ease-in-out infinite}
+  .brand-bot .nm{font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45);margin-top:2px;white-space:nowrap}
+  .brand-bot .say{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);background:#fff;color:#241457;
+    font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .3s;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+  .brand-bot.talking .say{opacity:1}
+  @keyframes bbob{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-8px) scale(.97,1.04)}70%{transform:translateY(2px) scale(1.03,.96)}}
+  @media (max-width:600px){ .brand-bot{width:44px} .brand-bot .face{width:36px;height:36px;font-size:14px} }
 </style>
 </head>
 <body>
@@ -1545,6 +1559,43 @@
       go();timer=setInterval(go,3400);});
     document.addEventListener('click',function(){if(timer)stop();});
   }
+})();
+</script>
+
+<script>
+// 大模型头像小角色漫游：品牌标识展示，点击跳对应平台卡片
+(function(){
+  var hero=document.querySelector('.hero'); if(!hero) return;
+  var brands=[
+    ['DeepSeek','D','#4d6bfe','我免费额度很实在'],['豆包','豆','#7c5cff','来找我聊天呀'],
+    ['Kimi','K','#171321','长文档交给我'],['通义千问','通','#ff7a1a','百炼有免费包'],
+    ['文心一言','文','#2f6bff','千帆等你来'],['ChatGPT','G','#10a37f','先领免费再说'],
+    ['Claude','C','#d97757','写代码找我'],['Gemini','✦','#4285f4','AI Studio 免费']];
+  var wrap=document.createElement('div'); wrap.className='brand-bots'; hero.appendChild(wrap);
+  var bots=brands.map(function(b,i){
+    var el=document.createElement('div'); el.className='brand-bot'; el.title=b[0]+'（品牌标识，点击看领取方式）';
+    el.innerHTML='<div class="say">'+b[3]+'</div><div class="face" style="background:'+b[2]+';animation-delay:'+(i*0.13)+'s">'+b[1]+'</div><div class="nm">'+b[0]+'</div>';
+    wrap.appendChild(el);
+    el.addEventListener('click',function(){
+      var cards=[].slice.call(document.querySelectorAll('#free .card, #free [class*=card]'));
+      var hit=cards.find(function(c){return c.textContent.indexOf(b[0].split(' ')[0])>-1;});
+      (hit||document.querySelector('#free')).scrollIntoView({behavior:'smooth',block:'center'});
+      if(hit){hit.style.outline='4px solid #ffd34d';setTimeout(function(){hit.style.outline='';},2600);}
+    });
+    return {el:el,x:Math.random(),y:0.55+Math.random()*0.35,tx:Math.random(),ty:0.55+Math.random()*0.35,pause:Date.now()+i*700};
+  });
+  setInterval(function(){
+    var W=hero.clientWidth-64,H=hero.clientHeight-90,now=Date.now();
+    bots.forEach(function(bot,i){
+      if(now>bot.pause){
+        var dx=bot.tx-bot.x,dy=bot.ty-bot.y,d=Math.hypot(dx,dy);
+        if(d<0.02){bot.tx=Math.random();bot.ty=0.5+Math.random()*0.42;bot.pause=now+900+Math.random()*2200;}
+        else{var sp=0.0016+ (i%3)*0.0004;bot.x+=dx/d*sp;bot.y+=dy/d*sp;}
+      }
+      bot.el.style.left=(bot.x*W)+'px'; bot.el.style.top=(bot.y*H)+'px';
+      bot.el.classList.toggle('talking', now>bot.pause && Math.floor(now/2600+i)%6===0);
+    });
+  },50);
 })();
 </script>
 </body>

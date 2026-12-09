@@ -1517,5 +1517,18 @@ section h2,.sec-title{color:#1d1145 !important}
 })();
 </script>
 
+<style>
+header.top{background:linear-gradient(180deg,#eaf2ff,rgba(234,242,255,0)) !important;box-shadow:none !important}
+.hero{background:linear-gradient(180deg,#eaf2ff,#e9e4ff 45%,#ffe9f3) !important;min-height:760px}
+.hero-in{grid-template-columns:1fr !important;text-align:center;justify-items:center;padding:70px 0 90px !important}
+.hero p.lead{margin:0 auto 26px !important}.hero-cta{justify-content:center}
+.hero-points,.preview-note,.stage{display:none !important}
+</style>
+<script>
+(function(){var bots=[].slice.call(document.querySelectorAll('.bot-role'));
+var zones=[[.06,.20],[.06,.48],[.08,.74],[.86,.20],[.88,.48],[.84,.74]];
+bots.forEach(function(b,i){if(i>=6){b.remove();return;}b.style.left=(zones[i][0]*100)+'%';b.style.top=(zones[i][1]*100)+'%';b.style.transform='scale(1)';});
+document.querySelectorAll('.aiscene .coin3,.aiscene .token').forEach(function(e){e.remove();});})();
+</script>
 </body>
 </html>

@@ -59,18 +59,20 @@
     }).join("") + "</div>" +
     '<button class="close" id="gbotClose" aria-label="收起机器人助手">×</button>' +
     '<button class="face" id="gbotFace" aria-label="机器人助手，点开引导菜单">' +
-    '<svg viewBox="0 0 200 200" width="100%" height="100%">' +
-    '<line x1="100" y1="16" x2="100" y2="40" stroke="#ffd34d" stroke-width="10" stroke-linecap="round"/>' +
-    '<circle cx="100" cy="14" r="12" fill="#ffd34d"/>' +
-    '<rect x="26" y="40" width="148" height="122" rx="44" fill="#7c5cff"/>' +
-    '<ellipse cx="68" cy="56" rx="40" ry="15" fill="#fff" opacity=".28" transform="rotate(-18 68 56)"/>' +
-    '<rect x="46" y="60" width="108" height="78" rx="28" fill="#241457"/>' +
-    '<circle cx="79" cy="96" r="11" fill="#7dfce8"/><circle cx="121" cy="96" r="11" fill="#7dfce8"/>' +
-    '<circle cx="83" cy="92" r="3.5" fill="#fff"/><circle cx="125" cy="92" r="3.5" fill="#fff"/>' +
-    '<circle cx="60" cy="118" r="7" fill="#ff8fb5"/><circle cx="140" cy="118" r="7" fill="#ff8fb5"/>' +
-    '<path d="M86 118 Q100 132 114 118" stroke="#7dfce8" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-    '<circle cx="100" cy="180" r="13" fill="#ffd34d"/>' +
-    "</svg></button>";
+    '<svg viewBox="0 0 200 210" width="100%" height="100%">' +
+    '<path d="M48 62 L38 18 L84 40 Z" fill="#ff8fb5"/><path d="M152 62 L162 18 L116 40 Z" fill="#ff8fb5"/>' +
+    '<path d="M52 54 L46 30 L72 42 Z" fill="#ffd3e2"/><path d="M148 54 L154 30 L128 42 Z" fill="#ffd3e2"/>' +
+    '<ellipse cx="100" cy="118" rx="76" ry="72" fill="#fff1f6"/>' +
+    '<ellipse cx="66" cy="76" rx="36" ry="18" fill="#fff" opacity=".75" transform="rotate(-22 66 76)"/>' +
+    '<path d="M100 30 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 Z" fill="#ffd34d"/>' +
+    '<ellipse cx="72" cy="112" rx="13" ry="17" fill="#3a2430"/><ellipse cx="128" cy="112" rx="13" ry="17" fill="#3a2430"/>' +
+    '<circle cx="77" cy="105" r="5" fill="#fff"/><circle cx="133" cy="105" r="5" fill="#fff"/>' +
+    '<circle cx="68" cy="120" r="2.6" fill="#fff"/><circle cx="124" cy="120" r="2.6" fill="#fff"/>' +
+    '<ellipse cx="46" cy="136" rx="12" ry="8" fill="#ffb3cc"/><ellipse cx="154" cy="136" rx="12" ry="8" fill="#ffb3cc"/>' +
+    '<path d="M88 136 Q100 150 112 136" stroke="#3a2430" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="68" cy="196" rx="17" ry="9" fill="#ff8fb5"/><ellipse cx="132" cy="196" rx="17" ry="9" fill="#ff8fb5"/>' +
+    '<circle cx="100" cy="168" r="12" fill="#ffd34d"/><text x="100" y="174" text-anchor="middle" font-size="13" font-weight="900" fill="#8a5a00">币</text>' +
+    '</svg></button>';
   document.body.appendChild(root);
 
   var i = 0, bubble = root.querySelector("#gbotBubble");
@@ -90,4 +92,25 @@
   document.addEventListener("click", function (e) {
     if (!root.contains(e.target)) root.classList.remove("open");
   });
+
+  // 自动漫游：沿屏幕底部边缘缓慢走动，停走交替，方向翻转；展开菜单/收起/悬停时暂停
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    var x = 0, dir = -1, walking = true, pauseUntil = 0, hovering = false;
+    root.addEventListener("mouseenter", function () { hovering = true; });
+    root.addEventListener("mouseleave", function () { hovering = false; });
+    setInterval(function () {
+      if (root.classList.contains("open") || root.classList.contains("min") || hovering) return;
+      var now = Date.now();
+      if (now < pauseUntil) return;
+      if (Math.random() < 0.012) { pauseUntil = now + 1600 + Math.random() * 2200; return; }
+      var maxLeft = Math.min(window.innerWidth * 0.55, 520);
+      x += dir * 1.1;
+      if (x < -maxLeft) { x = -maxLeft; dir = 1; pauseUntil = now + 1200; }
+      if (x > 0) { x = 0; dir = -1; pauseUntil = now + 1200; }
+      root.style.transform = "translateX(" + x + "px)";
+      var face = root.querySelector(".face");
+      face.style.scale = (dir > 0 ? "-1" : "1") + " 1";
+    }, 50);
+  }
 })();

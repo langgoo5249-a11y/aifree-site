@@ -1616,5 +1616,28 @@ document.querySelectorAll('.logo-hero-item').forEach(function(el){
  requestAnimationFrame(tick);
 })();
 </script>
+<style>
+/* 设计部严肃整改：方案四还原，大尺寸主视觉+明显动态 */
+.hero-in{grid-template-columns:.9fr 1.25fr !important;gap:26px !important;padding:44px 0 48px !important}
+.stage{height:540px !important}
+.hero-park{border-radius:34px !important;border:4px solid rgba(255,255,255,.55)}
+.park-fx .cloud{font-size:58px !important}
+.park-fx .coinf{font-size:36px !important}
+.park-fx .starf{font-size:32px !important}
+.ferris{position:absolute;left:5%;top:9%;font-size:92px;animation:ferrisspin 16s linear infinite;filter:drop-shadow(0 8px 14px rgba(20,10,70,.35))}
+@keyframes ferrisspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.roam-logo{width:72px !important;height:72px !important}
+.roam-logo img{width:46px !important;height:46px !important}
+@media (max-width:900px){
+ .hero-in{grid-template-columns:1fr !important}
+ .stage{position:relative !important;right:auto !important;top:auto !important;width:100% !important;height:380px !important;margin-top:18px}
+ .ferris{font-size:64px}
+ .roam-logo{width:52px !important;height:52px !important}
+ .roam-logo img{width:34px !important;height:34px !important}
+}
+</style>
+<script>
+(function(){var fx=document.querySelector('.park-fx');if(fx&&!fx.querySelector('.ferris')){var f=document.createElement('span');f.className='ferris';f.textContent='🎡';fx.appendChild(f);}})();
+</script>
 </body>
 </html>

@@ -1569,10 +1569,10 @@
 (function(){
   var hero=document.querySelector('.hero'); if(!hero) return;
   var brands=[
-    ['DeepSeek','D','#4d6bfe','我免费额度很实在'],['豆包','豆','#7c5cff','来找我聊天呀'],
-    ['Kimi','K','#171321','长文档交给我'],['通义千问','通','#ff7a1a','百炼有免费包'],
-    ['文心一言','文','#2f6bff','千帆等你来'],['ChatGPT','G','#10a37f','先领免费再说'],
-    ['Claude','C','#d97757','写代码找我'],['Gemini','✦','#4285f4','AI Studio 免费']];
+    ['DeepSeek','deepseek','#4d6bfe','我免费额度很实在'],['豆包','doubao','#7c5cff','来找我聊天呀'],
+    ['Kimi','kimi','#171321','长文档交给我'],['通义千问','qwen','#ff7a1a','百炼有免费包'],
+    ['文心一言','wenxin','#2f6bff','千帆等你来'],['ChatGPT','chatgpt','#10a37f','先领免费再说'],
+    ['Claude','claude','#d97757','写代码找我'],['Gemini','gemini','#4285f4','AI Studio 免费']];
   var wrap=document.createElement('div'); wrap.className='brand-bots'; hero.appendChild(wrap);
   var bots=brands.map(function(b,i){
     var el=document.createElement('div'); el.className='brand-bot'; el.title=b[0]+'（品牌标识，点击看领取方式）';

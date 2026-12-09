@@ -1878,5 +1878,24 @@ requestAnimationFrame(tick);})();
  });
 })();
 </script>
+<style>
+/* 对标学习落地：明亮活力+入口条 */
+.hero{background:linear-gradient(135deg,#dbeafe 0%,#e9e4ff 38%,#ffe4f1 72%,#fff3d6 100%) !important}
+.hero h1,.hero p.lead{color:#241457 !important}
+.hero .hp{background:rgba(255,255,255,.85) !important;color:#241457 !important}
+.aiscene .grid-bg{background-image:linear-gradient(rgba(90,120,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,255,.12) 1px,transparent 1px) !important}
+.aiscene .panel{background:rgba(255,255,255,.78) !important;color:#3a2a72 !important;border-color:rgba(124,92,255,.35) !important}
+.aiscene .panel b{color:#241457 !important}
+.entry-strip{position:absolute;left:0;right:0;bottom:14px;z-index:7;overflow:hidden;white-space:nowrap}
+.entry-strip .in{display:inline-block;animation:tick 30s linear infinite}
+.entry-strip span{display:inline-block;margin:0 8px;background:#fff;color:#241457;font-weight:900;font-size:14px;padding:10px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(60,40,140,.18)}
+</style>
+<script>
+(function(){var h=document.querySelector('.hero');if(!h||h.querySelector('.entry-strip'))return;
+var e=document.createElement('div');e.className='entry-strip';
+var items=['免费额度一次领齐','热门领取榜','金币打卡换算力','API 目录','新手路线','摇一摇配一套'];
+e.innerHTML='<div class="in">'+items.concat(items).map(function(t){return '<span>'+t+'</span>';}).join('')+'</div>';
+h.appendChild(e);})();
+</script>
 </body>
 </html>

@@ -1737,5 +1737,38 @@ h.insertBefore(sc,h.firstChild);})();
 var extra='<span class="rainbow">🌈</span><span class="ferris2">🎡</span><span class="bird" style="top:12%">🕊️</span><span class="bird" style="top:24%;animation-delay:-9s;font-size:28px">🦋</span><span class="house" style="right:12%;bottom:34%">🏡</span><span class="house" style="right:40%;bottom:16%;font-size:52px;animation-delay:-3s">🏠</span><span class="tent" style="right:28%;bottom:6%">🎪</span><span class="mush" style="right:8%;bottom:8%">🍄</span><span class="mush" style="right:52%;bottom:10%;font-size:38px;animation-delay:-2s">🍄</span><span class="flower" style="right:18%;bottom:4%">🌸</span><span class="flower" style="right:36%;bottom:3%;animation-delay:-1s">🌻</span><span class="flower" style="right:58%;bottom:5%;animation-delay:-.6s">🌷</span><span class="flower" style="right:6%;bottom:16%;animation-delay:-1.8s">🌼</span><span class="star2" style="right:24%;top:14%">✦</span><span class="star2" style="right:54%;top:26%;animation-delay:-.8s">✦</span><span class="star2" style="right:14%;top:38%;animation-delay:-.4s">✦</span><span class="coin2" style="right:46%;bottom:58%;animation-delay:-.7s">🪙</span><span class="coin2" style="right:10%;bottom:46%;animation-delay:-1.9s">🪙</span>';
 sc.insertAdjacentHTML('beforeend',extra);})();
 </script>
+<style>
+/* 主题化动态背景：AI算力乐园 */
+.hero{background:linear-gradient(160deg,#1b0f4d 0%,#3b1d8f 38%,#1450a0 72%,#0a7a8a 100%) !important}
+.hero h1,.hero p.lead{color:#fff !important}
+.hero .hp{background:rgba(255,255,255,.14) !important;color:#fff !important;backdrop-filter:blur(6px)}
+.scene{display:none !important}
+.aiscene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.aiscene .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(140,200,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(140,200,255,.14) 1px,transparent 1px);background-size:56px 56px;animation:gridmove 9s linear infinite}
+@keyframes gridmove{from{background-position:0 0}to{background-position:56px 56px}}
+.aiscene .chip{position:absolute;right:16%;bottom:22%;font-size:190px;animation:chippulse 3.4s ease-in-out infinite;filter:drop-shadow(0 0 44px rgba(80,200,255,.75))}
+@keyframes chippulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.aiscene .orbit{position:absolute;right:8%;bottom:10%;width:430px;height:430px;border:2px dashed rgba(160,220,255,.5);border-radius:50%;animation:ferrisspin 26s linear infinite}
+.aiscene .orbit i{position:absolute;width:64px;height:64px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.aiscene .orbit img{width:42px;height:42px}
+.aiscene .stream{position:absolute;width:180px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#6ee7ff,#ffe066);animation:streammove 3.8s linear infinite;opacity:.9}
+@keyframes streammove{from{transform:translateX(-220px)}to{transform:translateX(115vw)}}
+.aiscene .token{position:absolute;background:rgba(255,255,255,.16);color:#ffe9a8;font-weight:900;font-size:15px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,233,168,.55);animation:coinfloat 4.2s ease-in-out infinite;backdrop-filter:blur(4px)}
+.aiscene .coin3{position:absolute;font-size:44px;animation:coinfloat 3s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.aiscene .node{position:absolute;width:14px;height:14px;border-radius:50%;background:#6ee7ff;box-shadow:0 0 22px #6ee7ff;animation:starblink 2s ease-in-out infinite}
+@media (max-width:900px){.aiscene .chip{font-size:120px;right:24%}.aiscene .orbit{width:300px;height:300px;right:2%}}
+</style>
+<script>
+(function(){var h=document.querySelector('.hero');if(!h||h.querySelector('.aiscene'))return;
+var sc=document.createElement('div');sc.className='aiscene';
+var logos=['deepseek','doubao','kimi','qwen','chatgpt','claude','gemini','wenxin'];
+var orbit='<div class="orbit">'+logos.map(function(l,i){var a=i/logos.length*360;return '<i style="left:calc(50% - 32px);top:calc(50% - 32px);transform:rotate('+a+'deg) translate(215px) rotate(-'+a+'deg)"><img src="/logos/'+l+'.svg" alt=""></i>';}).join('')+'</div>';
+sc.innerHTML='<div class="grid-bg"></div><span class="chip">🧠</span>'+orbit
++'<span class="stream" style="top:16%"></span><span class="stream" style="top:34%;animation-delay:-1.4s"></span><span class="stream" style="top:58%;animation-delay:-2.6s"></span><span class="stream" style="top:78%;animation-delay:-.8s"></span>'
++'<span class="token" style="right:38%;top:12%">免费额度</span><span class="token" style="right:8%;top:24%;animation-delay:-1.5s">Token</span><span class="token" style="right:44%;bottom:14%;animation-delay:-2.4s">金币换算力</span><span class="token" style="right:26%;top:44%;animation-delay:-.9s">API</span>'
++'<span class="coin3" style="right:36%;bottom:36%">🪙</span><span class="coin3" style="right:6%;bottom:52%;animation-delay:-1.3s">🪙</span><span class="coin3" style="right:48%;top:30%;animation-delay:-2.1s">🪙</span>'
++'<span class="node" style="right:30%;top:18%"></span><span class="node" style="right:52%;bottom:26%;animation-delay:-.7s"></span><span class="node" style="right:12%;top:62%;animation-delay:-1.2s"></span><span class="node" style="right:58%;top:52%;animation-delay:-.4s"></span>';
+h.insertBefore(sc,h.firstChild);})();
+</script>
 </body>
 </html>

@@ -1806,5 +1806,16 @@ var glow=document.createElement('div');glow.style.cssText='position:absolute;rig
 (function(){document.querySelectorAll('.aiscene .coin3').forEach(function(c,i){c.style.right=(3+i*4)+'%';c.style.left='auto';});
 document.querySelectorAll('.aiscene .token').forEach(function(t,i){t.style.right=(6+i*9)+'%';t.style.top=(8+i*7)+'%';t.style.bottom='auto';});})();
 </script>
+<style>
+.aiscene .grid-bg{animation-duration:2.6s !important}
+.aiscene .stream{animation-duration:1.7s !important;opacity:.6 !important}
+.aiscene .coin3{display:none !important}
+.aiscene .token{animation:none !important}
+</style>
+<script>
+(function(){var sc=document.querySelector('.aiscene');if(!sc)return;
+sc.querySelectorAll('.stream').forEach(function(st,i){if(i>5)st.remove();});
+sc.querySelectorAll('.token').forEach(function(t,i){t.style.right=(8+i*10)+'%';t.style.left='auto';t.style.top=(10+i*6)+'%';});})();
+</script>
 </body>
 </html>

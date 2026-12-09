@@ -114,9 +114,8 @@
       var r = root.getBoundingClientRect();
       if (tx === null) {
         var mobile = innerWidth <= 600;
-        tx = mobile ? innerWidth - 96 - Math.random() * 60
-                    : 30 + Math.random() * (innerWidth - 190);
-        ty = innerHeight - 150 - Math.random() * (mobile ? 60 : innerHeight * 0.38);
+        tx = innerWidth - 110 - Math.random() * Math.min(320, innerWidth * 0.3);
+        ty = innerHeight - 150 - Math.random() * 40;
         if (ty < 90) ty = 90;
       }
       var dx = tx - r.left, dy = ty - r.top, d = Math.hypot(dx, dy);

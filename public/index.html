@@ -1484,7 +1484,8 @@ section h2,.sec-title{color:#1d1145 !important}
 .bot-role .eyes{font-size:11px;letter-spacing:6px;margin-left:6px;color:#5a4a8a}
 .bot-role .badge img{width:30px;height:30px;display:block}
 .bot-role .name{display:block;margin-top:6px;font-size:12px;font-weight:900;color:#241457;background:rgba(255,255,255,.9);border-radius:9px;padding:2px 8px;white-space:nowrap}
-@media (max-width:900px){.hero-in{grid-template-columns:1fr !important}.stage{height:400px !important}}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr !important}.stage{overflow:hidden !important}.bot-role{display:none !important}.bot-bubble{display:none !important}}
+@media (max-width:600px){.bot-role{display:none !important}.bot-bubble{display:none !important}}
 </style>
 <script>
 /* ===== 合并重构层：最终行为（唯一权威） ===== */
@@ -1505,6 +1506,10 @@ section h2,.sec-title{color:#1d1145 !important}
     el.addEventListener('click',function(){var cards=[].slice.call(document.querySelectorAll('#free [class*=card]'));var hit=cards.find(function(c){return c.textContent.indexOf(b[1])>-1;});(hit||document.querySelector('#free')).scrollIntoView({behavior:'smooth',block:'center'});if(hit){hit.style.outline='4px solid #ffd34d';setTimeout(function(){hit.style.outline='';},3200);}});
     var z=zones[i%zones.length]; el.style.left=(z[0]*100)+'%'; el.style.top=(z[1]*100)+'%';
     if(i===0){ el.style.transform='scale(1.9)'; el.style.zIndex=8; }
+    if(window.innerWidth<=900||window.innerHeight<=550){
+      /* 单列移动/平板布局：机器人直接隐藏（顶部带方案实测压 h1 字形，装饰收益<遮挡风险） */
+      el.style.display='none';
+    }
     return el;
   });
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

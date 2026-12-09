@@ -80,7 +80,10 @@
     if (!root.contains(e.target)) root.classList.remove("open");
   });
 
-  // 自动漫游 v2：全视口随机点位缓慢漂移、停走、倾斜；单击提示、双击翻跟头、可拖拽
+  // 自动漫荡 v2：全视口随机点位缓慢漂移、停走、倾斜；单击提示、双击翻跟头、可拖拽
+  // 窄屏单列布局（≤900px）：默认最小化为小脸，不漫游不气泡，点开才有菜单（避免压正文）
+  var small = matchMedia("(max-width: 900px)").matches;
+  if (small && !root.classList.contains("min")) root.classList.add("min");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var face = root.querySelector(".face");
   face.title = "单击提示，双击翻跟头，可拖到任意位置";

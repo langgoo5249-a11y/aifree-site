@@ -1914,5 +1914,22 @@ header.top{background:rgba(255,255,255,.55) !important;backdrop-filter:blur(10px
  bots.forEach(function(b,i){var z=zones[i%zones.length];b.style.left=(z[0]*100)+'%';b.style.top=(z[1]*100)+'%';});
 })();
 </script>
+<style>
+.hero h1 .hl{color:#e65100 !important;text-decoration-color:rgba(230,81,0,.45) !important}
+.preview-note,.preview-note b{color:#4a3a7a !important}
+.hero-cta .btn:not(:first-child){display:none !important}
+.aiscene .stream{opacity:.28 !important}
+.bot-role .say{display:none !important}
+</style>
+<script>
+(function(){
+ var bots=[].slice.call(document.querySelectorAll('.bot-role'));
+ bots.forEach(function(b,i){ if(i>=6){b.remove();return;}
+   if(i===0){b.style.transform='scale(1.55)';b.style.left='66%';b.style.top='34%';b.style.zIndex=8;}
+ });
+ var zones=[[.66,.34],[.54,.14],[.82,.12],[.56,.62],[.84,.60],[.70,.78]];
+ bots.slice(0,6).forEach(function(b,i){b.style.left=(zones[i][0]*100)+'%';b.style.top=(zones[i][1]*100)+'%';});
+})();
+</script>
 </body>
 </html>

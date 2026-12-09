@@ -484,6 +484,11 @@
   .tour-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;background:#171321;color:#fff;
     border-radius:999px;padding:12px 20px;font-weight:800;box-shadow:0 18px 40px rgba(0,0,0,.35);display:none;max-width:92vw;text-align:center}
   .tour-bar.on{display:block}
+
+  .mascot-hero{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);height:318px;z-index:3;
+    filter:drop-shadow(0 22px 26px rgba(20,10,70,.4));animation:mascotbob 3.6s ease-in-out infinite;cursor:pointer}
+  @keyframes mascotbob{0%,100%{transform:translateX(-50%) translateY(0) rotate(-1deg)}50%{transform:translateX(-50%) translateY(-12px) rotate(1deg)}}
+  @media (max-width:600px){ .mascot-hero{height:138px} }
 </style>
 </head>
 <body>
@@ -543,7 +548,7 @@
       <p class="preview-note">当前为<b>预览版</b>，用于确认页面结构与内容方向；正式域名确定后上线。</p>
     </div>
     <div class="stage"><div class="bot-bubble" id="botBubble">点我试试！</div>
-      <div class="stage-base"></div>
+      <div class="stage-base"></div><img class="mascot-hero" src="/mascot.png" alt="AI算力站吉祥物小算">
       <svg class="spark" style="left:6%;top:6%" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffe066"/></svg>
       <svg class="spark" style="right:8%;top:2%;animation-delay:.8s" width="18" height="18" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffd34d"/></svg>
       <svg class="spark" style="right:22%;top:44%;animation-delay:1.5s" width="15" height="15" viewBox="0 0 24 24"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#a5f3e0"/></svg>

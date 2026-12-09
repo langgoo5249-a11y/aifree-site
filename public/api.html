@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>API 目录 — AI算力站</title>
+<meta name="description" content="AI API 平台目录：免费起步、计费方式与官网入口。原 TokenNexus 目录并入本站，数据分批迁移中，价格以各平台官网为准。">
+<style>
+  :root{
+    --bg:#eef3ff; --surface:#ffffff; --surface2:#e8eefc; --ink:#182642; --muted:#5a6a8a; --line:#d7e0f5;
+    --teal:#0aa37e; --teal-d:#07795d; --coral:#ff6a3d; --violet:#7c5cff; --amber:#ffb020;
+    --shadow:0 10px 30px rgba(38,64,160,.12); --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1327; --surface:#16203c; --surface2:#1e2a4d; --ink:#e9eefc; --muted:#9fb0d4;
+      --line:#2a3a63; --teal:#2fd3a7; --teal-d:#2fd3a7; --shadow:0 10px 30px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  a{color:var(--teal-d);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .top h1{font-size:26px;margin:0}.top .back{margin-left:auto;font-size:14px}
+  .lead{color:var(--muted);margin:10px 0 20px}
+  .notice{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:14px;color:var(--muted);margin-bottom:20px}
+  .search{width:100%;max-width:440px;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .card h3{margin:4px 0 6px;font-size:17px}.card p{color:var(--muted);font-size:14px;margin:6px 0}
+  .tag{font-size:12px;color:var(--violet)}
+  .meta{font-size:13px;color:var(--muted)}.meta b{color:var(--ink)}
+  .go{font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>API 目录</h1><a class="back" href="/">← 回首页</a><a class="back" href="/account.html" style="margin-left:0">个人中心</a></div>
+  <p class="lead">AI API 平台一站看清：免费起步、计费方式、官网入口。先领免费额度实测，再决定主力平台。</p>
+  <div class="notice">原 TokenNexus 目录并入本站，330+ 平台数据分批迁移中；当前为预览版真实条目。价格与额度以各平台官网为准，本站不做来路不明的 API 转售。</div>
+  <input class="search" id="search" type="search" placeholder="搜索平台，如：硅基流动 / DeepSeek / Groq">
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const PLATFORMS = [
+  { name:"硅基流动 SiliconFlow", type:"API 聚合", free:"注册赠送额度", billing:"按 Token 量", desc:"一个 Key 调用几十个开源模型，比价练手都方便。", url:"https://siliconflow.cn/" },
+  { name:"智谱 AI 开放平台", type:"国产大模型", free:"新用户体验包", billing:"按 Token 量", desc:"GLM 系列，中文理解稳，文档齐全。", url:"https://open.bigmodel.cn/" },
+  { name:"阿里云百炼", type:"云厂商", free:"多模型免费额度", billing:"按 Token 量", desc:"千问等主流模型，企业级支持与发票。", url:"https://bailian.console.aliyun.com/" },
+  { name:"百度千帆 · 文心", type:"云厂商", free:"新用户免费额度", billing:"按量 / 并发包", desc:"文心系列，企业合规与生态完整。", url:"https://cloud.baidu.com/" },
+  { name:"Google AI Studio", type:"海外大模型", free:"免费层开放", billing:"免费层 + 按量", desc:"Gemini 多模态与长上下文，个人开发者友好。", url:"https://aistudio.google.com/" },
+  { name:"DeepSeek 开放平台", type:"国产大模型", free:"注册查看赠送", billing:"按 Token 量", desc:"中文与代码强，单价低，适合高频调用。", url:"https://platform.deepseek.com/" },
+  { name:"OpenRouter", type:"API 聚合", free:"部分模型免费", billing:"按 Token 量", desc:"多模型聚合路由，适合做备用与比价。", url:"https://openrouter.ai/" },
+  { name:"Groq", type:"海外大模型", free:"开发者免费层", billing:"按 Token 量", desc:"极速推理，低延迟对话应用首选试用。", url:"https://groq.com/" },
+];
+const grid = document.getElementById("grid");
+function render(kw="") {
+  const list = PLATFORMS.filter(p => !kw || p.name.toLowerCase().includes(kw) || p.desc.includes(kw));
+  grid.innerHTML = list.length ? list.map(p => `
+    <div class="card" id="${p.name}">
+      <span class="tag">${p.type}</span>
+      <h3>${p.name}</h3><p>${p.desc}</p>
+      <p class="meta">免费起步：<b>${p.free}</b><br>计费方式：<b>${p.billing}</b></p>
+      <a class="go" href="${p.url}" target="_blank" rel="noopener">去官网 →</a>
+    </div>`).join("")
+    : '<p style="color:var(--muted)">没找到，换个关键词试试。更多平台迁移中。</p>';
+}
+document.getElementById("search").oninput = (e) => render(e.target.value.trim().toLowerCase());
+render();
+</script>
+</body>
+</html>

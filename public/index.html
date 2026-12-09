@@ -1931,5 +1931,20 @@ header.top{background:rgba(255,255,255,.55) !important;backdrop-filter:blur(10px
  bots.slice(0,6).forEach(function(b,i){b.style.left=(zones[i][0]*100)+'%';b.style.top=(zones[i][1]*100)+'%';});
 })();
 </script>
+<style>
+section h2,.sec-title{color:#1d1145 !important}
+.dark-sec h2,.dark h2{color:#fff !important}
+.hero-points .hp b{white-space:nowrap}
+.bot-role .name{white-space:nowrap}
+</style>
+<script>
+(function(){
+ var bots=[].slice.call(document.querySelectorAll('.bot-role'));
+ bots.forEach(function(b,i){ if(i>=5){b.remove();} });
+ var zones=[[.64,.30],[.52,.12],[.84,.14],[.54,.66],[.86,.64]];
+ bots.slice(0,5).forEach(function(b,i){b.style.left=(zones[i][0]*100)+'%';b.style.top=(zones[i][1]*100)+'%';});
+ if(bots[0])bots[0].style.transform='scale(1.9)';
+})();
+</script>
 </body>
 </html>

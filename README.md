@@ -9,7 +9,7 @@
 
 ## 二期个人中心（已实现，待绑 D1 上线）
 - 前端：`public/account.html`（注册/登录/金币余额/每日打卡/账本/订单占位，与站内视觉统一）
-- 接口：`functions/api/[[route]].js`（Pages Functions）— POST /api/register、/api/login、/api/logout、/api/checkin，GET /api/me
+- 接口：`src/worker.js`（Workers 入口，/api/* 处理、其余静态资源）与 `functions/api/[[route]].js`（Pages Functions 备用）共用核心逻辑— POST /api/register、/api/login、/api/logout、/api/checkin，GET /api/me
 - 核心逻辑：`functions/_lib/core.js`（邮箱+密码，PBKDF2-SHA256 哈希+盐存储，HttpOnly 会话 Cookie；注册送 50 金币，打卡 +10/日）
 - 存储：`functions/_lib/d1-store.js`（D1），建表 `schema.sql`（users/sessions/coin_ledger/orders）
 - 本地验证：`node test/local-test.mjs`（内存替身跑通注册登录全流程，12 项断言）
@@ -17,7 +17,7 @@
 
 ### D1 绑定步骤（老大/运维在 Cloudflare 后台或 wrangler 执行）
 1. 建库：`wrangler d1 create aifree-db`，记下返回的 database_id
-2. 把 `wrangler.toml` 里 `REPLACE_WITH_D1_DATABASE_ID` 换成真实 ID
+2. 取消 `wrangler.toml` 里 d1_databases 三行注释，把 `REPLACE_WITH_D1_DATABASE_ID` 换成真实 ID
 3. 建表：`wrangler d1 execute aifree-db --remote --file=schema.sql`
 4. 推送仓库自动部署；部署后访问 /account.html 注册验证
    （若用 Pages 控制台部署，也可在 Pages 项目 Settings → Functions → D1 database bindings 添加绑定名 DB）

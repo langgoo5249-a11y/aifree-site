@@ -1576,7 +1576,7 @@
   var wrap=document.createElement('div'); wrap.className='brand-bots'; hero.appendChild(wrap);
   var bots=brands.map(function(b,i){
     var el=document.createElement('div'); el.className='brand-bot'; el.title=b[0]+'（品牌标识，点击看领取方式）';
-    el.innerHTML='<div class="say">'+b[3]+'</div><div class="face" style="background:'+b[2]+';animation-delay:'+(i*0.13)+'s">'+b[1]+'</div><div class="nm">'+b[0]+'</div>';
+    el.innerHTML='<div class="say">'+b[3]+'</div><div class="face" style="background:#fff;animation-delay:'+(i*0.13)+'s"><img src="/logos/'+b[1]+'.svg" alt="'+b[0]+'标志" style="width:30px;height:30px"></div><div class="nm">'+b[0]+'</div>';
     wrap.appendChild(el);
     el.addEventListener('click',function(){
       var cards=[].slice.call(document.querySelectorAll('#free .card, #free [class*=card]'));

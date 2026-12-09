@@ -1897,5 +1897,22 @@ var items=['免费额度一次领齐','热门领取榜','金币打卡换算力',
 e.innerHTML='<div class="in">'+items.concat(items).map(function(t){return '<span>'+t+'</span>';}).join('')+'</div>';
 h.appendChild(e);})();
 </script>
+<style>
+/* 硬伤整改：对比度/防碰撞/单一动线 */
+header.top{background:rgba(255,255,255,.55) !important;backdrop-filter:blur(10px)}
+.hero .btn{color:#fff !important;background:linear-gradient(90deg,#ff7a18,#ff4d8d) !important;border:none !important}
+.hero .btn-glass{color:#241457 !important;background:#fff !important}
+.hero-points .hp,.hero .hp b,.hero .hp span{color:#241457 !important}
+.entry-strip{display:none !important}
+.aiscene .panel{display:none !important}
+.bot-role{transition:left 2.8s ease-in-out,top 2.8s ease-in-out}
+</style>
+<script>
+(function(){
+ var bots=[].slice.call(document.querySelectorAll('.bot-role'));
+ var zones=[[.56,.14],[.72,.10],[.86,.18],[.58,.42],[.76,.46],[.88,.52],[.62,.70],[.82,.74]];
+ bots.forEach(function(b,i){var z=zones[i%zones.length];b.style.left=(z[0]*100)+'%';b.style.top=(z[1]*100)+'%';});
+})();
+</script>
 </body>
 </html>

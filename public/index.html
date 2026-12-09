@@ -1567,5 +1567,54 @@ document.querySelectorAll('.logo-hero-item').forEach(function(el){
   });
 });
 </script>
+<style>
+.park-fx{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;border-radius:28px}
+.park-fx .cloud{position:absolute;font-size:34px;opacity:.9;animation:clouddrift 14s ease-in-out infinite alternate}
+.park-fx .coinf{position:absolute;font-size:22px;animation:coinfloat 3.2s ease-in-out infinite}
+.park-fx .starf{position:absolute;color:#ffe066;font-size:20px;animation:starblink 1.8s ease-in-out infinite}
+@keyframes clouddrift{from{transform:translateX(-14px)}to{transform:translateX(46px)}}
+@keyframes coinfloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(10deg)}}
+@keyframes starblink{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.roam-logo{position:absolute;z-index:5;width:54px;height:54px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(20,10,70,.35);cursor:pointer;pointer-events:auto;transition:none}
+.roam-logo img{width:34px;height:34px}
+.roam-logo .tip{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);background:#fff;color:#2b2140;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.roam-logo:hover .tip,.roam-logo.show .tip{opacity:1}
+@media (max-width:600px){.roam-logo{width:40px;height:40px}.roam-logo img{width:25px;height:25px}}
+</style>
+<script>
+(function(){
+ var park=document.querySelector('.hero-park'); if(!park)return;
+ var stage=park.parentElement; stage.style.position='relative';
+ var fx=document.createElement('div');fx.className='park-fx';
+ fx.innerHTML='<span class="cloud" style="left:4%;top:6%">☁️</span><span class="cloud" style="right:8%;top:12%;animation-delay:-6s">☁️</span><span class="coinf" style="left:12%;bottom:16%">🪙</span><span class="coinf" style="right:14%;bottom:24%;animation-delay:-1.4s">🪙</span><span class="coinf" style="left:46%;top:10%;animation-delay:-2.2s">🪙</span><span class="starf" style="left:24%;top:18%">✦</span><span class="starf" style="right:26%;top:30%;animation-delay:-.9s">✦</span><span class="starf" style="left:64%;bottom:14%;animation-delay:-.5s">✦</span>';
+ stage.appendChild(fx);
+ var brands=[['deepseek','DeepSeek'],['doubao','豆包'],['kimi','Kimi'],['qwen','通义千问'],['wenxin','文心一言'],['chatgpt','ChatGPT'],['claude','Claude'],['gemini','Gemini']];
+ var bots=brands.map(function(b,i){
+   var el=document.createElement('div');el.className='roam-logo';el.title=b[1];
+   el.innerHTML='<span class="tip">'+b[1]+' · 点我领取</span><img src="/logos/'+b[0]+'.svg" alt="'+b[1]+'标志">';
+   stage.appendChild(el);
+   el.addEventListener('click',function(){
+     var cards=[].slice.call(document.querySelectorAll('#free [class*=card]'));
+     var hit=cards.find(function(c){return c.textContent.indexOf(b[1])>-1;});
+     (hit||document.querySelector('#free')).scrollIntoView({behavior:'smooth',block:'center'});
+     if(hit){hit.style.outline='4px solid #ffd34d';setTimeout(function(){hit.style.outline='';},3200);}
+   });
+   return {el:el,x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0016,vy:(Math.random()-.5)*.0012,ph:Math.random()*6.28};
+ });
+ setInterval(function(){var b=bots[Math.floor(Math.random()*bots.length)];b.el.classList.add('show');setTimeout(function(){b.el.classList.remove('show')},2200);},3200);
+ function tick(t){
+   var W=stage.clientWidth-58,H=stage.clientHeight-58;
+   bots.forEach(function(b){
+     b.x+=b.vx;b.y+=b.vy;
+     if(b.x<0||b.x>1)b.vx*=-1; if(b.y<0||b.y>1)b.vy*=-1;
+     b.x=Math.max(0,Math.min(1,b.x));b.y=Math.max(0,Math.min(1,b.y));
+     var bob=Math.sin(t/280+b.ph)*7;
+     b.el.style.left=(b.x*W)+'px';b.el.style.top=(b.y*H+bob)+'px';
+   });
+   requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>

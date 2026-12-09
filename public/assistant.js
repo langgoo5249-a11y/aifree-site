@@ -93,24 +93,52 @@
     if (!root.contains(e.target)) root.classList.remove("open");
   });
 
-  // 自动漫游：沿屏幕底部边缘缓慢走动，停走交替，方向翻转；展开菜单/收起/悬停时暂停
+  // 自动漫游 v2：全视口随机点位缓慢漂移、停走、倾斜；单击提示、双击翻跟头、可拖拽
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var face = root.querySelector(".face");
+  face.title = "单击提示，双击翻跟头，可拖到任意位置";
+  face.addEventListener("dblclick", function () {
+    face.animate([{ transform: "rotate(0)" }, { transform: "rotate(-360deg)" }],
+      { duration: 700, easing: "ease-in-out" });
+    bubble.textContent = "再来一个？双击我～";
+  });
+  var drag = null, moved = false;
+  face.addEventListener("pointerdown", function (e) {
+    drag = { x: e.clientX, y: e.clientY, r: root.getBoundingClientRect() }; moved = false;
+  });
+  addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+    if (moved) {
+      root.style.left = Math.max(4, Math.min(innerWidth - 90, drag.r.left + dx)) + "px";
+      root.style.top = Math.max(70, Math.min(innerHeight - 110, drag.r.top + dy)) + "px";
+      root.style.right = "auto"; root.style.bottom = "auto"; root.style.transform = "none";
+    }
+  });
+  addEventListener("pointerup", function () { drag = null; });
   if (!reduce) {
-    var x = 0, dir = -1, walking = true, pauseUntil = 0, hovering = false;
+    var tx = null, ty = null, pauseUntil = Date.now() + 2500, hovering = false;
     root.addEventListener("mouseenter", function () { hovering = true; });
     root.addEventListener("mouseleave", function () { hovering = false; });
     setInterval(function () {
-      if (root.classList.contains("open") || root.classList.contains("min") || hovering) return;
-      var now = Date.now();
-      if (now < pauseUntil) return;
-      if (Math.random() < 0.012) { pauseUntil = now + 1600 + Math.random() * 2200; return; }
-      var maxLeft = Math.min(window.innerWidth * 0.55, 520);
-      x += dir * 1.1;
-      if (x < -maxLeft) { x = -maxLeft; dir = 1; pauseUntil = now + 1200; }
-      if (x > 0) { x = 0; dir = -1; pauseUntil = now + 1200; }
-      root.style.transform = "translateX(" + x + "px)";
-      var face = root.querySelector(".face");
-      face.style.scale = (dir > 0 ? "-1" : "1") + " 1";
+      if (root.classList.contains("open") || root.classList.contains("min") || hovering || drag) return;
+      var now = Date.now(); if (now < pauseUntil) return;
+      var r = root.getBoundingClientRect();
+      if (tx === null) {
+        var mobile = innerWidth <= 600;
+        tx = mobile ? innerWidth - 96 - Math.random() * 60
+                    : 30 + Math.random() * (innerWidth - 190);
+        ty = innerHeight - 150 - Math.random() * (mobile ? 60 : innerHeight * 0.38);
+        if (ty < 90) ty = 90;
+      }
+      var dx = tx - r.left, dy = ty - r.top, d = Math.hypot(dx, dy);
+      if (d < 8) { tx = null; pauseUntil = now + 2200 + Math.random() * 3000; face.style.rotate = "0deg"; return; }
+      var step = Math.min(2.2, d);
+      root.style.left = (r.left + dx / d * step) + "px";
+      root.style.top = (r.top + dy / d * step) + "px";
+      root.style.right = "auto"; root.style.bottom = "auto"; root.style.transform = "none";
+      face.style.rotate = (dx > 0 ? 6 : -6) + "deg";
     }, 50);
   }
 })();

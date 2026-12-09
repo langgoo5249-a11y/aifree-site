@@ -1552,40 +1552,16 @@
 </script>
 
 <script>
-// 大模型头像小角色漫游：品牌标识展示，点击跳对应平台卡片
-(function(){
-  var hero=document.querySelector('.hero'); if(!hero) return;
-  var brands=[
-    ['DeepSeek','deepseek','#4d6bfe','我免费额度很实在'],['豆包','doubao','#7c5cff','来找我聊天呀'],
-    ['Kimi','kimi','#171321','长文档交给我'],['通义千问','qwen','#ff7a1a','百炼有免费包'],
-    ['文心一言','wenxin','#2f6bff','千帆等你来'],['ChatGPT','chatgpt','#10a37f','先领免费再说'],
-    ['Claude','claude','#d97757','写代码找我'],['Gemini','gemini','#4285f4','AI Studio 免费']];
-  var wrap=document.createElement('div'); wrap.className='brand-bots'; hero.appendChild(wrap);
-  var bots=brands.map(function(b,i){
-    var el=document.createElement('div'); el.className='brand-bot'; el.title=b[0]+'（品牌标识，点击看领取方式）';
-    el.innerHTML='<div class="say">'+b[3]+'</div><div class="face" style="background:#fff;animation-delay:'+(i*0.13)+'s"><img src="/logos/'+b[1]+'.svg" alt="'+b[0]+'标志" style="width:30px;height:30px"></div><div class="nm">'+b[0]+'</div>';
-    wrap.appendChild(el);
-    el.addEventListener('click',function(){
-      var cards=[].slice.call(document.querySelectorAll('#free .card, #free [class*=card]'));
-      var hit=cards.find(function(c){return c.textContent.indexOf(b[0].split(' ')[0])>-1;});
-      (hit||document.querySelector('#free')).scrollIntoView({behavior:'smooth',block:'center'});
-      if(hit){hit.style.outline='4px solid #ffd34d';setTimeout(function(){hit.style.outline='';},2600);}
-    });
-    return {el:el,x:Math.random(),y:0.55+Math.random()*0.35,tx:Math.random(),ty:0.55+Math.random()*0.35,pause:Date.now()+i*700};
+document.querySelectorAll('.logo-hero-item').forEach(function(el){
+  el.style.cursor='pointer';
+  el.addEventListener('click',function(){
+    var name=el.textContent.trim();
+    var cards=[].slice.call(document.querySelectorAll('#free [class*=card]'));
+    var hit=cards.find(function(c){return c.textContent.indexOf(name)>-1;});
+    (hit||document.querySelector('#free')).scrollIntoView({behavior:'smooth',block:'center'});
+    if(hit){hit.style.outline='4px solid #ffd34d';setTimeout(function(){hit.style.outline='';},3200);}
   });
-  setInterval(function(){
-    var W=hero.clientWidth-64,H=hero.clientHeight-90,now=Date.now();
-    bots.forEach(function(bot,i){
-      if(now>bot.pause){
-        var dx=bot.tx-bot.x,dy=bot.ty-bot.y,d=Math.hypot(dx,dy);
-        if(d<0.02){bot.tx=Math.random();bot.ty=0.5+Math.random()*0.42;bot.pause=now+900+Math.random()*2200;}
-        else{var sp=0.0016+ (i%3)*0.0004;bot.x+=dx/d*sp;bot.y+=dy/d*sp;}
-      }
-      bot.el.style.left=(bot.x*W)+'px'; bot.el.style.top=(bot.y*H)+'px';
-      bot.el.classList.toggle('talking', now>bot.pause && Math.floor(now/2600+i)%6===0);
-    });
-  },50);
-})();
+});
 </script>
 </body>
 </html>

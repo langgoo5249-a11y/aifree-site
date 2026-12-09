@@ -59,7 +59,7 @@
     }).join("") + "</div>" +
     '<button class="close" id="gbotClose" aria-label="收起机器人助手">×</button>' +
     '<button class="face" id="gbotFace" aria-label="机器人助手，点开引导菜单">' +
-    '<img src="/mascot.png" alt="机器人助手" style="width:100%;height:100%;object-fit:contain;pointer-events:none">'</button>';
+    '<img src="/mascot.png" alt="机器人助手" style="width:100%;height:100%;object-fit:contain;pointer-events:none"></button>';
   document.body.appendChild(root);
 
   var i = 0, bubble = root.querySelector("#gbotBubble");

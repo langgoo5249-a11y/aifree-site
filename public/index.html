@@ -1675,5 +1675,19 @@ document.querySelectorAll('.logo-hero-item').forEach(function(el){
 var b=document.createElement('span');b.className='balloon-fx';b.textContent='🎈';h.appendChild(b);
 var w=document.createElement('span');w.className='water-fx';w.textContent='💦';h.appendChild(w);})();
 </script>
+<style>
+/* 重做：首屏整屏乐园完整呈现 */
+.hero{background:linear-gradient(90deg,#3b1d8f 0%,#5b3df0 34%,rgba(91,61,240,.25) 52%,rgba(91,61,240,0) 62%),url('/hero-park.webp') right center/auto 100% no-repeat,linear-gradient(180deg,#bfe3ff,#f3d9ff) !important;min-height:720px}
+.hero-in{grid-template-columns:.85fr 1.15fr !important}
+.stage{height:620px !important}
+.tree-sway{bottom:8% !important}
+.slide-track{right:16% !important;bottom:10% !important;z-index:6}
+.balloon-fx{right:38% !important;top:5% !important}
+.water-fx{right:30% !important;bottom:4% !important}
+@media (max-width:900px){
+ .hero{background:linear-gradient(180deg,rgba(59,29,143,.92) 0%,rgba(91,61,240,.55) 42%,rgba(91,61,240,0) 68%),url('/hero-park.webp') center bottom/auto 62% no-repeat,linear-gradient(180deg,#bfe3ff,#f3d9ff) !important;min-height:0}
+ .stage{height:420px !important}
+}
+</style>
 </body>
 </html>

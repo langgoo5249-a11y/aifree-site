@@ -1,19 +1,62 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>金币中心 — AI算力站</title><link rel="icon" href="/favicon.svg">
-<style>body{margin:0;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#241457;background:linear-gradient(135deg,#dbeafe,#e9e4ff 45%,#ffe4f1)}
-header{position:sticky;top:0;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);padding:14px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-header a{color:#241457;text-decoration:none;font-weight:800;background:#fff;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(60,40,140,.14)}
-main{max-width:1080px;margin:0 auto;padding:56px 22px 80px}
-h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 14px}p.lead{font-size:1.12rem;color:#4a3a7a;max-width:680px;line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:36px}
-.card{background:rgba(255,255,255,.9);border-radius:24px;padding:26px;box-shadow:0 14px 34px rgba(60,40,140,.16);transition:transform .25s}
-.card:hover{transform:translateY(-6px)}.card b{font-size:1.15rem}.card p{color:#5a4a8a;line-height:1.7}
-.cta{display:inline-block;margin-top:34px;background:linear-gradient(90deg,#ff7a18,#ff4d8d);color:#fff;font-weight:900;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 12px 28px rgba(255,90,60,.35)}
-.bot{position:fixed;right:22px;bottom:22px;width:64px;height:72px;background:linear-gradient(180deg,#fff,#cfe6ff);border-radius:26px;box-shadow:0 14px 28px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:26px;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金币中心 — AI算力站</title><meta name="description" content="做任务攒金币，打卡农场转盘">
+<link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--ink:#1d2440;--muted:#66708f;--line:#e3e8f5;--surface:#fff;--surface2:#f2f5fd}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+background:linear-gradient(180deg,#eef3ff,#f7f9ff 320px,#fbfcff);overflow-x:clip}
+a{color:#5b4bd6;text-decoration:none}a:hover{text-decoration:underline}
+.gtop{position:sticky;top:8px;z-index:60;max-width:1120px;margin:10px auto 0;padding:0 14px}
+.gtop .in{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border:1px solid var(--line);
+border-radius:999px;padding:7px 14px;box-shadow:0 14px 34px rgba(38,64,160,.16);backdrop-filter:blur(14px)}
+.logo{font-weight:900;color:var(--ink);display:flex;gap:8px;align-items:center;flex:none}
+.mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7c5cff,#0aa37e);color:#fff;display:grid;place-items:center}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:nowrap}
+nav.main a{color:var(--ink);font-weight:700;font-size:.92rem;padding:8px 11px;border-radius:99px;white-space:nowrap}
+nav.main a:hover,nav.main a.on{background:var(--surface2);text-decoration:none}
+.util{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 6px;flex:none}
+.coin{color:#8a5a00;font-weight:900;padding:4px 8px}.me{color:var(--ink);font-weight:800;padding:7px 10px;border-radius:99px}
+.wrap{max-width:1120px;margin:0 auto;padding:34px 18px 70px}
+.hero-p{text-align:center;padding:26px 10px 8px}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;color:#5b4bd6;font-size:.85rem}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);margin:16px 0 10px;line-height:1.2}
+.grad{background:linear-gradient(90deg,#7c5cff,#ec4899,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.05rem;max-width:680px;margin:0 auto;line-height:1.7}
+h2{font-size:1.55rem;margin:44px 0 6px}.sub{color:var(--muted);margin:0 0 18px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 26px rgba(38,64,160,.08)}
+.card:hover{transform:translateY(-3px);transition:.2s}
+.card .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{color:var(--muted);line-height:1.65;margin:0 0 12px;font-size:.93rem}
+.tag{display:inline-block;background:#eef2ff;color:#5b4bd6;border-radius:99px;padding:3px 10px;font-size:.76rem;font-weight:800;margin:0 6px 6px 0}
+.btn{display:inline-block;background:linear-gradient(90deg,#7c5cff,#0aa37e);color:#fff !important;font-weight:900;
+border-radius:999px;padding:11px 20px;margin-top:6px}
+.btn.ghost{background:#fff;color:#5b4bd6 !important;border:1.5px solid #cfd8f5}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(38,64,160,.08)}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);font-size:.94rem}
+th{background:#f2f5fd}.twrap{overflow-x:auto;border-radius:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.step b.n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#ec4899);color:#fff;margin-bottom:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);line-height:1.7}
+footer{background:linear-gradient(90deg,#ffe4f1,#fff3c4);color:#5b4a2f;padding:34px 18px;text-align:center;font-size:.9rem}
+@media(max-width:760px){nav.main{display:none}.util{margin-left:auto}}
+@media(max-width:600px){.me span{display:none}h1{font-size:1.8rem}}
 </style></head><body>
-<header><a href="/">← AI算力站</a><a href="/free.html">白嫖算力</a><a href="/deals.html">算力特惠</a><a href="/tools.html">AI工具箱</a><a href="/coins.html">金币中心</a><a href="/account.html">个人中心</a></header>
-<main><h1>金币中心</h1><p class="lead">每日打卡、任务、农场、转盘，金币只能站内赚站内用。</p>
-<div class="grid"><div class="card"><b>精选推荐</b><p>按真实需求筛选，先免费后付费，不花冤枉钱。</p></div><div class="card"><b>实时更新</b><p>额度、价格、活动定期核查，标注更新时间。</p></div><div class="card"><b>新手友好</b><p>步骤写清照着走，常见问题提前答。</p></div><div class="card"><b>合规渠道</b><p>只走官方与正规渠道，不碰灰产代充。</p></div></div>
-<a class="cta" href="/#free">开始领免费额度 →</a></main><div class="bot">🤖</div>
-<script src="/assistant.js"></script></body></html>
+<div class="gtop"><div class="in">
+<a class="logo" href="/"><span class="mark">算</span>AI算力站</a>
+<nav class="main">
+<a href="/free.html" >免费领算力</a><a href="/deals.html" >算力特惠</a>
+<a href="/tools.html" >AI工具箱</a><a href="/coins.html" class="on">金币中心</a>
+</nav>
+<span class="util"><span class="coin">币 120</span><a class="me" href="/account.html">◉ <span>个人中心</span></a></span>
+</div></div>
+<main class="wrap">
+<div class="hero-p"><span class="eyebrow">金币中心 · 做任务攒金币</span><h1>攒金币，<span class="grad">换好东西</span></h1><p class="lead">金币是站内积分：打卡、做任务、玩农场都能攒。不能充值、不能提现，兑换活动开启时优先通知。</p></div>
+<h2>赚金币</h2><p class="sub">新手、每日、长期任务分层，顺手就做。</p><div class="grid"><div class="card"><div class="ic" style="background:#e6f7ee">✅</div><h3>每日打卡</h3><p>每天打卡 +10 金币，连续打卡有惊喜。</p><span class="tag">每日</span><span class="tag">+10</span><br><a class="btn" href="/account.html">去打卡</a></div><div class="card"><div class="ic" style="background:#ffe9f3">🎁</div><h3>注册礼</h3><p>注册即送 50 金币，新手起步金。</p><span class="tag">新手</span><span class="tag">+50</span><br><a class="btn" href="/account.html">去注册</a></div><div class="card"><div class="ic" style="background:#eef7e0">🌱</div><h3>算力农场</h3><p>种下算力种子，成熟收获金币。</p><span class="tag">放置</span><br><a class="btn" href="/#tasks">去种田</a></div><div class="card"><div class="ic" style="background:#fff3d6">🎡</div><h3>幸运转盘</h3><p>每天转一转，金币翻倍机会。</p><span class="tag">每日</span><br><a class="btn" href="/#tasks">去转盘</a></div><div class="card"><div class="ic" style="background:#eef2ff">📚</div><h3>看教程得币</h3><p>完成新手教程任务领金币。</p><span class="tag">长期</span><br><a class="btn" href="/tools.html">去学习</a></div><div class="card"><div class="ic" style="background:#e0f2ff">👥</div><h3>邀请好友</h3><p>邀请好友注册，双方都有金币。</p><span class="tag">长期</span><br><a class="btn" href="/account.html">去邀请</a></div></div><h2>用金币</h2><p class="sub">兑换通道筹备中，先攒着不亏。</p><div class="grid"><div class="card"><div class="ic" style="background:#e3ebff">🔄</div><h3>换算力额度</h3><p>活动期金币换平台额度，敬请期待。</p><span class="tag">筹备中</span><br><a class="btn" href="/deals.html">看活动</a></div><div class="card"><div class="ic" style="background:#ffe9f3">🎟️</div><h3>抽好礼</h3><p>金币抽奖活动不定期开启。</p><span class="tag">活动</span><br><a class="btn" href="/deals.html">看活动</a></div><div class="card"><div class="ic" style="background:#fff3d6">🏅</div><h3>等级徽章</h3><p>金币越多等级越高，专属标识。</p><span class="tag">荣誉</span><br><a class="btn" href="/account.html">看我的</a></div></div><h2>我的金币</h2><p class="sub">登录后看余额、账本和订单。</p><p><a class="btn" href="/account.html">进入个人中心 →</a></p><h2>常见问题</h2><p class="sub"></p><div class="faq"><details><summary>金币能提现吗？</summary><p>不能。金币是站内积分，只能在站内兑换活动中使用。</p></details><details><summary>金币会过期吗？</summary><p>预览期金币长期有效；正式规则上线前会提前公告。</p></details></div></main>
+<footer>AI算力站 · 预览版 — 价格与额度以各平台官网为准 · 本站只做信息整理与官方渠道指引，不做代充与未知来源转售<br>
+<a href="/">首页</a> · <a href="/free.html">免费领算力</a> · <a href="/deals.html">算力特惠</a> · <a href="/tools.html">AI工具箱</a> · <a href="/coins.html">金币中心</a> · <a href="/api.html">API目录</a> · <a href="/account.html">个人中心</a></footer>
+<script src="/assistant.js" defer></script>
+</body></html>

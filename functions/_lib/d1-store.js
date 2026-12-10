@@ -15,7 +15,7 @@ export function d1Store(db) {
     },
     async getSessionUser(token) {
       return db.prepare(
-        "SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
+        "SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > datetime('now')"
       ).bind(token).first();
     },
     async deleteSession(token) {
@@ -43,6 +43,30 @@ export function d1Store(db) {
         "SELECT amount, reason, day, created_at FROM coin_ledger WHERE user_id = ? ORDER BY id DESC LIMIT ?"
       ).bind(userId, limit).all();
       return r.results;
+    },
+    async listFavorites(userId) {
+      const r = await db.prepare(
+        "SELECT brand FROM favorites WHERE user_id = ? ORDER BY created_at, brand"
+      ).bind(userId).all();
+      return r.results.map((x) => x.brand);
+    },
+    async replaceFavorites(userId, brands) {
+      const stmts = [db.prepare("DELETE FROM favorites WHERE user_id = ?").bind(userId),
+        ...brands.map((b) => db.prepare(
+          "INSERT OR IGNORE INTO favorites (user_id, brand) VALUES (?, ?)").bind(userId, b))];
+      await db.batch(stmts);
+    },
+    async listClaimed(userId) {
+      const r = await db.prepare(
+        "SELECT brand, claimed_on FROM claimed WHERE user_id = ? ORDER BY claimed_on, brand"
+      ).bind(userId).all();
+      return Object.fromEntries(r.results.map((x) => [x.brand, x.claimed_on]));
+    },
+    async replaceClaimed(userId, obj) {
+      const stmts = [db.prepare("DELETE FROM claimed WHERE user_id = ?").bind(userId),
+        ...Object.entries(obj).map(([b, d]) => db.prepare(
+          "INSERT OR REPLACE INTO claimed (user_id, brand, claimed_on) VALUES (?, ?, ?)").bind(userId, b, d))];
+      await db.batch(stmts);
     },
     async listOrders(userId) {
       const r = await db.prepare(

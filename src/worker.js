@@ -1,7 +1,7 @@
 // Workers 入口：/api/* 走个人中心接口，其余走静态资源（public/）。
 // 与 functions/api/[[route]].js 共用同一套核心逻辑，Pages/Workers 两种部署都可用。
 import { register, login, me, checkin, coins, getFavorites, putFavorites, getClaimed, putClaimed } from "../functions/_lib/core.js";
-import { d1Store } from "../functions/_lib/d1-store.js";
+import { d1Store, ensureSchema } from "../functions/_lib/d1-store.js";
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -15,6 +15,7 @@ const tokenOf = (req) =>
 async function handleApi(request, env) {
   const path = new URL(request.url).pathname;
   if (!env.DB) return json({ error: "数据库未绑定，请按 README 绑定 D1 后重新部署" }, 503);
+  await ensureSchema(env.DB);
   const store = d1Store(env.DB);
   try {
     if (request.method === "POST" && path === "/api/register") {

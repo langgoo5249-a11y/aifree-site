@@ -1,0 +1,92 @@
+# tokenfind.cn 迁移 301 映射（2026-12-10）：旧 URL 同路径承接，合并页沿用旧站规则
+# TokenNexus Cloudflare Pages 重定向配置
+# 更新日期: 2026-07-09
+#
+# 重要：Cloudflare Pages 会自动处理 clean URL（/about → about.html）
+# 不要在 _redirects 中添加自引用重定向，会导致 redirect loop！
+# 域名重定向只应在根域名（tokenfind.cn）上生效
+# 静态文件（sitemap.xml/robots.txt/ads.txt/llms.txt）由 Pages 直接提供，无需重写规则
+
+# ============================================
+# 域名重定向：仅根域名 → www
+# ============================================
+
+# 将根域名重定向到www子域名（SEO最佳实践）
+https://tokenfind.cn/* https://www.tokenfind.cn/:splat 301
+
+# P1-5: pages.dev 镜像下线由 functions/_middleware.js 按 host 判断接管，
+# _redirects 中的 full-URL 写法对 pages.dev 不生效（实测仍 200）。
+# 保留原规则作为双保险，以防 middleware 出错。
+# https://tokennexus-*.pages.dev/* https://www.tokenfind.cn/:splat 301
+# https://tokennexus.pages.dev/* https://www.tokenfind.cn/:splat 301
+
+# 旧域名 tokennexus.skillxm.cn 的 DNS 已不解析（实测连不上），规则注销。
+
+# ============================================
+# 博客板块合并：/blog/ → /blog/guides
+# ============================================
+# 2026-08-07: 将博客主页重定向到攻略页，合并两个板块
+/blog/ /blog/guides 301
+/blog /blog/guides 301
+/blog/ai-api-cost-optimization-guide-2026 /blog/ai-api-cost-optimization-2026 301
+/blog/ai-api-cost-optimization-practical-guide /blog/ai-api-cost-optimization-2026 301
+/blog/ai-api-cost-optimization-strategies-2026 /blog/ai-api-cost-optimization-2026 301
+/blog/ai-api-error-codes-troubleshooting /blog/ai-api-error-codes-troubleshooting-2026 301
+/blog/ai-api-error-codes-troubleshooting-handbook-2026 /blog/ai-api-error-codes-troubleshooting-2026 301
+/blog/ai-api-streaming-sse-guide /blog/ai-api-streaming-optimization-2026 301
+/blog/ai-api-streaming-sse-websocket-implementation-guide-2026 /blog/ai-api-streaming-optimization-2026 301
+
+# 2026-08-14: 将过时的 2025 价格对比旧文 301 重定向到 2026 版
+/blog/ai-api-pricing-comparison-guide-2025 /blog/ai-api-pricing-comparison-2026-guide 301
+
+# ============================================
+# 2026-09-12 P0：重复页合并 / 占位符 URL / 下线页面
+# ============================================
+/platform/360智脑api /platform/360智脑 301
+/platform/baseten-更新 /platform/baseten 301
+/platform/kimi /platform/月之暗面-kimi 301
+/platform/kimi-api /platform/月之暗面-kimi 301
+/platform/minimax-api /platform/minimax 301
+/platform/platform-34 /platform/阿里云百炼 301
+/platform/platform-35 /platform/百度千帆 301
+/platform/platform-36 /platform/腾讯混元 301
+/platform/platform-37 /platform/讯飞星火 301
+/platform/platform-38 /platform/字节豆包 301
+/platform/platform-42 /platform/零一万物 301
+/platform/platform-43 /platform/百川智能 301
+/platform/platform-44 /platform/商汤日日新 301
+/platform/platform-45 /platform/阶跃星辰 301
+/platform/platform-48 /platform/快手万擎 301
+/platform/platform-49 /platform/华为云盘古 301
+/platform/platform-55 /platform/幂简集成 301
+/platform/replicate-更新 /platform/replicate 301
+/platform/商汤日日新api /platform/商汤日日新 301
+/platform/智谱ai /platform/智谱-glm 301
+/platform/智谱glm-api /platform/智谱-glm 301
+/platform/月之暗面api /platform/月之暗面-kimi 301
+/platform/百川智能api /platform/百川智能 301
+/platform/第四范式式说 /platform/第四范式 301
+/platform/讯飞星火api /platform/讯飞星火 301
+/platform/阶跃星辰api /platform/阶跃星辰 301
+/platform/零一万物api /platform/零一万物 301
+/platform/gpt4free /platforms 301
+/platform/pawan-osint /platforms 301
+/editorial-process /about 301
+/platform-detail /platforms 301
+/platform/ai--api /platform/便携ai聚合api 301
+/platform/uiuiapi /platform/uiuiapi聚合平台 301
+/platform/aggregator /aggregator 301
+/platform/baseten--更新- /platform/baseten 301
+/platform/china /china 301
+/platform/cohere--embed- /platform/cohere-embed 301
+/platform/official /official 301
+/platform/replicate--更新- /platform/replicate 301
+/blog/continuous-drift-detection-preventing-ai-regressions /blog 301
+/blog/openai-api-cost-calculator /blog 301
+/blog/the-hidden-costs-of-ai-apis-and-how-to-avoid-them /blog 301
+/guides /blog/guides 301
+/authors/%E5%BC%A0%E8%95%BE /blog/guides 301
+/authors/%E6%9E%97%E5%B0%8F%E9%9B%AA /blog/guides 301
+/authors/%E7%8E%8B%E6%B5%A9%E7%84%B6 /blog/guides 301
+/authors/%E8%B5%B5%E6%80%9D%E8%BF%9C /blog/guides 301
+/authors/%E9%99%88%E6%98%8E /blog/guides 301

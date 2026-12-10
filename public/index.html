@@ -1592,5 +1592,15 @@ footer,footer *{color:#241457 !important}
  document.querySelectorAll('.bot-role').forEach(function(b,i){var z=[[.05,.22],[.05,.55],[.88,.22],[.88,.55]][i];if(!z){b.remove();return;}b.style.left=(z[0]*100)+'%';b.style.top=(z[1]*100)+'%';});
 })();
 </script>
+<style>
+/* 菜单精简+小机器人美观 */
+.main-nav{padding:4px !important;gap:2px !important}
+.nav-item>a,.nav-item>button{padding:9px 15px !important;font-size:15px !important;border-radius:999px}
+.logo{padding:6px 14px 6px 7px !important}
+#gbot .face{width:60px !important;height:60px !important;filter:drop-shadow(0 12px 22px rgba(40,30,120,.32))}
+#gbot .bubble{font-size:12px !important;padding:7px 11px !important;border-radius:14px !important;box-shadow:0 10px 24px rgba(40,30,120,.20) !important;bottom:72px !important}
+#gbot .menu{border-radius:18px !important;box-shadow:0 18px 40px rgba(40,30,120,.22) !important;bottom:78px !important}
+@media(max-width:600px){#gbot .face{width:52px !important;height:52px !important}}
+</style>
 </body>
 </html>

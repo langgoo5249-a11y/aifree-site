@@ -57,7 +57,7 @@
     '<div class="menu">' + links.map(function (l) {
       return '<a href="' + l[1] + '">' + l[0] + "</a>";
     }).join("") + "</div>" +
-    '<button class="close" id="gbotClose" aria-label="收起机器人助手">×</button>' +
+    
     '<button class="face" id="gbotFace" aria-label="机器人助手，点开引导菜单">' +
     '<svg class="mascot-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小团子吉祥物"> <style> .ms-body{animation:msbob 1.1s ease-in-out infinite;transform-origin:120px 205px} .ms-arm-r{animation:mswave 1.4s ease-in-out infinite;transform-origin:182px 140px} .ms-arm-l{animation:msswing 1.1s ease-in-out infinite;transform-origin:58px 140px} .ms-eye{animation:msblink 3.6s infinite;transform-box:fill-box;transform-origin:center} .ms-mouth{animation:msmouth 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center} .ms-foot-l{animation:msstep 1.1s ease-in-out infinite;transform-origin:94px 218px} .ms-foot-r{animation:msstep 1.1s ease-in-out infinite reverse;transform-origin:146px 218px} @keyframes msbob{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-10px) scale(.98,1.03)}65%{transform:translateY(3px) scale(1.03,.96)}} @keyframes mswave{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-36deg)}} @keyframes msswing{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-14deg)}} @keyframes msblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}} @keyframes msmouth{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}} @keyframes msstep{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg) translateY(-6px)}} </style> <g class="ms-body"> <g class="ms-foot-l"><ellipse cx="94" cy="220" rx="24" ry="12" fill="#ffb3cc"/></g> <g class="ms-foot-r"><ellipse cx="146" cy="220" rx="24" ry="12" fill="#ffb3cc"/></g> <g class="ms-arm-l"><ellipse cx="44" cy="158" rx="15" ry="26" fill="#ffd9e8" transform="rotate(24 44 158)"/></g> <path d="M120 28 C176 28 202 76 202 130 C202 184 168 216 120 216 C72 216 38 184 38 130 C38 76 64 28 120 28Z" fill="#ffeef5"/> <ellipse cx="90" cy="66" rx="30" ry="16" fill="#fff" opacity=".9" transform="rotate(-18 90 66)"/> <g class="ms-arm-r"><ellipse cx="196" cy="128" rx="15" ry="27" fill="#ffd9e8" transform="rotate(-32 196 128)"/></g> <g class="ms-eye"><circle cx="94" cy="112" r="10" fill="#3a2430"/><circle cx="97.5" cy="108" r="3.5" fill="#fff"/></g> <g class="ms-eye"><circle cx="146" cy="112" r="10" fill="#3a2430"/><circle cx="149.5" cy="108" r="3.5" fill="#fff"/></g> <ellipse cx="72" cy="134" rx="12" ry="7" fill="#ffb3cc"/><ellipse cx="168" cy="134" rx="12" ry="7" fill="#ffb3cc"/> <g class="ms-mouth"><path d="M108 132 Q120 146 132 132" stroke="#3a2430" stroke-width="6" fill="none" stroke-linecap="round"/></g> </g></svg></button>';
   document.body.appendChild(root);
@@ -70,11 +70,6 @@
   root.querySelector("#gbotFace").addEventListener("click", function () {
     if (root.classList.contains("min")) { root.classList.remove("min"); return; }
     root.classList.toggle("open");
-  });
-  root.querySelector("#gbotClose").addEventListener("click", function (e) {
-    e.stopPropagation();
-    root.classList.remove("open");
-    root.classList.add("min");
   });
   document.addEventListener("click", function (e) {
     if (!root.contains(e.target)) root.classList.remove("open");

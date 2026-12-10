@@ -1,4 +1,23 @@
 // D1 存储实现。绑定名 DB，建表见仓库根目录 schema.sql。
+
+let schemaReady = null;
+export function ensureSchema(db) {
+  if (!schemaReady) {
+    const stmts = [
+      "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, salt TEXT NOT NULL, password_hash TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))",
+      "CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (datetime('now')), expires_at TEXT NOT NULL DEFAULT (datetime('now', '+30 days')))",
+      "CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)",
+      "CREATE TABLE IF NOT EXISTS coin_ledger (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL REFERENCES users(id), amount INTEGER NOT NULL, reason TEXT NOT NULL, day TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))",
+      "CREATE INDEX IF NOT EXISTS idx_ledger_user ON coin_ledger(user_id, id DESC)",
+      "CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL REFERENCES users(id), title TEXT NOT NULL, amount INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT '筹备中', created_at TEXT NOT NULL DEFAULT (datetime('now')))",
+      "CREATE TABLE IF NOT EXISTS favorites (user_id INTEGER NOT NULL REFERENCES users(id), brand TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (user_id, brand))",
+      "CREATE TABLE IF NOT EXISTS claimed (user_id INTEGER NOT NULL REFERENCES users(id), brand TEXT NOT NULL, claimed_on TEXT NOT NULL, PRIMARY KEY (user_id, brand))",
+    ];
+    schemaReady = db.batch(stmts.map((q) => db.prepare(q))).catch((e) => { schemaReady = null; throw e; });
+  }
+  return schemaReady;
+}
+
 export function d1Store(db) {
   return {
     async getUserByEmail(email) {

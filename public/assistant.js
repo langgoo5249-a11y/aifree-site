@@ -13,13 +13,13 @@
   var css = `
   #gbot{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;
     font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  #gbot .bubble{position:absolute;right:6px;bottom:70px;background:#fff;color:#241457;font-weight:800;
+  #gbot .bubble{position:absolute;right:6px;bottom:86px;background:#fff;color:#241457;font-weight:800;
     font-size:13px;padding:7px 14px;border-radius:999px;box-shadow:0 10px 24px rgba(20,10,70,.25);
     white-space:nowrap;animation:gbob 2.6s ease-in-out infinite}
   #gbot .bubble:after{content:"";position:absolute;right:26px;bottom:-6px;border:7px solid transparent;
     border-top-color:#fff;border-bottom:0}
   @keyframes gbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
-  #gbot .face{width:58px;height:58px;filter:drop-shadow(0 12px 22px rgba(40,30,120,.32));border:0;background:none;cursor:pointer;padding:0;
+  #gbot .face{width:72px;height:72px;border:0;background:none;cursor:pointer;padding:0;
     filter:drop-shadow(0 12px 18px rgba(20,10,70,.35));animation:gfloat 3.6s ease-in-out infinite}
   @keyframes gfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
   #gbot .face:active{transform:scale(.94)}

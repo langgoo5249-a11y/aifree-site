@@ -27,7 +27,7 @@ details{border-bottom:1px solid #e3e8f5;padding:12px 0}summary{font-weight:800;c
 footer{background:linear-gradient(90deg,#ffe4ec,#fff3c4);text-align:center;padding:28px 18px;color:#5a4a2a;font-size:14px}
 #toTop{position:fixed;right:18px;bottom:110px;z-index:999;width:46px;height:46px;border:none;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#14b8a6);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(124,92,255,.4);display:none}
 @media(max-width:640px){.hero{padding:26px 18px}.card{padding:18px}}
-</style></head><body>
+</style><link rel="stylesheet" href="/enhance.css"></head><body>
 <header class="top"><div class="in"><a class="logo" href="/">AI算力站</a><a href="/free">免费领算力</a><a href="/deals">算力特惠</a><a href="/tools">AI工具箱</a><a href="/api">API目录</a><a href="/tutorials">教程中心</a><a href="/account">个人中心</a></div></header>
 <main class="wrap">
 <section class="hero"><h1>Claude使用指南：长文与代码为什么选它</h1><p>Claude的口碑在长文理解、写作语气与代码。先免费测，再决定要不要Pro $20/月。</p></section>
@@ -47,4 +47,4 @@ footer{background:linear-gradient(90deg,#ffe4ec,#fff3c4);text-align:center;paddi
 <script>addEventListener("scroll",()=>{document.getElementById("toTop").style.display=scrollY>400?"block":"none"});document.getElementById("toTop").onclick=()=>scrollTo({top:0,behavior:"smooth"});function decide(){var t=document.getElementById('task').value,r=document.getElementById('result');
 var m={write:'Claude很适合：先免费版测语气，满意再考虑Pro。',code:'Claude适合读改代码；编程工具再看Claude Code/Cursor教程。',daily:'日常问答先用豆包等国产免费模型，更顺手。',doc:'长文档Claude与Kimi都强，建议同一份文档两边各测一次。'};
 r.textContent=m[t]}</script>
-</body></html>
+<script src="/enhance.js" defer></script></body></html>

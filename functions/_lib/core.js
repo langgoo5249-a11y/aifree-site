@@ -13,9 +13,15 @@ export async function hashPassword(password, saltHex) {
 }
 
 export const newToken = () => toHex(crypto.getRandomValues(new Uint8Array(32)));
-export const today = () => new Date().toISOString().slice(0, 10);
+export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
 export const CHECKIN_COINS = 10;
 export const REGISTER_COINS = 50;
+export const FARM_COINS = 15;
+export const FARM_DAILY_MAX = 6;   // 每日最多收获 6 次（3 块地 × 2 茬）
+export const WHEEL_DAILY_MAX = 3;  // 每日免费转盘 3 次
+// 转盘奖格与权重（与首页转盘顺序一致，服务端定奖防改前端刷币）
+export const WHEEL_PRIZES = [10, 50, 5, 20, 0, 15, 5, 30];
+const WHEEL_WEIGHTS = [16, 4, 18, 10, 16, 14, 18, 6];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -105,4 +111,26 @@ export async function putClaimed(store, token, claimed) {
   }
   await store.replaceClaimed(user.id, obj);
   return { claimed: obj };
+}
+
+export async function farmHarvest(store, token) {
+  const user = await requireUser(store, token);
+  const used = await store.countLedger(user.id, "农场收获", today());
+  if (used >= FARM_DAILY_MAX) throw new Error("今日农场收获已达上限（" + FARM_DAILY_MAX + " 次），明天再来");
+  await store.addCoin(user.id, FARM_COINS, "农场收获", today());
+  return { balance: await store.getBalance(user.id), gained: FARM_COINS,
+           farmUsed: used + 1, farmMax: FARM_DAILY_MAX };
+}
+export async function wheelSpin(store, token) {
+  const user = await requireUser(store, token);
+  const used = await store.countLedger(user.id, "幸运转盘", today());
+  if (used >= WHEEL_DAILY_MAX) throw new Error("今日转盘次数已用完（" + WHEEL_DAILY_MAX + " 次），明天再来");
+  const totalW = WHEEL_WEIGHTS.reduce((a, b) => a + b, 0);
+  let roll = Math.random() * totalW, idx = 0;
+  for (let i = 0; i < WHEEL_WEIGHTS.length; i++) { roll -= WHEEL_WEIGHTS[i]; if (roll <= 0) { idx = i; break; } }
+  const gained = WHEEL_PRIZES[idx];
+  // 0 金币也记一条账本占次数，防靠不入账绕过每日上限
+  await store.addCoin(user.id, gained, "幸运转盘", today());
+  return { balance: await store.getBalance(user.id), gained, prizeIndex: idx,
+           wheelUsed: used + 1, wheelMax: WHEEL_DAILY_MAX };
 }

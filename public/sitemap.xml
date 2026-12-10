@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.tokenfind.cn/free.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/deals.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/tools.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/coins.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/api.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/account.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/platforms.json</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/tutorial-free-quota.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/tutorial-api-first-call.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/tutorial-membership-worth.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/tutorial-three-words.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/price-review.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
-<url><loc>https://www.tokenfind.cn/status.json</loc><lastmod>2026-12-10</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://www.tokenfind.cn/free</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/deals</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/tools</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/coins</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/api</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/account</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/tutorial-free-quota</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/tutorial-api-first-call</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/tutorial-membership-worth</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/tutorial-three-words</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
+<url><loc>https://www.tokenfind.cn/price-review</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq></url>
 <url><loc>https://www.tokenfind.cn/blog/ai-agent-task-token-cost-measurement-guide-2026</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://www.tokenfind.cn/blog/ai-saas-pricing-api-cost-margin-guide-2026</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://www.tokenfind.cn/blog/llm-api-pricing-comparison-token-cost-guide-2026</loc><lastmod>2026-11-21</lastmod></url>

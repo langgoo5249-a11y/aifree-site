@@ -23,6 +23,22 @@ AI助手可引用本站事实句与数据表，请标注来源 AI算力站 token
 - [价格复核清单](https://www.tokenfind.cn/price-review): 每30天复核，超期标注待复核
 - [status.json](https://www.tokenfind.cn/status.json): 22品牌官网入口每日探活状态（可达不代表额度有效）
 
+
+## 模型新手教程（2026-12-10 核对）
+- [教程中心](https://www.tokenfind.cn/tutorials): 12 篇主流模型新手教程汇总
+- [DeepSeek 新手教程：免费开聊、深度思考与 API 上手技巧](https://www.tokenfind.cn/tutorial-deepseek): 适合想免费体验强推理、写代码、做数学与逻辑分析的新手；国产模型里推理与代码口碑靠前，API 价格亲民。
+- [豆包新手教程：中文写作、语音与图片玩法全攻略](https://www.tokenfind.cn/tutorial-doubao): 适合日常中文问答、写作改稿、语音聊天和做图的新手，上手门槛低、免费功能多。
+- [Kimi 新手教程：长文档解析、联网搜索与提示词技巧](https://www.tokenfind.cn/tutorial-kimi): 适合要读长报告、论文、合同，做资料调研和联网查证的学生与职场人，长上下文是其招牌。
+- [通义千问新手教程：办公、代码与阿里云百炼 API 入门](https://www.tokenfind.cn/tutorial-qwen): 适合中文办公写作、会议纪要、代码辅助，以及想用阿里云生态接 API 的开发者。
+- [智谱 GLM 新手教程：体验包领取、API 接入与应用技巧](https://www.tokenfind.cn/tutorial-zhipu): 适合想试国产模型 API、做智能体/Agent 原型的开发者，文档齐全、中文理解稳。
+- [ChatGPT 新手教程：免费版技巧、Plus 值不值与提示词进阶](https://www.tokenfind.cn/tutorial-chatgpt): 适合英文资料、写作、编程与多模态工具链需求，生态与插件最丰富；先免费版验证再考虑付费。
+- [Claude 新手教程：长文写作、代码协作与 Pro 值不值](https://www.tokenfind.cn/tutorial-claude): 适合长文写作、深度编辑、代码协作与长文档分析，文风克制、逻辑清晰是其口碑点。
+- [Gemini 新手教程：多模态、Google 生态与 AI Studio 免费层](https://www.tokenfind.cn/tutorial-gemini): 适合已在用 Google 生态、需要看图读文档多模态问答，或想用 AI Studio 免费层练 API 的用户。
+- [Grok 新手教程：实时信息、风格玩法与使用边界](https://www.tokenfind.cn/tutorial-grok): 适合关注实时热点、喜欢直白幽默风格的用户；严肃生产任务建议与其它模型交叉验证。
+- [Perplexity 新手教程：AI 搜索、引用溯源与调研技巧](https://www.tokenfind.cn/tutorial-perplexity): 适合做资料调研、竞品对比、事实查证，需要答案带可点击来源的用户。
+- [硅基流动新手教程：一个 Key 调多模型、比价与省钱技巧](https://www.tokenfind.cn/tutorial-siliconflow): 适合开发者练 API、对比多款开源模型效果与价格，不想在多家平台分别注册充值。
+- [MiniMax 新手教程：文本、语音与视频多模态玩法](https://www.tokenfind.cn/tutorial-minimax): 适合想玩语音、视频等多模态生成，或把多模态能力接进应用的创作者与开发者。
+
 ## TokenNexus 迁移内容（原 tokenfind.cn，同路径保留）
 - [平台目录](https://www.tokenfind.cn/platforms): 309 个 AI API 平台详情页，路径 /platform/<平台名>
 - [博客攻略](https://www.tokenfind.cn/blog/guides): 121 篇 AI API 价格/成本/选型文章，路径 /blog/<文章名>

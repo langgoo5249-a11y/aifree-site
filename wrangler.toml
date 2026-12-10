@@ -1,16 +1,12 @@
 name = "aifree-site"
+main = "src/worker.js"
 compatibility_date = "2026-12-09"
-pages_build_output_dir = "public"
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
 
-# 二期个人中心（邮箱+密码）：D1 建库后启用 Worker 入口与绑定（步骤见 README）。
-# 老大只需：CF 后台建 D1 数据库 aifree-db，把 database_id 发回填入下方并取消注释，再执行 schema.sql。
-# 启用前保持纯静态部署，避免接口配置未就绪时拖垮内容站部署。
-# main = "src/worker.js"
-# [assets] 需同时加 binding = "ASSETS"
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "aifree-db"
-# database_id = "REPLACE_WITH_D1_DATABASE_ID"
+[[d1_databases]]
+binding = "DB"
+database_name = "aifree-db"
+database_id = "a05ad2c5-ff3a-4ae6-a30b-e956ebf4512d"

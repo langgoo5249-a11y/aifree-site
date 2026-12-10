@@ -1595,5 +1595,42 @@ var zones=[[.07,.18],[.07,.44],[.09,.70],[.87,.18],[.89,.44],[.86,.70]];
 bots.forEach(function(b,i){if(zones[i]){b.style.left=(zones[i][0]*100)+'%';b.style.top=(zones[i][1]*100)+'%';}});
 })();
 </script>
+<style>
+/* 品牌小机器人背景漫游玩耍 */
+.bot-role{transition:left 3.2s cubic-bezier(.45,.05,.35,1),top 3.2s cubic-bezier(.45,.05,.35,1) !important;will-change:left,top}
+.bot-role .body{animation:botPlay 3.6s ease-in-out infinite !important;transform-origin:50% 85%}
+.bot-role:nth-of-type(odd) .body{animation-duration:4.4s !important}
+@keyframes botPlay{0%,100%{transform:translateY(0) rotate(-3deg)}30%{transform:translateY(-9px) rotate(3deg)}55%{transform:translateY(0) rotate(0)}75%{transform:translateY(-5px) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.bot-role{transition:none !important}.bot-role .body{animation:none !important}}
+</style>
+<script>
+(function(){
+ var bots=[].slice.call(document.querySelectorAll('.bot-role')).slice(0,6);
+ if(!bots.length||window.innerWidth<=900)return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ // 活动区：左3只 x 5-15%，右3只 x 85-95%，y 14-78%，避开中央标题正文按钮
+ var zones=bots.map(function(b,i){return i<3?{x:[5,15],y:[14,78]}:{x:[85,95],y:[14,78]};});
+ var pos=bots.map(function(b,i){return{x:parseFloat(b.style.left)||(i<3?8:90),y:parseFloat(b.style.top)||30};});
+ var paused=bots.map(function(){return false;});
+ bots.forEach(function(b,i){
+   b.addEventListener('mouseenter',function(){paused[i]=true;});
+   b.addEventListener('mouseleave',function(){paused[i]=false;});
+ });
+ function move(i){
+   if(paused[i])return;
+   var z=zones[i],nx,ny,tries=0;
+   do{
+     nx=z.x[0]+Math.random()*(z.x[1]-z.x[0]);
+     ny=z.y[0]+Math.random()*(z.y[1]-z.y[0]);
+     tries++;
+   }while(tries<12&&pos.some(function(q,j){return j!==i&&Math.abs(q.x-nx)<7&&Math.abs(q.y-ny)<16;}));
+   pos[i]={x:nx,y:ny};
+   bots[i].style.left=nx+'%';bots[i].style.top=ny+'%';
+ }
+ bots.forEach(function(b,i){
+   setTimeout(function(){move(i);setInterval(function(){move(i);},4200+i*650);},600+i*700);
+ });
+})();
+</script>
 </body>
 </html>

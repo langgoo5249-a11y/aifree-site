@@ -9,9 +9,9 @@
 
 ## 二期个人中心（已实现，待绑 D1 上线）
 - 前端：`public/account.html`（注册/登录/金币余额/每日打卡/账本/订单占位，与站内视觉统一）
-- 接口：`src/worker.js`（Workers 入口，/api/* 处理、其余静态资源）与 `functions/api/[[route]].js`（Pages Functions 备用）共用核心逻辑— POST /api/register、/api/login、/api/logout、/api/checkin，GET /api/me
+- 接口：`src/worker.js`（Workers 入口，/api/* 处理、其余静态资源）与 `functions/api/[[route]].js`（Pages Functions 备用）共用核心逻辑— POST /api/register、/api/login、/api/logout、/api/checkin，GET /api/me、/api/coins，GET/PUT /api/favorites、/api/claimed（收藏/已领云同步）
 - 核心逻辑：`functions/_lib/core.js`（邮箱+密码，PBKDF2-SHA256 哈希+盐存储，HttpOnly 会话 Cookie；注册送 50 金币，打卡 +10/日）
-- 存储：`functions/_lib/d1-store.js`（D1），建表 `schema.sql`（users/sessions/coin_ledger/orders）
+- 存储：`functions/_lib/d1-store.js`（D1），建表 `schema.sql`（users/sessions/coin_ledger/favorites/claimed/orders；会话 30 天过期）
 - 本地验证：`node test/local-test.mjs`（内存替身跑通注册登录全流程，12 项断言）
 - 充值/订单：占位，不接支付；三期合规渠道上架后再接
 

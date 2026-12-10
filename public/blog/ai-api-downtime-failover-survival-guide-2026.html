@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#7c5cff">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
@@ -18,7 +18,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.tokenfind.cn/blog/ai-api-downtime-failover-survival-guide-2026">
 
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="TokenNexus">
+    <meta property="og:site_name" content="AI算力站">
     <meta property="og:title" content="AI API凌晨宕机2小时，用户投诉刷屏——2026年真实宕机实录：为什么你的SLA 99.9%只是一张废纸">
     <meta property="og:description" content="OpenAI三天崩三次、Claude六月两度全球宕机、DeepSeek七小时黑屏。2026上半年AI API宕机事件全记录，附多模型三层降级容灾方案。">
     <meta property="og:url" content="https://www.tokenfind.cn/blog/ai-api-downtime-failover-survival-guide-2026">
@@ -33,7 +33,7 @@
     <meta name="twitter:description" content="OpenAI三天崩三次、Claude六月两度全球宕机、DeepSeek七小时黑屏。TokenNexus整理2026上半年AI API宕机全记录，附多模型容灾方案。">
     <meta name="twitter:image" content="https://www.tokenfind.cn/og-image.png">
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"></noscript></noscript>
     <style>
         :root { --neon-cyan: #00f0ff; --neon-purple: #b829dd; --dark-bg: #050508; --card-bg: rgba(10, 10, 18, 0.9); --card-border: rgba(0, 240, 255, 0.15); --text-primary: #ffffff; --text-secondary: #8b92a8; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -130,11 +130,11 @@
                 "@id": "https://www.tokenfind.cn/blog/ai-api-downtime-failover-survival-guide-2026"
             },
             "author": {
-                "@type":"Organization","name":"TokenNexus","url":"https://www.tokenfind.cn/"
+                "@type":"Organization","name":"AI算力站","url":"https://www.tokenfind.cn/"
             },
             "publisher": {
                 "@type": "Organization",
-                "name": "TokenNexus",
+                "name": "AI算力站",
                 "url": "https://www.tokenfind.cn/",
                 "logo": {
                     "@type": "ImageObject",
@@ -243,7 +243,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <style>.st-top{margin-bottom:-80px}</style>
-</head>
+<link rel="alternate" type="application/rss+xml" title="AI算力站博客" href="/rss.xml"></head>
 <body>
 
 <header class="st-top"><div class="st-wrap"><div class="st-nav">
@@ -615,7 +615,7 @@ async def call_with_failover(messages, **kwargs):
 
 </main>
 <footer class="footer">
-    <div class="footer-logo">TokenNexus</div>
+    <div class="footer-logo">AI算力站</div>
     <p class="footer-text">全球AI Token导航平台 · 330+ AI API平台 · 实时监测 · 价格对比</p>
     <div class="footer-links">
         <a href="/about">关于我们</a>

@@ -31,3 +31,6 @@
 .st-ticker{display:flex;gap:48px;justify-content:center;padding:8px 16px;background:rgba(255,255,255,.75);border-top:1px solid #e6e2f5;font-size:14px;color:#444;white-space:nowrap;overflow:hidden;margin-top:8px}
 @media(max-width:760px){.st-main{display:none}.st-burger{display:grid}.st-util{margin-left:auto}.st-logo{font-size:1rem;padding:5px 12px 5px 6px}.st-logo-mark{width:32px;height:32px}.st-ticker{gap:24px;justify-content:flex-start;font-size:13px}}
 @media(max-width:600px){.st-account span{display:none}.st-account{padding:7px 8px}}
+
+/* CLS: 图片自适应高度 */
+img{max-width:100%;height:auto}

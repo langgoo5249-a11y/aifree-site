@@ -1,6 +1,8 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
         <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#7c5cff">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
@@ -23,7 +25,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.tokenfind.cn/blog/ai-api-chinese-tokenizer-token-count-cost-guide-2026">
 
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="TokenNexus">
+    <meta property="og:site_name" content="AI算力站">
     <meta property="og:title" content="同一段中文在GPT、Claude、Gemini里各算几个Token？分词器差异导致的隐藏计费成本实测">
     <meta property="og:description" content="同一段中文在不同大模型分词器里被切成数量差别巨大的Token。OpenAI官方分词器实测：227字中文GPT-4是223 Token，GPT-4o/5只有159。">
     <meta property="og:url" content="https://www.tokenfind.cn/blog/ai-api-chinese-tokenizer-token-count-cost-guide-2026">
@@ -48,10 +50,10 @@
           "description": "同一段中文在不同大模型分词器里被切成数量差别巨大的Token。用OpenAI官方分词器实测，拆解跨厂商分词差异与隐藏计费成本。",
           "image": "https://www.tokenfind.cn/images/og-tokenizer-chinese-token-count-cost-guide-2026.jpg",
           "url": "https://www.tokenfind.cn/blog/ai-api-chinese-tokenizer-token-count-cost-guide-2026",
-          "author": {"@type": "Organization", "name": "TokenNexus", "url": "https://www.tokenfind.cn/"},
+          "author": {"@type": "Organization", "name": "AI算力站", "url": "https://www.tokenfind.cn/"},
           "publisher": {
             "@type": "Organization",
-            "name": "TokenNexus",
+            "name": "AI算力站",
             "url": "https://www.tokenfind.cn/",
             "logo": {"@type": "ImageObject", "url": "https://www.tokenfind.cn/images/logo.png"}
           },
@@ -187,7 +189,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <style>.st-top{margin-bottom:-80px}</style>
-</head>
+<link rel="alternate" type="application/rss+xml" title="AI算力站博客" href="/rss.xml"></head>
 <body>
 <header class="st-top"><div class="st-wrap"><div class="st-nav">
 <a class="st-logo" href="/"><span class="st-logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="4" fill="#fff"/><circle cx="9" cy="13" r="1.8" fill="#6d4aff"/><circle cx="15" cy="13" r="1.8" fill="#6d4aff"/><path d="M12 7V4M9 4h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="#ffd34d"/></svg></span><span>AI算力站<small>tokenfind.cn</small></span></a>
@@ -219,7 +221,7 @@
             </div>
         </header>
 
-        <img src="/images/og-tokenizer-chinese-token-count-cost-guide-2026.jpg" alt="中文分词器差异导致的大模型API隐藏计费成本实测" class="article-featured-image" loading="lazy">
+        <img src="/images/og-tokenizer-chinese-token-count-cost-guide-2026.jpg" alt="中文分词器差异导致的大模型API隐藏计费成本实测" class="article-featured-image" loading="lazy" decoding="async" width="1200" height="630">
 
         <div class="article-content">
             <p>上个月我们帮一家做中文智能客服的团队排查账单。他们把<strong>同一个系统提示词</strong>分别喂给三家大模型，返回的答案字数几乎一模一样，可月底的 API 账单却差了将近 3 倍。我们第一反应是模型单价的问题——但拉出用量明细一看，单价差根本解释不了这个差距。真正的原因是：<strong>同一段中文，被不同的分词器（Tokenizer）切成了数量差别巨大的 Token。</strong>这正是大多数团队算成本时漏掉的一项隐藏计费成本。</p>
@@ -340,7 +342,7 @@ print(len(enc.encode(text)))  # 真实 Token 数，不是 len(text)</code></pre>
         </div>
     </div>
 <footer class="footer">
-        <div class="footer-logo">TokenNexus</div>
+        <div class="footer-logo">AI算力站</div>
         <div class="footer-text">致力于打造最全面的全球 AI Token 导航平台</div>
         <div class="footer-links">
             <a href="/about">关于我们</a>

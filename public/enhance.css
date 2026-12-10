@@ -10,3 +10,5 @@
 .copy-btn{float:right;border:none;background:#eef2ff;color:#4c2ee0;border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700;min-height:32px}
 @media(max-width:640px){#siteSearchBtn{left:12px;bottom:12px;padding:11px 15px}button,a.btn{min-height:44px}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+img{max-width:100%;height:auto}

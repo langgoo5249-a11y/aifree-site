@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 User-agent: GPTBot
 Allow: /
 User-agent: ClaudeBot
@@ -9,3 +10,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 Sitemap: https://www.tokenfind.cn/sitemap.xml
+Sitemap: https://www.tokenfind.cn/image-sitemap.xml

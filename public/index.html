@@ -820,7 +820,7 @@ header.top .wrap{max-width:1400px}.utility-pill,.utility-wrap{margin-left:10px !
           <h3>每日打卡</h3>
           <p>每天来点一下，金币自动进账。坚持一周，攒下的金币够换一笔小额度。</p>
           <div class="week" id="weekRow"></div>
-          <button class="gbtn g-teal" id="checkinBtn" type="button">打卡 +20 金币</button>
+          <button class="gbtn g-teal" id="checkinBtn" type="button">打卡 +10 金币</button>
         </div>
         <div class="gcard" id="farmCard">
           <div class="g-ic" style="background:#fdf0dc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b97a06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 v-8"/><path d="M12 13 C12 9 9 6.5 5 6.5 c0 4 3 6.5 7 6.5 Z"/><path d="M12 11 c0 -4 3 -6.5 7 -6.5 c0 4 -3 6.5 -7 6.5 Z"/></svg></div>
@@ -963,7 +963,7 @@ header.top .wrap{max-width:1400px}.utility-pill,.utility-wrap{margin-left:10px !
     </details>
     <details class="rv">
       <summary>金币怎么攒？能换钱吗？</summary>
-      <p>金币可以靠每日打卡、算力农场、幸运转盘和完成新手教程获得，可兑换站内算力额度。金币是站内积分，不是货币，不能提现、不能转让交易。上面的任务乐园是预览演示，正式版上线后金币才会记入你的账户。</p>
+      <p>金币可以靠每日打卡、算力农场、幸运转盘和完成新手教程获得，可兑换站内算力额度。金币是站内积分，不是货币，不能提现、不能转让交易。登录后金币记入你的账户账本，未登录为本地演示计数。</p>
     </details>
     <details class="rv">
       <summary>为什么不在这里直接卖便宜的会员和 API？</summary>
@@ -984,7 +984,7 @@ header.top .wrap{max-width:1400px}.utility-pill,.utility-wrap{margin-left:10px !
     </details>
     <details class="rv">
       <summary>活动和金币奖励什么时候正式上线？</summary>
-      <p>本页的打卡、农场、转盘均为预览演示，金币不保存、不入账。正式版上线后会公布完整的活动日历、金币兑换规则与防刷机制，请以正式公告为准。</p>
+      <p>打卡、农场、转盘均有每日上限；登录后金币入账，未登录为本地演示计数。</p>
     </details>
   </section>
 
@@ -1104,13 +1104,35 @@ header.top .wrap{max-width:1400px}.utility-pill,.utility-wrap{margin-left:10px !
     weekRow.appendChild(day);
   }
   var checkinBtn = document.getElementById('checkinBtn');
-  checkinBtn.addEventListener('click', function(){
+  var checkinDay = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Shanghai'});
+  function markChecked(){
     var todayEl = weekRow.children[todayIdx];
     todayEl.classList.add('done');
     todayEl.querySelector('.dot').textContent = '✓';
-    addCoins(20, checkinBtn);
     checkinBtn.disabled = true;
     checkinBtn.textContent = '今日已打卡，明天再来';
+  }
+  try { if(localStorage.getItem('aifree-checkin-day') === checkinDay) markChecked(); } catch(e){}
+  fetch('/api/me', {credentials:'same-origin'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(d && typeof d.balance === 'number'){ coins = d.balance; renderCoins(); }
+    if(d && d.checkedInToday) markChecked();
+  }).catch(function(){});
+  checkinBtn.addEventListener('click', function(){
+    if(checkinBtn.disabled) return;
+    checkinBtn.disabled = true;
+    fetch('/api/checkin', {method:'POST', credentials:'same-origin'})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, data:d}; }); })
+      .then(function(r){
+        try { localStorage.setItem('aifree-checkin-day', checkinDay); } catch(e){}
+        markChecked();
+        if(r.ok && typeof r.data.balance === 'number'){ coins = r.data.balance; renderCoins(); }
+        else if(r.ok || /已经打过/.test((r.data && r.data.error) || '')){}
+        else addCoins(10, checkinBtn); // 未登录本地演示，同样每日一次
+      })
+      .catch(function(){
+        try { localStorage.setItem('aifree-checkin-day', checkinDay); } catch(e){}
+        markChecked(); addCoins(10, checkinBtn);
+      });
   });
 
   // ---- 游戏规则（防刷）：农田约60秒成熟、收获后地块冷却30秒、每日收获上限6次；转盘每日3次。

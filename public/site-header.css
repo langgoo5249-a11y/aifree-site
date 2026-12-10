@@ -36,3 +36,15 @@
 img{max-width:100%;height:auto}
 
 .st-mobile-group{padding:14px 6px 4px;font-size:.8rem;font-weight:900;color:#66708f;letter-spacing:.08em}
+/* 卡片式下拉菜单 2026-12-10 */
+.st-drop{min-width:288px;padding:12px;border-radius:22px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px)}
+.st-drop a{position:relative;margin-bottom:8px;padding:12px 14px 12px 58px;border:1px solid #e6ebf8;border-radius:16px;background:linear-gradient(135deg,#fbfcff,#f3f6ff);box-shadow:0 3px 10px rgba(38,64,160,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.st-drop a:last-child{margin-bottom:0}
+.st-drop a small{margin-top:2px;line-height:1.45}
+.st-drop a:before{content:"✦";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900;background:linear-gradient(135deg,#7c5cff,#14b8a6);box-shadow:0 6px 14px rgba(124,92,255,.32)}
+.st-drop a:nth-child(2):before{content:"◆";background:linear-gradient(135deg,#f59e0b,#f97316);box-shadow:0 6px 14px rgba(249,115,22,.3)}
+.st-drop a:nth-child(3):before{content:"⚡";background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 6px 14px rgba(37,99,235,.3)}
+.st-drop a:nth-child(4):before{content:"●";background:linear-gradient(135deg,#ec4899,#a855f7);box-shadow:0 6px 14px rgba(168,85,247,.3)}
+.st-drop a:nth-child(5):before{content:"▲";background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 14px rgba(16,185,129,.3)}
+.st-drop a:hover{background:linear-gradient(135deg,#fff,#eef2ff);border-color:#c7d2fe;transform:translateY(-2px);box-shadow:0 12px 24px rgba(38,64,160,.16)}
+@media (prefers-reduced-motion:reduce){.st-drop a{transition:none}.st-drop a:hover{transform:none}}

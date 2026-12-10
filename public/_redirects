@@ -12,7 +12,6 @@
 # ============================================
 
 # 将根域名重定向到www子域名（SEO最佳实践）
-https://tokenfind.cn/* https://www.tokenfind.cn/:splat 301
 
 # P1-5: pages.dev 镜像下线由 functions/_middleware.js 按 host 判断接管，
 # _redirects 中的 full-URL 写法对 pages.dev 不生效（实测仍 200）。

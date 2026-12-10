@@ -1,6 +1,6 @@
 // Pages Functions 入口：/api/register /api/login /api/logout /api/me /api/checkin
 // 需要 D1 绑定 DB（见 README 绑定说明）。充值/订单为占位，不接支付。
-import { register, login, me, checkin } from "../_lib/core.js";
+import { register, login, me, checkin, coins, getFavorites, putFavorites, getClaimed, putClaimed } from "../_lib/core.js";
 import { d1Store } from "../_lib/d1-store.js";
 
 const json = (data, status = 200, headers = {}) =>
@@ -39,6 +39,23 @@ export async function onRequest(context) {
     }
     if (request.method === "POST" && path === "/api/checkin") {
       return json(await checkin(store, tokenOf(request)));
+    }
+    if (request.method === "GET" && path === "/api/coins") {
+      return json(await coins(store, tokenOf(request)));
+    }
+    if (path === "/api/favorites" && request.method === "GET") {
+      return json(await getFavorites(store, tokenOf(request)));
+    }
+    if (path === "/api/favorites" && request.method === "PUT") {
+      const { favorites } = await request.json();
+      return json(await putFavorites(store, tokenOf(request), favorites));
+    }
+    if (path === "/api/claimed" && request.method === "GET") {
+      return json(await getClaimed(store, tokenOf(request)));
+    }
+    if (path === "/api/claimed" && request.method === "PUT") {
+      const { claimed } = await request.json();
+      return json(await putClaimed(store, tokenOf(request), claimed));
     }
     return json({ error: "接口不存在" }, 404);
   } catch (e) {

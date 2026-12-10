@@ -1,6 +1,6 @@
 // 本地跑通注册登录全流程（内存存储替身，逻辑与生产一致）
 // 运行：node test/local-test.mjs
-import { register, login, me, checkin, coins, getFavorites, putFavorites, getClaimed, putClaimed } from "../functions/_lib/core.js";
+import { register, login, me, checkin, coins, farmHarvest, wheelSpin, getFavorites, putFavorites, getClaimed, putClaimed } from "../functions/_lib/core.js";
 
 function memoryStore() {
   const users = [], sessions = new Map(), ledger = [], orders = [], favs = new Map(), claims = new Map();
@@ -23,6 +23,9 @@ function memoryStore() {
     },
     async hasCheckin(userId, day) {
       return ledger.some((l) => l.user_id === userId && l.reason === "每日打卡" && l.day === day);
+    },
+    async countLedger(userId, reason, day) {
+      return ledger.filter((l) => l.user_id === userId && l.reason === reason && l.day === day).length;
     },
     async listLedger(userId, limit) {
       return ledger.filter((l) => l.user_id === userId).slice(-limit).reverse();
@@ -81,6 +84,17 @@ data = await me(store, l.token);
 check("me 含收藏与已领", data.favorites.length === 2 && data.claimed["Kimi"] === "2026-12-10");
 try { await putFavorites(store, "badtoken", []); check("未登录写收藏拦截", false); }
 catch { check("未登录写收藏拦截", true); }
+
+// 农场每日上限 6 次
+let farmOk = 0;
+for (let i = 0; i < 8; i++) { try { await farmHarvest(store, l.token); farmOk++; } catch {} }
+check("农场每日最多收获6次", farmOk === 6);
+// 转盘每日上限 3 次
+let wheelOk = 0;
+for (let i = 0; i < 5; i++) { try { const w = await wheelSpin(store, l.token); if (w.prizeIndex >= 0) wheelOk++; } catch {} }
+check("转盘每日最多3次", wheelOk === 3);
+try { await wheelSpin(store, "badtoken"); check("未登录转盘拦截", false); }
+catch { check("未登录转盘拦截", true); }
 
 console.log(`== ${pass} 通过 / ${fail} 失败 ==`);
 process.exit(fail ? 1 : 0);

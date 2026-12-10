@@ -1566,5 +1566,34 @@ document.querySelectorAll('.aiscene .coin3,.aiscene .token').forEach(function(e)
 @media (max-width:760px){.hero::before{background-size:32px 32px;opacity:.4}.hero::after{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.hero::before,.hero::after,.hero .dots{animation:none !important}}
 </style>
+<style>
+/* 首屏压缩+动态精灵：缩小高度、上移内容、轨道精灵填中央 */
+.hero{min-height:0 !important}
+.hero-in{padding:34px 0 40px !important}
+.hero h1{margin-bottom:12px !important}
+.hero p.lead{margin-bottom:20px !important}
+.hero-orbit{position:absolute;left:50%;top:62%;width:min(680px,86vw);aspect-ratio:2.1;transform:translate(-50%,-50%);border:1.5px dashed rgba(124,92,255,.35);border-radius:50%;z-index:1;pointer-events:none;animation:orbitSpin 46s linear infinite}
+.hero-orbit.o2{width:min(480px,64vw);border-color:rgba(46,168,255,.32);animation-duration:32s;animation-direction:reverse}
+@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-sprite{position:absolute;z-index:2;pointer-events:none;will-change:transform}
+.hero-sprite.dot{width:9px;height:9px;border-radius:50%;box-shadow:0 0 14px currentColor;animation:spriteDrift 7s ease-in-out infinite alternate}
+.hero-sprite.mini{width:34px;height:30px;background:rgba(255,255,255,.92);border-radius:11px;box-shadow:0 8px 18px rgba(20,10,70,.18);display:grid;place-items:center;font-size:11px;letter-spacing:3px;color:#5a4a8a;animation:spriteDrift 6s ease-in-out infinite alternate}
+@keyframes spriteDrift{from{transform:translate(0,0) rotate(-4deg)}to{transform:translate(26px,-22px) rotate(5deg)}}
+.hero-core{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.28),rgba(46,168,255,.12) 55%,transparent 72%);animation:corePulse 5s ease-in-out infinite}
+@keyframes corePulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.8}50%{transform:translate(-50%,-50%) scale(1.18);opacity:1}}
+@media(max-width:900px){.hero-in{padding:26px 0 32px !important}.hero-sprite.mini{display:none}.hero-orbit{top:68%}}
+@media(prefers-reduced-motion:reduce){.hero-orbit,.hero-sprite,.hero-core{animation:none !important}}
+</style>
+<script>
+(function(){var h=document.querySelector('.hero');if(!h||h.querySelector('.hero-orbit'))return;
+['hero-core','hero-orbit','hero-orbit o2'].forEach(function(c){var d=document.createElement('div');d.className=c;h.appendChild(d);});
+var spots=[[16,26,'#2ea8ff'],[24,68,'#7c5cff'],[78,24,'#ff5d8f'],[84,66,'#0aa37e'],[34,84,'#f5b921'],[66,86,'#2ea8ff'],[12,52,'#ff5d8f'],[90,44,'#7c5cff']];
+spots.forEach(function(s,i){var d=document.createElement('span');d.className='hero-sprite dot';d.style.left=s[0]+'%';d.style.top=s[1]+'%';d.style.background=s[2];d.style.color=s[2];d.style.animationDelay=(i*.7)+'s';h.appendChild(d);});
+[[20,40],[76,40],[50,88]].forEach(function(s,i){var d=document.createElement('span');d.className='hero-sprite mini';d.textContent='● ●';d.style.left=s[0]+'%';d.style.top=s[1]+'%';d.style.animationDelay=(i*1.1)+'s';h.appendChild(d);});
+var bots=[].slice.call(document.querySelectorAll('.bot-role'));
+var zones=[[.07,.18],[.07,.44],[.09,.70],[.87,.18],[.89,.44],[.86,.70]];
+bots.forEach(function(b,i){if(zones[i]){b.style.left=(zones[i][0]*100)+'%';b.style.top=(zones[i][1]*100)+'%';}});
+})();
+</script>
 </body>
 </html>

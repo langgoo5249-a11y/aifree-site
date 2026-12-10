@@ -1534,5 +1534,37 @@ var zones=[[.06,.20],[.06,.48],[.08,.74],[.86,.20],[.88,.48],[.84,.74]];
 bots.forEach(function(b,i){if(i>=6){b.remove();return;}b.style.left=(zones[i][0]*100)+'%';b.style.top=(zones[i][1]*100)+'%';b.style.transform='scale(1)';});
 document.querySelectorAll('.aiscene .coin3,.aiscene .token').forEach(function(e){e.remove();});})();
 </script>
+<style>
+/* 首页顶部动态科技背景：数据网格+电路光流+中央光晕，背景层不压文字 */
+.hero{background:
+ radial-gradient(720px 420px at 50% 38%,rgba(124,92,255,.20),transparent 65%),
+ radial-gradient(560px 340px at 12% 18%,rgba(46,168,255,.20),transparent 65%),
+ radial-gradient(560px 360px at 88% 22%,rgba(255,93,143,.16),transparent 65%),
+ linear-gradient(180deg,#e8f1ff 0%,#e9e4ff 46%,#ffe9f3 100%) !important}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
+ background-image:linear-gradient(rgba(90,110,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(90,110,255,.14) 1px,transparent 1px);
+ background-size:44px 44px;
+ -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 42%,#000 30%,transparent 78%);
+ mask-image:radial-gradient(ellipse 90% 80% at 50% 42%,#000 30%,transparent 78%);
+ animation:heroGrid 9s linear infinite}
+@keyframes heroGrid{to{background-position:44px 44px,44px 44px}}
+.hero::after{content:"";position:absolute;inset:-10% -5%;z-index:1;pointer-events:none;opacity:.8;
+ background:
+  radial-gradient(circle 3px at 18% 30%,rgba(46,168,255,.9) 98%,transparent),
+  radial-gradient(circle 3px at 82% 26%,rgba(124,92,255,.9) 98%,transparent),
+  radial-gradient(circle 2.5px at 28% 72%,rgba(10,163,126,.8) 98%,transparent),
+  radial-gradient(circle 2.5px at 74% 76%,rgba(255,93,143,.8) 98%,transparent),
+  linear-gradient(115deg,transparent 42%,rgba(124,92,255,.16) 50%,transparent 58%),
+  linear-gradient(65deg,transparent 44%,rgba(46,168,255,.14) 50%,transparent 56%);
+ background-size:100% 100%,100% 100%,100% 100%,100% 100%,220% 220%,220% 220%;
+ animation:heroFlow 11s ease-in-out infinite alternate}
+@keyframes heroFlow{0%{background-position:0 0,0 0,0 0,0 0,0% 0%,100% 0%}100%{background-position:0 0,0 0,0 0,0 0,100% 60%,0% 60%}}
+.hero .dots{z-index:1;opacity:.28 !important;animation:heroDots 16s linear infinite}
+@keyframes heroDots{to{background-position:52px 26px}}
+#coinRain{z-index:1;opacity:.55}
+.hero-in{position:relative;z-index:3}
+@media (max-width:760px){.hero::before{background-size:32px 32px;opacity:.4}.hero::after{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after,.hero .dots{animation:none !important}}
+</style>
 </body>
 </html>

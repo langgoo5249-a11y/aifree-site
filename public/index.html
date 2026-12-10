@@ -825,14 +825,14 @@ header.top .wrap{max-width:1400px}.utility-pill,.utility-wrap{margin-left:10px !
         <div class="gcard" id="farmCard">
           <div class="g-ic" style="background:#fdf0dc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b97a06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 v-8"/><path d="M12 13 C12 9 9 6.5 5 6.5 c0 4 3 6.5 7 6.5 Z"/><path d="M12 11 c0 -4 3 -6.5 7 -6.5 c0 4 -3 6.5 -7 6.5 Z"/></svg></div>
           <h3>算力农场</h3>
-          <p>点任意一块空地播种，看它发芽、长大；结出金币果后，再点一下收获。</p>
+          <p>点空地播种，约 60 秒成熟后点一下收获 +15；收获后土地休养 30 秒。每日最多收获 6 次。</p>
           <div class="farm" id="farmRow"></div>
           <button class="gbtn g-violet" id="farmBtn" type="button">一键播种三块地</button>
         </div>
         <div class="gcard" id="wheelCard">
           <div class="g-ic" style="background:#ffe9ef"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e83e77" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#e83e77"/></svg></div>
           <h3>幸运大转盘</h3>
-          <p>转到多少拿多少，最高一格 50 金币。手气怎么样，试一把就知道。</p>
+          <p>转到多少拿多少，最高一格 50 金币。每日免费 3 次，用完明天再来。</p>
           <div class="wheel-wrap">
             <div class="wheel-pointer"></div>
             <svg id="wheelSvg" viewBox="0 0 200 200" role="img" aria-label="金币抽奖转盘"><g id="wheelRotor"></g></svg>
@@ -841,7 +841,7 @@ header.top .wrap{max-width:1400px}.utility-pill,.utility-wrap{margin-left:10px !
           <button class="gbtn g-coral" id="wheelBtn" type="button">转一次</button>
         </div>
       </div>
-      <p class="game-note">预览演示：以上金币均为页面内模拟，不保存、不计入真实账户。正式版上线后，金币可兑换站内算力额度，兑换规则一并公布。</p>
+      <p class="game-note">规则：农场约 60 秒成熟、收获后休养 30 秒、每日最多收获 6 次；转盘每日 3 次。登录后金币记入账户账本，未登录为本地演示计数，刷新不重置次数。</p>
     </div>
   </section>
 
@@ -1113,49 +1113,93 @@ header.top .wrap{max-width:1400px}.utility-pill,.utility-wrap{margin-left:10px !
     checkinBtn.textContent = '今日已打卡，明天再来';
   });
 
+  // ---- 游戏规则（防刷）：农田约60秒成熟、收获后地块冷却30秒、每日收获上限6次；转盘每日3次。
+  // 计数与地块状态存 localStorage（刷新不重置）；登录用户由服务端账本校验并同步余额，未登录为本地演示计数。
+  var FARM_MAX = 6, WHEEL_MAX = 3, GROW_MS = 60000, COOL_MS = 30000;
+  var gameDay = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Shanghai'});
+  var game = {day: gameDay, farmUsed: 0, wheelUsed: 0, plots: [{},{},{}]};
+  try {
+    var saved = JSON.parse(localStorage.getItem('aifree-game-v1') || 'null');
+    if(saved && saved.day === gameDay) game = saved;
+  } catch(e){}
+  function saveGame(){ try { localStorage.setItem('aifree-game-v1', JSON.stringify(game)); } catch(e){} }
+  function gameApi(path){
+    return fetch(path, {method:'POST', credentials:'same-origin'})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, data:d}; }); });
+  }
+  function setBalance(n, fromEl){
+    flyCoin(fromEl, function(){ coins = n; renderCoins(); });
+  }
+
   // ---- 算力农场 ----
   var SPROUT = '<svg width="44" height="44" viewBox="0 0 60 60"><path d="M30 54 V32" stroke="#2e9e5b" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M30 34 C30 24 23 17 12 17 c0 11 7 17 18 17 Z" fill="#3cb96e"/><path d="M30 28 c0 -10 7 -15 16 -15 c0 10 -6 15 -16 15 Z" fill="#57d488"/></svg>';
   var farmRow = document.getElementById('farmRow');
+  var farmBtn = document.getElementById('farmBtn');
   var plots = [];
-  function plotSVG(stage){
-    if(stage === 0) return '<span class="hint">点我播种</span>';
-    if(stage === 1) return '<svg width="30" height="30" viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="10" ry="7" fill="#5d3a14"/><path d="M30 32 q1 -8 7 -11" stroke="#3cb96e" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="hint">发芽中</span>';
-    if(stage === 2) return '<span style="display:block;transform:scale(.62)">' + SPROUT + '</span><span class="hint">生长中</span>';
-    if(stage === 3) return '<span style="display:block;transform:scale(.88)">' + SPROUT + '</span><span class="hint">快成熟了</span>';
-    return '<span style="display:block;position:relative">' + SPROUT + '<span style="position:absolute;right:-13px;top:-7px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffefa8,#f5b921 70%);border:2px solid #d99a06;display:grid;place-items:center;font-size:.62rem;font-weight:900;color:#8a5a00">币</span></span><span class="hint">点我收获 +15</span>';
+  function plotStage(p){
+    var st = game.plots[p.i];
+    if(st.cooldownUntil && Date.now() < st.cooldownUntil) return -1;
+    if(!st.plantedAt) return 0;
+    return Math.min(4, 1 + Math.floor((Date.now() - st.plantedAt) / (GROW_MS / 4)));
   }
-  function renderPlot(p){ p.el.innerHTML = '<span class="soil"></span>' + plotSVG(p.stage); }
-  function growPlot(p){
-    if(p.stage >= 4) return;
-    p.timer = setTimeout(function(){
-      p.stage++;
-      renderPlot(p);
-      if(p.stage < 4) growPlot(p);
-    }, reduced ? 60 : 850);
+  function plotSVG(p){
+    var stage = plotStage(p), st = game.plots[p.i];
+    if(stage === -1) return '<span class="hint">土地休养中 ' + Math.ceil((st.cooldownUntil - Date.now())/1000) + 's</span>';
+    if(stage === 0) return '<span class="hint">' + (game.farmUsed >= FARM_MAX ? '今日已收满' : '点我播种') + '</span>';
+    if(stage === 4) return '<span style="display:block;position:relative">' + SPROUT + '<span style="position:absolute;right:-13px;top:-7px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffefa8,#f5b921 70%);border:2px solid #d99a06;display:grid;place-items:center;font-size:.62rem;font-weight:900;color:#8a5a00">币</span></span><span class="hint">点我收获 +15</span>';
+    var left = Math.ceil((GROW_MS - (Date.now() - st.plantedAt)) / 1000);
+    var label = stage === 1 ? '发芽中' : (stage === 2 ? '生长中' : '快成熟了');
+    var scale = stage === 1 ? .4 : (stage === 2 ? .62 : .88);
+    return '<span style="display:block;transform:scale(' + scale + ')">' + SPROUT + '</span><span class="hint">' + label + ' ' + left + 's</span>';
   }
-  function plantPlot(p){ if(p.stage === 0){ p.stage = 1; renderPlot(p); growPlot(p); } }
+  function renderFarm(){
+    plots.forEach(function(p){ p.el.innerHTML = '<span class="soil"></span>' + plotSVG(p); });
+    var anyEmpty = plots.some(function(p){ return plotStage(p) === 0; });
+    if(game.farmUsed >= FARM_MAX){ farmBtn.disabled = true; farmBtn.textContent = '今日收获已达上限 ' + FARM_MAX + ' 次，明天再来'; }
+    else if(!anyEmpty){ farmBtn.disabled = true; farmBtn.textContent = '生长/休养中 · 今日已收 ' + game.farmUsed + '/' + FARM_MAX; }
+    else { farmBtn.disabled = false; farmBtn.textContent = '一键播种三块地 · 今日已收 ' + game.farmUsed + '/' + FARM_MAX; }
+  }
+  function plantPlot(p){
+    if(game.farmUsed >= FARM_MAX || plotStage(p) !== 0) return;
+    game.plots[p.i] = {plantedAt: Date.now()};
+    saveGame(); renderFarm();
+  }
+  function harvestPlot(p){
+    if(p.busy || plotStage(p) !== 4) return;
+    if(game.farmUsed >= FARM_MAX){ renderFarm(); return; }
+    p.busy = true;
+    var done = function(gained, balance){
+      game.plots[p.i] = {cooldownUntil: Date.now() + COOL_MS};
+      saveGame(); p.busy = false; renderFarm();
+      if(balance != null) setBalance(balance, p.el); else addCoins(gained, p.el);
+    };
+    gameApi('/api/farm/harvest').then(function(r){
+      if(r.ok){ game.farmUsed = r.data.farmUsed; done(r.data.gained, r.data.balance); }
+      else if(r.data && /上限/.test(r.data.error || '')){ game.farmUsed = FARM_MAX; saveGame(); p.busy = false; renderFarm(); }
+      else { game.farmUsed++; done(15, null); } // 未登录：本地演示计数，同样受每日上限
+    }).catch(function(){ game.farmUsed++; done(15, null); });
+  }
   for(var pi=0; pi<3; pi++){
     var plotEl = document.createElement('div');
     plotEl.className = 'plot';
     plotEl.setAttribute('role','button');
     plotEl.setAttribute('aria-label','农场土地，点按播种或收获');
-    var p = {el: plotEl, stage: 0, timer: null};
-    plots.push(p);
-    renderPlot(p);
-    (function(pp){
-      pp.el.addEventListener('click', function(){
-        if(pp.stage === 0){ plantPlot(pp); }
-        else if(pp.stage === 4){
-          addCoins(15, pp.el);
-          pp.stage = 0; renderPlot(pp);
-        }
+    var pp = {el: plotEl, i: pi, busy: false};
+    plots.push(pp);
+    (function(p){
+      p.el.addEventListener('click', function(){
+        var stage = plotStage(p);
+        if(stage === 0) plantPlot(p);
+        else if(stage === 4) harvestPlot(p);
       });
-    })(p);
+    })(pp);
     farmRow.appendChild(plotEl);
   }
-  document.getElementById('farmBtn').addEventListener('click', function(){ plots.forEach(plantPlot); });
+  farmBtn.addEventListener('click', function(){ plots.forEach(plantPlot); });
+  renderFarm();
+  setInterval(renderFarm, 1000);
 
-  // ---- 幸运大转盘 ----
+  // ---- 幸运大转盘（每日 3 次）----
   var prizes = [
     {label:'10 金币', coins:10, color:'#7c5cff'},
     {label:'50 金币', coins:50, color:'#ffb020'},
@@ -1191,28 +1235,46 @@ header.top .wrap{max-width:1400px}.utility-pill,.utility-wrap{margin-left:10px !
   });
   var wheelBtn = document.getElementById('wheelBtn');
   var rotation = 0, spinning = false;
-  wheelBtn.addEventListener('click', function(){
-    if(spinning) return;
-    spinning = true; wheelBtn.disabled = true; wheelBtn.textContent = '转盘飞转中…';
-    var weights = [16, 4, 18, 10, 16, 14, 18, 6];
-    var totalW = weights.reduce(function(a, b){ return a + b; }, 0);
-    var roll = Math.random() * totalW, idx = 0;
-    for(var wi=0; wi<weights.length; wi++){ roll -= weights[wi]; if(roll <= 0){ idx = wi; break; } }
+  function renderWheelBtn(){
+    if(game.wheelUsed >= WHEEL_MAX){ wheelBtn.disabled = true; wheelBtn.textContent = '今日 ' + WHEEL_MAX + ' 次已用完，明天再来'; }
+    else { wheelBtn.disabled = spinning; wheelBtn.textContent = '转一次 · 今日剩 ' + (WHEEL_MAX - game.wheelUsed) + '/' + WHEEL_MAX + ' 次'; }
+  }
+  function spinTo(idx, balance){
     var centerAngle = idx * 45 + 22.5;
     var target = 360 * 5 + (360 - centerAngle);
     rotation += target - (rotation % 360);
     rotor.style.transform = 'rotate(' + rotation + 'deg)';
     setTimeout(function(){
-      spinning = false; wheelBtn.disabled = false;
+      spinning = false;
       var pz = prizes[idx];
       if(pz.coins > 0){
-        addCoins(pz.coins, wheelBtn);
-        wheelBtn.textContent = '中了 ' + pz.coins + ' 金币，再转一次';
-      } else {
-        wheelBtn.textContent = '差一点点，再转一次';
+        if(balance != null) setBalance(balance, wheelBtn); else addCoins(pz.coins, wheelBtn);
+      }
+      renderWheelBtn();
+      if(game.wheelUsed < WHEEL_MAX){
+        wheelBtn.textContent = (pz.coins > 0 ? '中了 ' + pz.coins + ' 金币' : '差一点点') + ' · 今日剩 ' + (WHEEL_MAX - game.wheelUsed) + ' 次';
       }
     }, reduced ? 80 : 4650);
+  }
+  wheelBtn.addEventListener('click', function(){
+    if(spinning || game.wheelUsed >= WHEEL_MAX){ renderWheelBtn(); return; }
+    spinning = true; wheelBtn.disabled = true; wheelBtn.textContent = '转盘飞转中…';
+    gameApi('/api/wheel/spin').then(function(r){
+      if(r.ok){ game.wheelUsed = r.data.wheelUsed; saveGame(); spinTo(r.data.prizeIndex, r.data.balance); }
+      else if(r.data && /用完/.test(r.data.error || '')){ game.wheelUsed = WHEEL_MAX; saveGame(); spinning = false; renderWheelBtn(); }
+      else { // 未登录：本地定奖，同样计入每日上限
+        game.wheelUsed++; saveGame();
+        var weights = [16, 4, 18, 10, 16, 14, 18, 6];
+        var totalW = weights.reduce(function(a, b){ return a + b; }, 0);
+        var roll = Math.random() * totalW, idx = 0;
+        for(var wi=0; wi<weights.length; wi++){ roll -= weights[wi]; if(roll <= 0){ idx = wi; break; } }
+        spinTo(idx, null);
+      }
+    }).catch(function(){
+      game.wheelUsed++; saveGame(); spinTo(Math.floor(Math.random() * 8), null);
+    });
   });
+  renderWheelBtn();
 
   // ---- 新手路线 ----
   var routes = {

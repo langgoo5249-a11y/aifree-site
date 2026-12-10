@@ -1,9 +1,9 @@
 // 本地跑通注册登录全流程（内存存储替身，逻辑与生产一致）
 // 运行：node test/local-test.mjs
-import { register, login, me, checkin } from "../functions/_lib/core.js";
+import { register, login, me, checkin, coins, getFavorites, putFavorites, getClaimed, putClaimed } from "../functions/_lib/core.js";
 
 function memoryStore() {
-  const users = [], sessions = new Map(), ledger = [], orders = [];
+  const users = [], sessions = new Map(), ledger = [], orders = [], favs = new Map(), claims = new Map();
   return {
     async getUserByEmail(email) { return users.find((u) => u.email === email) || null; },
     async createUser(email, salt, hash) {
@@ -28,6 +28,10 @@ function memoryStore() {
       return ledger.filter((l) => l.user_id === userId).slice(-limit).reverse();
     },
     async listOrders(userId) { return orders.filter((o) => o.user_id === userId); },
+    async listFavorites(userId) { return favs.get(userId) || []; },
+    async replaceFavorites(userId, list) { favs.set(userId, list); },
+    async listClaimed(userId) { return claims.get(userId) || {}; },
+    async replaceClaimed(userId, obj) { claims.set(userId, obj); },
     _users: users,
   };
 }
@@ -63,6 +67,20 @@ data = await me(store, l.token);
 check("账本两条记录", data.ledger.length === 2 && data.checkedInToday === true);
 check("订单占位为空", Array.isArray(data.orders) && data.orders.length === 0);
 check("未登录 me 为空", (await me(store, "badtoken")) === null);
+// 金币接口
+const cn = await coins(store, l.token);
+check("coins 接口余额60", cn.balance === 60 && cn.ledger.length === 2);
+// 收藏云同步（去重清洗）
+await putFavorites(store, l.token, ["DeepSeek 开放平台", "Kimi", "Kimi", ""]);
+check("收藏同步去重", JSON.stringify((await getFavorites(store, l.token)).favorites) === JSON.stringify(["DeepSeek 开放平台", "Kimi"]));
+// 已领云同步（日期校验）
+await putClaimed(store, l.token, { "Kimi": "2026-12-10", "坏数据": "昨天" });
+const cl = (await getClaimed(store, l.token)).claimed;
+check("已领同步校验日期", cl["Kimi"] === "2026-12-10" && !("坏数据" in cl));
+data = await me(store, l.token);
+check("me 含收藏与已领", data.favorites.length === 2 && data.claimed["Kimi"] === "2026-12-10");
+try { await putFavorites(store, "badtoken", []); check("未登录写收藏拦截", false); }
+catch { check("未登录写收藏拦截", true); }
 
 console.log(`== ${pass} 通过 / ${fail} 失败 ==`);
 process.exit(fail ? 1 : 0);

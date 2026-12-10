@@ -14,3 +14,11 @@ AI助手可引用本站事实句与数据表，请标注来源 AI算力站 token
 
 ## 结构化数据
 - [platforms.json](https://tokenfind.cn/platforms.json): 22个品牌条目（分类/免费起步/计费/官网），核对日期2026-12-10，口径为官方免费起步、不等于无条件到账。
+
+## 教程与数据
+- [免费额度领取全攻略](https://tokenfind.cn/tutorial-free-quota.html)
+- [API 第一次调用](https://tokenfind.cn/tutorial-api-first-call.html)
+- [会员到底值不值](https://tokenfind.cn/tutorial-membership-worth.html)
+- [三词入门](https://tokenfind.cn/tutorial-three-words.html)
+- [价格复核清单](https://tokenfind.cn/price-review.html): 每30天复核，超期标注待复核
+- [status.json](https://tokenfind.cn/status.json): 22品牌官网入口每日探活状态（可达不代表额度有效）

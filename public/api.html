@@ -1,27 +1,13 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="description" content="AI API 平台目录：免费起步、计费方式与官网入口。原 TokenNexus 目录并入本站，数据分批迁移中，价格以各平台官网为准。">
-<link rel="canonical" href="https://tokenfind.cn/api.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="AI算力站">
-<meta property="og:title" content="API 目录 — AI算力站">
-<meta property="og:description" content="AI API 平台目录：免费起步、计费方式与官网入口。原 TokenNexus 目录并入本站，数据分批迁移中，价格以各平台官网为准。">
-<meta property="og:url" content="https://tokenfind.cn/api.html">
-<meta property="og:image" content="https://tokenfind.cn/hero-park.webp">
-<meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="API 目录 — AI算力站">
-<meta name="twitter:description" content="AI API 平台目录：免费起步、计费方式与官网入口。原 TokenNexus 目录并入本站，数据分批迁移中，价格以各平台官网为准。">
-<meta name="twitter:image" content="https://tokenfind.cn/hero-park.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "API 目录 — AI算力站", "description": "AI API 平台目录：免费起步、计费方式与官网入口。原 TokenNexus 目录并入本站，数据分批迁移中，价格以各平台官网为准。", "url": "https://tokenfind.cn/api.html", "isPartOf": {"@type": "WebSite", "name": "AI算力站", "alternateName": "tokenfind.cn", "url": "https://tokenfind.cn/", "inLanguage": "zh-CN", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://tokenfind.cn/free.html?q={search_term_string}"}, "query-input": "required name=search_term_string"}}}</script>
-
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <title>API 目录 — AI算力站</title>
+<meta name="description" content="AI API 平台目录：免费起步、计费方式与官网入口。原 TokenNexus 目录并入本站，数据分批迁移中，价格以各平台官网为准。">
 <style>
   :root{
     --bg:#eef3ff; --surface:#ffffff; --surface2:#e8eefc; --ink:#182642; --muted:#5a6a8a; --line:#d7e0f5;
@@ -84,7 +70,12 @@
   <input class="search" id="search" type="search" placeholder="搜索平台，如：硅基流动 / DeepSeek / Groq">
   <div class="grid" id="grid"></div>
 </div>
-<script>
+<style>.x-sec{margin-top:44px}.x-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.x-card{background:#fff;border:1px solid #e3e8f5;border-radius:22px;padding:20px;box-shadow:0 10px 26px rgba(38,64,160,.08)}.x-card h3{margin:0 0 8px}.x-card p,.x-card li{color:#66708f;line-height:1.7;font-size:.94rem}.x-note{background:#fff8e6;border:1px solid #ffe1a8;border-radius:16px;padding:14px 18px;color:#7a5a00;line-height:1.7;margin:18px 0}.x-calc{background:linear-gradient(135deg,#eef2ff,#e6fff5);border:1px solid #dfe6fb;border-radius:22px;padding:22px}.x-calc label{font-weight:800;display:block;margin:12px 0 6px}.x-calc input,.x-calc select{width:100%;padding:12px 14px;border:1.5px solid #cfd8f5;border-radius:12px;font-size:16px;background:#fff}.x-out{font-size:1.25rem;font-weight:900;color:#0a7a5c;margin-top:14px;line-height:1.6}@media(max-width:600px){.x-grid{grid-template-columns:1fr}}</style><section class="x-sec"><h2>怎么选 API 平台</h2><p class="sub">2026-12-10 核对官网公开信息，价格以官网为准。</p><div class="x-grid">
+<div class="x-card"><h3>新手练手</h3><p>硅基流动、DeepSeek：注册送额度，文档中文友好。</p></div>
+<div class="x-card"><h3>多模型比价</h3><p>OpenRouter、硅基流动：一个 Key 试多家。</p></div>
+<div class="x-card"><h3>企业上线</h3><p>百炼、千帆、混元：发票、权限、稳定性优先。</p></div>
+<div class="x-card"><h3>极速推理</h3><p>Groq：低延迟场景先免费层实测。</p></div></div>
+<div class="x-note">Key 安全：只放环境变量，不进代码仓库；给每个项目单独建 Key，泄露立即轮换。</div></section><script>
 const PLATFORMS = [
   { name:"硅基流动 SiliconFlow", type:"API 聚合", free:"注册赠送额度", billing:"按 Token 量", desc:"一个 Key 调用几十个开源模型，比价练手都方便。", url:"https://siliconflow.cn/" },
   { name:"智谱 AI 开放平台", type:"国产大模型", free:"新用户体验包", billing:"按 Token 量", desc:"GLM 系列，中文理解稳，文档齐全。", url:"https://open.bigmodel.cn/" },

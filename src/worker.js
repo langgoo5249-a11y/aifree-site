@@ -1,6 +1,6 @@
 // Workers 入口：/api/* 走个人中心接口，其余走静态资源（public/）。
 // 与 functions/api/[[route]].js 共用同一套核心逻辑，Pages/Workers 两种部署都可用。
-import { register, login, me, checkin } from "../functions/_lib/core.js";
+import { register, login, me, checkin, coins, getFavorites, putFavorites, getClaimed, putClaimed } from "../functions/_lib/core.js";
 import { d1Store } from "../functions/_lib/d1-store.js";
 
 const json = (data, status = 200, headers = {}) =>
@@ -38,6 +38,23 @@ async function handleApi(request, env) {
     }
     if (request.method === "POST" && path === "/api/checkin") {
       return json(await checkin(store, tokenOf(request)));
+    }
+    if (request.method === "GET" && path === "/api/coins") {
+      return json(await coins(store, tokenOf(request)));
+    }
+    if (path === "/api/favorites" && request.method === "GET") {
+      return json(await getFavorites(store, tokenOf(request)));
+    }
+    if (path === "/api/favorites" && request.method === "PUT") {
+      const { favorites } = await request.json();
+      return json(await putFavorites(store, tokenOf(request), favorites));
+    }
+    if (path === "/api/claimed" && request.method === "GET") {
+      return json(await getClaimed(store, tokenOf(request)));
+    }
+    if (path === "/api/claimed" && request.method === "PUT") {
+      const { claimed } = await request.json();
+      return json(await putClaimed(store, tokenOf(request), claimed));
     }
     return json({ error: "接口不存在" }, 404);
   } catch (e) {

@@ -57,6 +57,12 @@ export function d1Store(db) {
       ).bind(userId, day).first();
       return !!r;
     },
+    async countLedger(userId, reason, day) {
+      const r = await db.prepare(
+        "SELECT COUNT(*) AS n FROM coin_ledger WHERE user_id = ? AND reason = ? AND day = ?"
+      ).bind(userId, reason, day).first();
+      return r.n;
+    },
     async listLedger(userId, limit) {
       const r = await db.prepare(
         "SELECT amount, reason, day, created_at FROM coin_ledger WHERE user_id = ? ORDER BY id DESC LIMIT ?"

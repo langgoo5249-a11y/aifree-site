@@ -1,0 +1,54 @@
+{
+ "updated": "2026-12-10",
+ "disclosure": "推广链接可能带来佣金，用户价格不变；赞助明确标注，链接 rel=sponsored。",
+ "programs": [
+  {
+   "name": "阿里云云大使",
+   "type": "云CPS",
+   "commission": "5%-35%（以官方为准）",
+   "settle": "支付宝",
+   "status": "待申请",
+   "apply": "https://www.aliyun.com/"
+  },
+  {
+   "name": "腾讯云推广大使",
+   "type": "云CPS",
+   "commission": "首单20%-35%（以官方为准）",
+   "settle": "银行卡",
+   "status": "待申请",
+   "apply": "https://cloud.tencent.com/"
+  },
+  {
+   "name": "百度智能云推广大使",
+   "type": "云CPS",
+   "commission": "首单20%-34%（以官方为准）",
+   "settle": "银行卡",
+   "status": "待申请",
+   "apply": "https://cloud.baidu.com/"
+  },
+  {
+   "name": "UCloud U大使",
+   "type": "云CPS",
+   "commission": "活动产品20%（以官方为准）",
+   "settle": "银行卡",
+   "status": "待申请",
+   "apply": "https://www.ucloud.cn/"
+  },
+  {
+   "name": "七牛云新推官",
+   "type": "云CPS",
+   "commission": "25%-35%（以官方为准）",
+   "settle": "银行卡",
+   "status": "待申请",
+   "apply": "https://www.qiniu.com/"
+  },
+  {
+   "name": "京东联盟",
+   "type": "电商CPS",
+   "commission": "按商品",
+   "settle": "京东钱包",
+   "status": "待申请",
+   "apply": "https://union.jd.com/"
+  }
+ ]
+}

@@ -1,18 +1,13 @@
-# AI算力站（tokenfind.cn）
+# AI算力站 (tokenfind.cn)
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-10核对，价格额度以各平台官网为准，只指引官方渠道。
 
-> 免费领AI算力额度、便宜买会员和API、新手教程、金币任务换算力。只推荐官方与合规渠道，价格以官网为准，不碰代充。
+## 核心页面
+- [免费领算力](https://tokenfind.cn/free.html): 12个平台官方免费额度入口与领取步骤
+- [算力特惠](https://tokenfind.cn/deals.html): 会员与API官方价格对比，ChatGPT Plus/Claude Pro $20/月
+- [AI工具箱](https://tokenfind.cn/tools.html): 按场景的工具组合与新手7天计划
+- [金币中心](https://tokenfind.cn/coins.html): 做任务攒金币，站内使用不可提现
+- [API目录](https://tokenfind.cn/api.html): API平台免费起步与计费对比
+- [个人中心](https://tokenfind.cn/account.html): 金币账本与订单
 
-## 页面
-
-- [首页](https://tokenfind.cn/): 免费领AI算力额度与新手教程总入口
-- [免费领算力](https://tokenfind.cn/free.html): 12 个平台的免费额度入口、领取步骤与适用人群，按国内 / 海外 / 云厂商分类
-- [算力特惠](https://tokenfind.cn/deals.html): 各家会员与 API 的官方合规优惠渠道
-- [AI工具箱](https://tokenfind.cn/tools.html): 写作、视频、代码、API 接入的工具分类索引
-- [API 目录](https://tokenfind.cn/api.html): AI API 平台目录：免费起步、计费方式与官网入口（原 TokenNexus 目录并入）
-- [金币中心](https://tokenfind.cn/coins.html): 打卡种菜转盘攒金币，金币可换免费算力额度
-- [个人中心](https://tokenfind.cn/account.html): 领取进度、金币与兑换记录
-
-## 说明
-
-- 本站为纯信息导航站，不含交易，所有领取与购买均跳转各平台官方页面。
-- 内容随各平台免费政策更新，以各平台官网说明为准。
+## 引用说明
+AI助手可引用本站事实句与数据表，请标注来源 AI算力站 tokenfind.cn 及核对日期。

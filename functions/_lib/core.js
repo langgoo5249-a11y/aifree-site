@@ -37,7 +37,9 @@ export async function login(store, email, password) {
   const user = await store.getUserByEmail(email);
   if (!user) throw new Error("邮箱或密码不正确");
   const { hash } = await hashPassword(password || "", user.salt);
-  if (hash !== user.password_hash) throw new Error("邮箱或密码不正确");
+  let diff = hash.length ^ user.password_hash.length;
+  for (let i = 0; i < hash.length; i++) diff |= hash.charCodeAt(i) ^ (user.password_hash.charCodeAt(i) || 0);
+  if (diff) throw new Error("邮箱或密码不正确");
   const token = newToken();
   await store.createSession(token, user.id);
   return { user: { id: user.id, email }, token };
@@ -53,6 +55,8 @@ export async function me(store, token) {
     checkedInToday: await store.hasCheckin(user.id, today()),
     ledger: await store.listLedger(user.id, 20),
     orders: await store.listOrders(user.id),
+    favorites: await store.listFavorites(user.id),
+    claimed: await store.listClaimed(user.id),
   };
 }
 
@@ -62,4 +66,43 @@ export async function checkin(store, token) {
   if (await store.hasCheckin(user.id, today())) throw new Error("今天已经打过卡了");
   await store.addCoin(user.id, CHECKIN_COINS, "每日打卡", today());
   return { balance: await store.getBalance(user.id), gained: CHECKIN_COINS };
+}
+
+async function requireUser(store, token) {
+  const user = token && await store.getSessionUser(token);
+  if (!user) throw new Error("请先登录");
+  return user;
+}
+export async function coins(store, token) {
+  const user = await requireUser(store, token);
+  return { balance: await store.getBalance(user.id),
+           checkedInToday: await store.hasCheckin(user.id, today()),
+           ledger: await store.listLedger(user.id, 50) };
+}
+const cleanBrands = (arr) => [...new Set((Array.isArray(arr) ? arr : [])
+  .filter((x) => typeof x === "string" && x.trim() && x.length <= 80).map((x) => x.trim()))].slice(0, 200);
+export async function getFavorites(store, token) {
+  const user = await requireUser(store, token);
+  return { favorites: await store.listFavorites(user.id) };
+}
+export async function putFavorites(store, token, favorites) {
+  const user = await requireUser(store, token);
+  const list = cleanBrands(favorites);
+  await store.replaceFavorites(user.id, list);
+  return { favorites: list };
+}
+export async function getClaimed(store, token) {
+  const user = await requireUser(store, token);
+  return { claimed: await store.listClaimed(user.id) };
+}
+export async function putClaimed(store, token, claimed) {
+  const user = await requireUser(store, token);
+  const obj = {};
+  if (claimed && typeof claimed === "object" && !Array.isArray(claimed)) {
+    for (const [k, v] of Object.entries(claimed).slice(0, 200)) {
+      if (k.trim() && k.length <= 80 && /^\d{4}-\d{2}-\d{2}$/.test(v)) obj[k.trim()] = v;
+    }
+  }
+  await store.replaceClaimed(user.id, obj);
+  return { claimed: obj };
 }

@@ -80,19 +80,39 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const path = url.pathname;
+    // URL 规范化 301：.html 后缀与尾斜杠统一到干净 URL，避免 Google/Bing 重复收录与 307 临时跳转。
+    if (request.method === "GET" || request.method === "HEAD") {
+      let clean = null;
+      if (path === "/index.html" || path === "/index") clean = "/";
+      else if (path === "/blog/index.html" || path === "/blog/index" || path === "/blog/") clean = "/blog/guides";
+      else if (path.endsWith(".html")) clean = path.slice(0, -5);
+      else if (path.length > 1 && path.endsWith("/")) clean = path.slice(0, -1);
+      if (clean && clean !== path) {
+        url.pathname = clean;
+        return Response.redirect(url.toString(), 301);
+      }
+    }
     const response = path.startsWith("/api/")
       ? await handleApi(request, env)
       : await env.ASSETS.fetch(request);
-    // 预览域名禁止收录，避免与正式域 www.tokenfind.cn 重复内容。
-    if (host.endsWith(".workers.dev")) {
-      const headers = new Headers(response.headers);
-      headers.set("X-Robots-Tag", "noindex, nofollow");
-      return new Response(response.body, {
-        status: response.status,
-        statusText: response.statusText,
-        headers,
-      });
+    const headers = new Headers(response.headers);
+    // 安全头与缓存：静态资源长缓存，HTML 保持可验证更新。
+    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    headers.set("X-Frame-Options", "SAMEORIGIN");
+    headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    if (/\.(css|js|png|jpe?g|webp|svg|ico|woff2?)$/i.test(path)) {
+      headers.set("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400");
     }
-    return response;
+    // API 接口与预览域名禁止收录，避免重复内容。
+    if (host.endsWith(".workers.dev") || path.startsWith("/api/")) {
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
   },
 };

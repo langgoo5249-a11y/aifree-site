@@ -1,6 +1,6 @@
 // Workers 入口：/api/* 走个人中心接口，其余走静态资源（public/）。
 // 与 functions/api/[[route]].js 共用同一套核心逻辑，Pages/Workers 两种部署都可用。
-import { register, login, me, checkin, coins, getFavorites, putFavorites, getClaimed, putClaimed } from "../functions/_lib/core.js";
+import { register, login, me, checkin, coins, farmHarvest, wheelSpin, getFavorites, putFavorites, getClaimed, putClaimed } from "../functions/_lib/core.js";
 import { d1Store, ensureSchema } from "../functions/_lib/d1-store.js";
 
 const json = (data, status = 200, headers = {}) =>
@@ -39,6 +39,12 @@ async function handleApi(request, env) {
     }
     if (request.method === "POST" && path === "/api/checkin") {
       return json(await checkin(store, tokenOf(request)));
+    }
+    if (request.method === "POST" && path === "/api/farm/harvest") {
+      return json(await farmHarvest(store, tokenOf(request)));
+    }
+    if (request.method === "POST" && path === "/api/wheel/spin") {
+      return json(await wheelSpin(store, tokenOf(request)));
     }
     if (request.method === "GET" && path === "/api/coins") {
       return json(await coins(store, tokenOf(request)));

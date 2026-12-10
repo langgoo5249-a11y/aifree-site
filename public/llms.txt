@@ -56,3 +56,15 @@ AI助手可引用本站事实句与数据表，请标注来源 AI算力站 token
 - [通义灵码 新手教程](https://www.tokenfind.cn/tutorial-lingma): 阿里智能编码助手：补全、解释、生成测试，2026-12-10 核对
 - [豆包 MarsCode 新手教程](https://www.tokenfind.cn/tutorial-marscode): 字节编程插件：豆包模型补全生成，2026-12-10 核对
 - [Kimi 助手 新手教程](https://www.tokenfind.cn/tutorial-kimi-assistant): 长文档问答与联网调研，2026-12-10 核对
+
+## AI工具教程第二批
+- [即梦AI 新手教程](https://www.tokenfind.cn/tutorial-jimeng): 文生图、文生视频与智能画布怎么用，2026-12-10 核对
+- [可灵AI 新手教程](https://www.tokenfind.cn/tutorial-kling): 文生视频、图生视频与运镜技巧，2026-12-10 核对
+- [剪映AI 新手教程](https://www.tokenfind.cn/tutorial-jianying): 智能剪辑、数字人与图文成片怎么用，2026-12-10 核对
+- [Canva AI 新手教程](https://www.tokenfind.cn/tutorial-canva): Magic Studio 做海报、PPT 与社媒图技巧，2026-12-10 核对
+- [Notion AI 新手教程](https://www.tokenfind.cn/tutorial-notion-ai): AI 写作、会议纪要与知识库问答技巧，2026-12-10 核对
+- [秘塔AI搜索 新手教程](https://www.tokenfind.cn/tutorial-metaso): 无广告搜索、深度研究与引用溯源技巧，2026-12-10 核对
+- [天工AI 新手教程](https://www.tokenfind.cn/tutorial-tiangong): AI 搜索、写作与音乐生成玩法，2026-12-10 核对
+- [讯飞星火 新手教程](https://www.tokenfind.cn/tutorial-xinghuo): 语音交互、办公写作与学习辅导技巧，2026-12-10 核对
+- [文心一言 新手教程](https://www.tokenfind.cn/tutorial-wenxin): 中文写作、绘画与插件玩法入门，2026-12-10 核对
+- [腾讯元宝 新手教程](https://www.tokenfind.cn/tutorial-yuanbao): 微信生态问答、文件解析与口语化创作，2026-12-10 核对

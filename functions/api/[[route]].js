@@ -1,6 +1,6 @@
 // Pages Functions 入口：/api/register /api/login /api/logout /api/me /api/checkin
 // 需要 D1 绑定 DB（见 README 绑定说明）。充值/订单为占位，不接支付。
-import { register, login, me, checkin, coins, getFavorites, putFavorites, getClaimed, putClaimed } from "../_lib/core.js";
+import { register, login, me, checkin, coins, farmHarvest, wheelSpin, getFavorites, putFavorites, getClaimed, putClaimed } from "../_lib/core.js";
 import { d1Store, ensureSchema } from "../_lib/d1-store.js";
 
 const json = (data, status = 200, headers = {}) =>
@@ -40,6 +40,12 @@ export async function onRequest(context) {
     }
     if (request.method === "POST" && path === "/api/checkin") {
       return json(await checkin(store, tokenOf(request)));
+    }
+    if (request.method === "POST" && path === "/api/farm/harvest") {
+      return json(await farmHarvest(store, tokenOf(request)));
+    }
+    if (request.method === "POST" && path === "/api/wheel/spin") {
+      return json(await wheelSpin(store, tokenOf(request)));
     }
     if (request.method === "GET" && path === "/api/coins") {
       return json(await coins(store, tokenOf(request)));

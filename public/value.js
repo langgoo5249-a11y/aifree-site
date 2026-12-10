@@ -59,3 +59,45 @@ document.getElementById('icsBtn').onclick=function(){
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aifree-expiry-reminders.ics';a.click();
 };
 })();
+// 探活状态 + 价格复核到期标注 + 收藏/已领导出导入（本地同步）
+(function(){
+var bar=document.querySelector('.value-bar');if(!bar)return;
+var VERIFIED='2026-12-10',REVIEW_DUE='2027-01-09';
+var overdue=Date.now()>new Date(REVIEW_DUE+'T00:00:00').getTime();
+var tag=document.createElement('span');
+tag.textContent=overdue?'⚠ 价格数据已超复核期，待复核，以官网为准':'下次价格复核 '+REVIEW_DUE;
+tag.style.cssText=overdue?'color:#b3261e;font-weight:800':'color:#66708f';
+bar.appendChild(tag);
+var probe=document.createElement('span');probe.textContent='探活状态加载中…';bar.appendChild(probe);
+fetch('/status.json').then(function(r){return r.json()}).then(function(d){
+ probe.textContent='官网入口探活 '+d.probe_date+'：'+d.reachable_count+'/'+d.total+' 可达（可达不代表额度有效）';
+ var map={};d.platforms.forEach(function(p){map[p.name]=p});
+ document.querySelectorAll('.brand-card').forEach(function(card){
+  var name=card.querySelector('h3').textContent.trim(),p=map[name];if(!p)return;
+  var b=document.createElement('div');
+  b.textContent=p.reachable?'● 入口可达 · '+d.probe_date+' 探活':'● 入口暂不可达 · '+d.probe_date+' 探活，以官网为准';
+  b.style.cssText='font-size:13px;margin-top:10px;color:'+(p.reachable?'#07795d':'#b3261e');
+  card.appendChild(b);
+ });
+}).catch(function(){probe.textContent='探活状态暂不可用';});
+function ls(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+var exp=document.createElement('button');exp.type='button';exp.textContent='导出我的数据';
+exp.onclick=function(){
+ var data={site:'AI算力站 tokenfind.cn',exported_at:new Date().toISOString(),fav:ls('aifree_fav',[]),claimed:ls('aifree_claimed',{})};
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+ a.download='aifree-my-data.json';a.click();};
+bar.appendChild(exp);
+var imp=document.createElement('button');imp.type='button';imp.textContent='导入我的数据';
+var file=document.createElement('input');file.type='file';file.accept='application/json';file.style.display='none';
+imp.onclick=function(){file.click()};
+file.onchange=function(){
+ var f=file.files[0];if(!f)return;var rd=new FileReader();
+ rd.onload=function(){try{var d=JSON.parse(rd.result);
+  if(!Array.isArray(d.fav)||typeof d.claimed!=='object')throw 0;
+  localStorage.setItem('aifree_fav',JSON.stringify(d.fav));
+  localStorage.setItem('aifree_claimed',JSON.stringify(d.claimed));
+  alert('导入成功，收藏 '+d.fav.length+' 个、已领 '+Object.keys(d.claimed).length+' 个，刷新生效');location.reload();
+ }catch(e){alert('文件格式不对，请选择本站导出的 JSON');}};
+ rd.readAsText(f);};
+bar.appendChild(imp);bar.appendChild(file);
+})();

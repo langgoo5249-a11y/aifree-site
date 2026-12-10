@@ -2,12 +2,12 @@
 > 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-10核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
-- [免费领算力](https://www.tokenfind.cn/free.html): 12个平台官方免费额度入口与领取步骤
-- [算力特惠](https://www.tokenfind.cn/deals.html): 会员与API官方价格对比，ChatGPT Plus/Claude Pro $20/月
-- [AI工具箱](https://www.tokenfind.cn/tools.html): 按场景的工具组合与新手7天计划
-- [金币中心](https://www.tokenfind.cn/coins.html): 做任务攒金币，站内使用不可提现
-- [API目录](https://www.tokenfind.cn/api.html): API平台免费起步与计费对比
-- [个人中心](https://www.tokenfind.cn/account.html): 金币账本与订单
+- [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤
+- [算力特惠](https://www.tokenfind.cn/deals): 会员与API官方价格对比，ChatGPT Plus/Claude Pro $20/月
+- [AI工具箱](https://www.tokenfind.cn/tools): 按场景的工具组合与新手7天计划
+- [金币中心](https://www.tokenfind.cn/coins): 做任务攒金币，站内使用不可提现
+- [API目录](https://www.tokenfind.cn/api): API平台免费起步与计费对比
+- [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
 ## 引用说明
 AI助手可引用本站事实句与数据表，请标注来源 AI算力站 tokenfind.cn 及核对日期。
@@ -16,11 +16,11 @@ AI助手可引用本站事实句与数据表，请标注来源 AI算力站 token
 - [platforms.json](https://www.tokenfind.cn/platforms.json): 22个品牌条目（分类/免费起步/计费/官网），核对日期2026-12-10，口径为官方免费起步、不等于无条件到账。
 
 ## 教程与数据
-- [免费额度领取全攻略](https://www.tokenfind.cn/tutorial-free-quota.html)
-- [API 第一次调用](https://www.tokenfind.cn/tutorial-api-first-call.html)
-- [会员到底值不值](https://www.tokenfind.cn/tutorial-membership-worth.html)
-- [三词入门](https://www.tokenfind.cn/tutorial-three-words.html)
-- [价格复核清单](https://www.tokenfind.cn/price-review.html): 每30天复核，超期标注待复核
+- [免费额度领取全攻略](https://www.tokenfind.cn/tutorial-free-quota)
+- [API 第一次调用](https://www.tokenfind.cn/tutorial-api-first-call)
+- [会员到底值不值](https://www.tokenfind.cn/tutorial-membership-worth)
+- [三词入门](https://www.tokenfind.cn/tutorial-three-words)
+- [价格复核清单](https://www.tokenfind.cn/price-review): 每30天复核，超期标注待复核
 - [status.json](https://www.tokenfind.cn/status.json): 22品牌官网入口每日探活状态（可达不代表额度有效）
 
 ## TokenNexus 迁移内容（原 tokenfind.cn，同路径保留）

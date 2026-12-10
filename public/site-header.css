@@ -34,3 +34,5 @@
 
 /* CLS: 图片自适应高度 */
 img{max-width:100%;height:auto}
+
+.st-mobile-group{padding:14px 6px 4px;font-size:.8rem;font-weight:900;color:#66708f;letter-spacing:.08em}

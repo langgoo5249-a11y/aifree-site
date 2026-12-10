@@ -103,7 +103,7 @@ export default {
     headers.set("X-Frame-Options", "SAMEORIGIN");
     headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     if (/\.(css|js|png|jpe?g|webp|svg|ico|woff2?)$/i.test(path)) {
-      headers.set("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400");
+      headers.set("Cache-Control", /site-header\.(css|js)$/.test(path) ? "public, max-age=300, stale-while-revalidate=86400" : "public, max-age=604800, stale-while-revalidate=86400");
     }
     // API 接口与预览域名禁止收录，避免重复内容。
     if (host.endsWith(".workers.dev") || path.startsWith("/api/")) {

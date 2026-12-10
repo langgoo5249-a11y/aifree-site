@@ -1,6 +1,8 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
         <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#7c5cff">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
@@ -23,7 +25,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.tokenfind.cn/blog/ai-api-rate-limit-outage-multi-provider-failover-guide-2026">
 
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="TokenNexus">
+    <meta property="og:site_name" content="AI算力站">
     <meta property="og:title" content="大模型 API 限流（429）与宕机复盘：多厂商容灾架构、重试退避与真实故障成本">
     <meta property="og:description" content="一次 47 分钟的大模型 API 限流故障，让某金融客服机器人损失约 4.7 万美元 SLA 罚没。真实复盘 + 可落地的容灾清单。">
     <meta property="og:url" content="https://www.tokenfind.cn/blog/ai-api-rate-limit-outage-multi-provider-failover-guide-2026">
@@ -48,10 +50,10 @@
           "description": "用真实故障复盘拆解大模型 API 限流与宕机：为什么同一厂商重试在容量事件里会越重试越糟、三阶韧性模型、单厂商依赖的真实成本账与可落地的容灾清单。",
           "image": "https://www.tokenfind.cn/images/og-rate-limit-outage-failover-guide-2026.jpg",
           "url": "https://www.tokenfind.cn/blog/ai-api-rate-limit-outage-multi-provider-failover-guide-2026",
-          "author": {"@type": "Organization", "name": "TokenNexus", "url": "https://www.tokenfind.cn/"},
+          "author": {"@type": "Organization", "name": "AI算力站", "url": "https://www.tokenfind.cn/"},
           "publisher": {
             "@type": "Organization",
-            "name": "TokenNexus",
+            "name": "AI算力站",
             "url": "https://www.tokenfind.cn/",
             "logo": {"@type": "ImageObject", "url": "https://www.tokenfind.cn/images/logo.png"}
           },
@@ -187,7 +189,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <style>.st-top{margin-bottom:-80px}</style>
-</head>
+<link rel="alternate" type="application/rss+xml" title="AI算力站博客" href="/rss.xml"></head>
 <body>
 <header class="st-top"><div class="st-wrap"><div class="st-nav">
 <a class="st-logo" href="/"><span class="st-logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="4" fill="#fff"/><circle cx="9" cy="13" r="1.8" fill="#6d4aff"/><circle cx="15" cy="13" r="1.8" fill="#6d4aff"/><path d="M12 7V4M9 4h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="#ffd34d"/></svg></span><span>AI算力站<small>tokenfind.cn</small></span></a>
@@ -219,7 +221,7 @@
             </div>
         </header>
 
-        <img src="/images/og-rate-limit-outage-failover-guide-2026.jpg" alt="大模型 API 限流与多厂商容灾架构示意" class="article-featured-image" loading="lazy">
+        <img src="/images/og-rate-limit-outage-failover-guide-2026.jpg" alt="大模型 API 限流与多厂商容灾架构示意" class="article-featured-image" loading="lazy" decoding="async" width="1200" height="630">
 
         <div class="article-content">
             <p>2025 年 3 月 14 日，某金融科技公司的客服机器人突然全站不可用 47 分钟，4.2 万日活用户受到影响。事后复盘（johal 的 Azure OpenAI 故障复盘）显示：当时 p99 延迟飙到 12.4 秒，<strong>89% 的对话请求直接返回 429 限流错误</strong>。他们当时用 LangChain 0.3 的默认重试逻辑——失败后只重试一次，结果反而把更多并发请求砸向已经过载的端点。这次故障的代价是：月度 SLA 罚没约 <strong>4.7 万美元</strong>，7 天用户流失率 18%。</p>
@@ -314,7 +316,7 @@
         </div>
     </div>
 <footer class="footer">
-        <div class="footer-logo">TokenNexus</div>
+        <div class="footer-logo">AI算力站</div>
         <div class="footer-text">致力于打造最全面的全球 AI Token 导航平台</div>
         <div class="footer-links">
             <a href="/about">关于我们</a>

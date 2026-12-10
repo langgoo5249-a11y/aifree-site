@@ -1,8 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#7c5cff">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
@@ -25,7 +25,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.tokenfind.cn/blog/ai-api-hallucination-rate-production-selection-guide-2026">
 
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="TokenNexus">
+    <meta property="og:site_name" content="AI算力站">
     <meta property="og:title" content="大模型API幻觉率实测：OpenAI、Claude、DeepSeek谁更可靠？2026选型指南">
     <meta property="og:description" content="大模型API幻觉率实测指南：基于Vectara HHEM榜单与真实生产案例，对比OpenAI、Claude、DeepSeek等API的幻觉率与可靠性，教你用eval持续守住生产环境的生成质量。">
     <meta property="og:url" content="https://www.tokenfind.cn/blog/ai-api-hallucination-rate-production-selection-guide-2026">
@@ -52,10 +52,10 @@
           "description": "大模型API幻觉率实测指南：基于Vectara HHEM榜单与真实生产案例，对比OpenAI、Claude、DeepSeek等API的幻觉率与可靠性，教你用eval持续守住生产环境生成质量。",
           "image": "https://www.tokenfind.cn/images/og-image.png",
           "url": "https://www.tokenfind.cn/blog/ai-api-hallucination-rate-production-selection-guide-2026",
-          "author": {"@type": "Organization", "name": "TokenNexus", "url": "https://www.tokenfind.cn/"},
+          "author": {"@type": "Organization", "name": "AI算力站", "url": "https://www.tokenfind.cn/"},
           "publisher": {
             "@type": "Organization",
-            "name": "TokenNexus",
+            "name": "AI算力站",
             "url": "https://www.tokenfind.cn/",
             "logo": {"@type": "ImageObject", "url": "https://www.tokenfind.cn/images/logo.png"}
           },
@@ -119,7 +119,7 @@
     }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"></noscript></noscript>
     <style>
         :root { --neon-cyan: #00f0ff; --neon-purple: #b829dd; --dark-bg: #050508; --card-bg: rgba(10, 10, 18, 0.9); --card-border: rgba(0, 240, 255, 0.15); --text-primary: #ffffff; --text-secondary: #8b92a8; --accent-orange: #ff6b35; --accent-green: #00d68f; --accent-red: #ff3d71; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -200,7 +200,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <style>.st-top{margin-bottom:-80px}</style>
-</head>
+<link rel="alternate" type="application/rss+xml" title="AI算力站博客" href="/rss.xml"></head>
 <body>
     <header class="st-top"><div class="st-wrap"><div class="st-nav">
 <a class="st-logo" href="/"><span class="st-logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="4" fill="#fff"/><circle cx="9" cy="13" r="1.8" fill="#6d4aff"/><circle cx="15" cy="13" r="1.8" fill="#6d4aff"/><path d="M12 7V4M9 4h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="#ffd34d"/></svg></span><span>AI算力站<small>tokenfind.cn</small></span></a>
@@ -233,7 +233,7 @@
             </div>
         </header>
 
-        <img src="/images/og-image.png" alt="大模型API幻觉率实测与生产环境模型选型指南" class="article-featured-image" loading="lazy">
+        <img src="/images/og-image.png" alt="大模型API幻觉率实测与生产环境模型选型指南" class="article-featured-image" loading="lazy" decoding="async" width="1200" height="630">
 
         <div class="article-content">
             <p>先说一个真实的教训。2023年6月，美国纽约南区法院对两位律师开出了5000美元的罚单——他们在一场官司里，用ChatGPT写了一份法律文书，里面引用六个判例，看上去格式规整、案号齐全，结果是<b>六个判例全部是编造的</b>。法官最后不仅罚款，还要求向每一位被虚构判例的作者公开道歉。这就是著名的 <strong>Mata v. Avianca</strong> 案，也是"大模型幻觉"第一次以这么尴尬的方式进入大众视野。</p>
@@ -442,7 +442,7 @@
     </div>
 
     <footer class="footer">
-        <div class="footer-logo">TokenNexus</div>
+        <div class="footer-logo">AI算力站</div>
         <div class="footer-text">致力于打造最全面的全球 AI Token 导航平台</div>
         <div class="footer-links">
             <a href="/about">关于我们</a>

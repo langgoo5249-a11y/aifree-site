@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#7c5cff">
     <title>大模型API返回JSON解析失败怎么排查？结构化输出(json_schema strict)五家能力对照与避坑手册</title>
-  <meta name="description" content="JSON解析失败、大模型返回带```json围栏、字段缺失类型错，五家主流平台结构化输出能力并不一致。本文按官方文档逐项对照OpenAI json_schema strict、Claude output_config.format、Gemini responseSchema、DeepSeek json_object、通义千问的能力边界，列出10个真实踩坑点与可复用的重试兜底代码。">
+  <meta name="description" content="JSON解析失败、大模型返回带```json围栏、字段缺失类型错，五家主流平台结构化输出能力并不一致。本文按官方文档逐项对照OpenAI json_schema strict、Claude output_config.format、Gemini responseSchema、DeepSeek jso">
   <meta name="keywords" content="JSON解析失败,大模型结构化输出,response_format json_object,json_schema strict,OpenAI结构化输出,Claude output_config,Gemini responseSchema,DeepSeek JSON输出,通义千问JSON Schema,大模型返回JSON带代码块,JSON Schema不支持关键字,refusal字段,finish_reason length截断,AI Agent工具参数校验,LLM输出格式不稳定">
   <meta name="author" content="TokenNexus团队">
   <meta name="date" content="2026-10-05">
@@ -14,12 +14,12 @@
   <meta name="rating" content="General">
   <meta name="revisit-after" content="7 days">
 
-    <link rel="canonical" href="/blog/ai-api-structured-output-json-schema-guide-2026">
+    <link rel="canonical" href="https://www.tokenfind.cn/blog/ai-api-structured-output-json-schema-guide-2026">
   <link rel="alternate" hreflang="zh-CN" href="/blog/ai-api-structured-output-json-schema-guide-2026">
   <link rel="alternate" hreflang="x-default" href="/blog/ai-api-structured-output-json-schema-guide-2026">
 
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="TokenNexus">
+  <meta property="og:site_name" content="AI算力站">
   <meta property="og:title" content="大模型API返回JSON解析失败怎么排查？结构化输出(json_schema strict)五家能力对照与避坑手册">
   <meta property="og:description" content="五家主流平台结构化输出能力逐项对照，10个真实踩坑点与可复用重试兜底代码，附按报错信息定位的决策树。">
   <meta property="og:url" content="https://www.tokenfind.cn/blog/ai-api-structured-output-json-schema-guide-2026">
@@ -43,8 +43,8 @@
           "headline": "大模型API返回JSON解析失败怎么排查？结构化输出(json_schema strict)五家能力对照与避坑手册",
           "description": "JSON解析失败、大模型返回带```json围栏、字段缺失类型错，五家主流平台结构化输出能力并不一致。本文按官方文档逐项对照OpenAI json_schema strict、Claude output_config.format、Gemini responseSchema、DeepSeek json_object、通义千问的能力边界，列出10个真实踩坑点与可复用的重试兜底代码。",
           "image": "https://www.tokenfind.cn/images/og-structured-output-json-schema-guide-2026.jpg",
-          "author": {"@type": "Organization", "name": "TokenNexus", "url": "https://www.tokenfind.cn/"},
-          "publisher": {"@type": "Organization", "name": "TokenNexus", "url": "https://www.tokenfind.cn/"},
+          "author": {"@type": "Organization", "name": "AI算力站", "url": "https://www.tokenfind.cn/"},
+          "publisher": {"@type": "Organization", "name": "AI算力站", "url": "https://www.tokenfind.cn/"},
           "datePublished": "2026-10-05T10:00:00+08:00",
           "dateModified": "2026-10-05T10:00:00+08:00",
           "inLanguage": "zh-CN",
@@ -59,7 +59,7 @@
           "name": "大模型API返回JSON解析失败怎么排查？结构化输出(json_schema strict)五家能力对照与避坑手册",
           "description": "JSON解析失败、大模型返回带```json围栏、字段缺失类型错，五家主流平台结构化输出能力并不一致。本文按官方文档逐项对照OpenAI json_schema strict、Claude output_config.format、Gemini responseSchema、DeepSeek json_object、通义千问的能力边界，列出10个真实踩坑点与可复用的重试兜底代码。",
           "inLanguage": "zh-CN",
-          "isPartOf": {"@type": "WebSite", "name": "TokenNexus", "url": "https://www.tokenfind.cn/"},
+          "isPartOf": {"@type": "WebSite", "name": "AI算力站", "url": "https://www.tokenfind.cn/"},
           "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.tokenfind.cn/"},
             {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://www.tokenfind.cn/blog/"},
@@ -180,7 +180,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <style>.st-top{margin-bottom:-80px}</style>
-</head>
+<link rel="alternate" type="application/rss+xml" title="AI算力站博客" href="/rss.xml"></head>
 <body>
 <header class="st-top"><div class="st-wrap"><div class="st-nav">
 <a class="st-logo" href="/"><span class="st-logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="4" fill="#fff"/><circle cx="9" cy="13" r="1.8" fill="#6d4aff"/><circle cx="15" cy="13" r="1.8" fill="#6d4aff"/><path d="M12 7V4M9 4h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="#ffd34d"/></svg></span><span>AI算力站<small>tokenfind.cn</small></span></a>
@@ -214,9 +214,9 @@
             </div>
         </header>
 
-        <img src="/images/og-structured-output-json-schema-guide-2026.jpg" alt="语音转文字API与文字转语音API价格对比与选型指南" class="article-featured-image" loading="lazy">
+        <img src="/images/og-structured-output-json-schema-guide-2026.jpg" alt="语音转文字API与文字转语音API价格对比与选型指南" class="article-featured-image" loading="lazy" decoding="async" width="1200" height="630">
 
-        <div class="article-content"><img src="/images/og-structured-output-json-schema-guide-2026.jpg" alt="大模型API结构化输出JSON Schema能力对照" class="article-featured-image" loading="lazy">
+        <div class="article-content"><img src="/images/og-structured-output-json-schema-guide-2026.jpg" alt="大模型API结构化输出JSON Schema能力对照" class="article-featured-image" loading="lazy" decoding="async" width="1200" height="630">
 
         <p>上周处理一个工单，用户贴了一句报错：<code>JSONDecodeError: Expecting value: line 1 column 1 (char 0)</code>。他的代码完全正确——提示词里写了"请只返回 JSON"，模型也确实返回了看起来像 JSON 的东西。真正的问题在返回内容的最前面多了六个字符：<code>```json</code>。</p>
 
@@ -543,7 +543,7 @@ def extract_json(client, prompt, schema, max_retries=2):
     </div>
 
 <footer class="footer">
-        <div class="footer-logo">TokenNexus</div>
+        <div class="footer-logo">AI算力站</div>
         <div class="footer-text">致力于打造最全面的全球 AI Token 导航平台</div>
         <div class="footer-links">
             <a href="/about">关于我们</a>

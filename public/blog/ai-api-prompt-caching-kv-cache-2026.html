@@ -1,8 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#7c5cff">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
@@ -25,7 +25,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.tokenfind.cn/blog/ai-api-prompt-caching-kv-cache-2026">
 
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="TokenNexus">
+    <meta property="og:site_name" content="AI算力站">
     <meta property="og:title" content="每次请求都在为重复的系统提示词全价买单？Prompt Caching（KV Cache）命中计费与省钱实战">
     <meta property="og:description" content="OpenAI缓存读取0.1倍、Claude命中文档9折、DeepSeek命中价是未命中的1/30。逐字拆解KV Cache命中计费规则，附可落地的算账案例，把AI API成本降下来。">
     <meta property="og:url" content="https://www.tokenfind.cn/blog/ai-api-prompt-caching-kv-cache-2026">
@@ -51,10 +51,10 @@
           "description": "系统提示词是Prompt Caching省钱的要害：OpenAI缓存读取0.1倍价、Claude命中文档打9折、DeepSeek磁盘上下文缓存命中价仅为未命中的1/30。本文用官方价目逐字拆解KV Cache命中计费规则、提高缓存命中率的5条硬核原则与3个翻车陷阱，附真实可算账的案例。",
           "image": "https://www.tokenfind.cn/images/og-prompt-caching-kv-cache-2026.jpg",
           "url": "https://www.tokenfind.cn/blog/ai-api-prompt-caching-kv-cache-2026",
-          "author": {"@type":"Organization","name":"TokenNexus","url":"https://www.tokenfind.cn/"},
+          "author": {"@type":"Organization","name":"AI算力站","url":"https://www.tokenfind.cn/"},
           "publisher": {
             "@type": "Organization",
-            "name": "TokenNexus",
+            "name": "AI算力站",
             "url": "https://www.tokenfind.cn/",
             "logo": {"@type": "ImageObject", "url": "https://www.tokenfind.cn/images/logo.png"}
           },
@@ -92,7 +92,7 @@
     }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"></noscript></noscript>
     <style>
         :root { --neon-cyan: #00f0ff; --neon-purple: #b829dd; --dark-bg: #050508; --card-bg: rgba(10, 10, 18, 0.9); --card-border: rgba(0, 240, 255, 0.15); --text-primary: #ffffff; --text-secondary: #8b92a8; --accent-orange: #ff6b35; --accent-green: #00d68f; --accent-red: #ff3d71; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -174,7 +174,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <style>.st-top{margin-bottom:-80px}</style>
-</head>
+<link rel="alternate" type="application/rss+xml" title="AI算力站博客" href="/rss.xml"></head>
 <body>
     <header class="st-top"><div class="st-wrap"><div class="st-nav">
 <a class="st-logo" href="/"><span class="st-logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="4" fill="#fff"/><circle cx="9" cy="13" r="1.8" fill="#6d4aff"/><circle cx="15" cy="13" r="1.8" fill="#6d4aff"/><path d="M12 7V4M9 4h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="#ffd34d"/></svg></span><span>AI算力站<small>tokenfind.cn</small></span></a>
@@ -202,7 +202,7 @@
             </div>
         </header>
 
-        <img src="/images/prompt-caching-kv-cache-2026.jpg" alt="Prompt Caching KV Cache命中计费与AI API成本优化" class="article-featured-image" loading="lazy">
+        <img src="/images/prompt-caching-kv-cache-2026.jpg" alt="Prompt Caching KV Cache命中计费与AI API成本优化" class="article-featured-image" loading="lazy" decoding="async" width="2560" height="1440">
 
         <div class="article-content">
             <p>上个月帮一个做企业客服的团队做账单体检，翻出他们的API用量明细时，我注意到一个很扎心的现象：这家平均每天要处理近4万次对话的客服系统，每个月在"输入token"上花的钱，有一大半掉进了一个看似看不见的口袋——他们的系统提示词和客服话术库，加在一起有将近2万个token，但每一轮新的对话，模型都在为这2万个token重新付费。</p>
@@ -418,7 +418,7 @@
     </div>
 
     <footer class="footer">
-        <div class="footer-logo">TokenNexus</div>
+        <div class="footer-logo">AI算力站</div>
         <div class="footer-text">致力于打造最全面的全球 AI Token 导航平台</div>
         <div class="footer-links">
             <a href="/about">关于我们</a>

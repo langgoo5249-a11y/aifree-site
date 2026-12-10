@@ -1,6 +1,8 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
         <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#7c5cff">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
@@ -23,7 +25,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.tokenfind.cn/blog/ai-api-vision-image-token-cost-guide-2026">
 
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="TokenNexus">
+    <meta property="og:site_name" content="AI算力站">
     <meta property="og:title" content="一张图到底烧掉多少 Token？视觉 API 跨厂商计费机制拆解与图像降本清单">
     <meta property="og:description" content="用 OpenAI、Claude、Gemini 三家官方计费公式拆解图像如何被换算成 Token，附同图跨厂商实测对比表与图像降本清单。">
     <meta property="og:url" content="https://www.tokenfind.cn/blog/ai-api-vision-image-token-cost-guide-2026">
@@ -48,10 +50,10 @@
           "description": "用 OpenAI、Claude、Gemini 三家官方计费公式，拆解图像如何被换算成 Token，给出同图跨厂商实测对比表、图像降本清单与最容易踩的坑。",
           "image": "https://www.tokenfind.cn/images/og-vision-api-image-token-cost-guide-2026.jpg",
           "url": "https://www.tokenfind.cn/blog/ai-api-vision-image-token-cost-guide-2026",
-          "author": {"@type": "Organization", "name": "TokenNexus", "url": "https://www.tokenfind.cn/"},
+          "author": {"@type": "Organization", "name": "AI算力站", "url": "https://www.tokenfind.cn/"},
           "publisher": {
             "@type": "Organization",
-            "name": "TokenNexus",
+            "name": "AI算力站",
             "url": "https://www.tokenfind.cn/",
             "logo": {"@type": "ImageObject", "url": "https://www.tokenfind.cn/images/logo.png"}
           },
@@ -187,7 +189,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <style>.st-top{margin-bottom:-80px}</style>
-</head>
+<link rel="alternate" type="application/rss+xml" title="AI算力站博客" href="/rss.xml"></head>
 <body>
 <header class="st-top"><div class="st-wrap"><div class="st-nav">
 <a class="st-logo" href="/"><span class="st-logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="4" fill="#fff"/><circle cx="9" cy="13" r="1.8" fill="#6d4aff"/><circle cx="15" cy="13" r="1.8" fill="#6d4aff"/><path d="M12 7V4M9 4h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="#ffd34d"/></svg></span><span>AI算力站<small>tokenfind.cn</small></span></a>
@@ -219,7 +221,7 @@
             </div>
         </header>
 
-        <img src="/images/og-vision-api-image-token-cost-guide-2026.jpg" alt="视觉 API 图像被切分为 Token 计费块的示意" class="article-featured-image" loading="lazy">
+        <img src="/images/og-vision-api-image-token-cost-guide-2026.jpg" alt="视觉 API 图像被切分为 Token 计费块的示意" class="article-featured-image" loading="lazy" decoding="async" width="1200" height="630">
 
         <div class="article-content">
             <p>有做电商客服的团队复盘过一笔账：把商品原图（约 1500×1500）每次都带进多轮对话，一个月的 API 账单比只发文字翻了一倍多。他们一开始以为是模型贵，拉出 usage 才发现——<strong>图像 token 占了总输入的六成以上</strong>。这其实不是个例：视觉 / 图像 API 的成本，几乎全藏在"一张图被切成多少个 token"这个黑箱里。文本按字数估 token 还勉强靠谱，图像则完全看厂商的切块算法，差出几倍是常态。</p>
@@ -322,7 +324,7 @@
         </div>
     </div>
 <footer class="footer">
-        <div class="footer-logo">TokenNexus</div>
+        <div class="footer-logo">AI算力站</div>
         <div class="footer-text">致力于打造最全面的全球 AI Token 导航平台</div>
         <div class="footer-links">
             <a href="/about">关于我们</a>

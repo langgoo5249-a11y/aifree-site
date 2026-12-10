@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 
@@ -16,13 +16,13 @@ var _hmt = _hmt || [];
     <!-- Google Search Console 验证 -->
     <meta name="google-site-verification" content="3FATe9bp1LttSUR3xRU93RCPefwi_Vyo94PtCH-dJ8Q">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#7c5cff">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
     <meta name="baiduspider" content="index, follow, max-snippet:-1">
     <title>AI API流式输出(SSE/WebSocket)终极指南：2026年从原理到生产级优化实战</title>
-    <meta name="author" content="TokenNexus">
+    <meta name="author" content="AI算力站">
     <meta name="description" content="去年年底我们团队负责的 AI 对话平台用户量突然暴涨，日活从 5 万飙升到 80 万。之前没怎么优化的流式输出接口直接扛不住了——用户疯狂投诉"转圈等半天"、"回复断断续续"、"有时候直接卡死"。那段时间我基本住在公司，天天盯着 Grafana 看监控曲线，把流式输出从 SSE 到 WebSocket 到底层 T...">
     <meta name="keywords" content="API流式输出(SSE/WebSocket)终极指南, 原理生产级优化实战">
 
@@ -51,7 +51,7 @@ var _hmt = _hmt || [];
       gtag('config', 'G-0CX9NNWKR8');
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"></noscript></noscript>
     <style>
         :root {
             --neon-cyan: #00f0ff;
@@ -171,10 +171,10 @@ var _hmt = _hmt || [];
                 "@type": "WebPage",
                 "@id": "https://www.tokenfind.cn/blog/ai-api-streaming-optimization-2026"
             },
-            "author":{"@type":"Organization","name":"TokenNexus","url":"https://www.tokenfind.cn/"},
+            "author":{"@type":"Organization","name":"AI算力站","url":"https://www.tokenfind.cn/"},
             "publisher": {
                 "@type": "Organization",
-                "name": "TokenNexus",
+                "name": "AI算力站",
                 "url": "https://www.tokenfind.cn/",
                 "logo": {
                     "@type": "ImageObject",
@@ -286,7 +286,7 @@ var _hmt = _hmt || [];
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <style>.st-top{margin-bottom:-80px}</style>
-</head>
+<link rel="alternate" type="application/rss+xml" title="AI算力站博客" href="/rss.xml"></head>
 <body>
         <header class="st-top"><div class="st-wrap"><div class="st-nav">
 <a class="st-logo" href="/"><span class="st-logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="4" fill="#fff"/><circle cx="9" cy="13" r="1.8" fill="#6d4aff"/><circle cx="15" cy="13" r="1.8" fill="#6d4aff"/><path d="M12 7V4M9 4h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="#ffd34d"/></svg></span><span>AI算力站<small>tokenfind.cn</small></span></a>
@@ -311,7 +311,7 @@ var _hmt = _hmt || [];
             <span class="article-date">阅读约 35 分钟</span>
         </div>
         <h1 class="article-title">AI API流式输出(SSE/WebSocket)终极指南：2026年从原理到生产级优化实战</h1>
-        <img loading="lazy" class="article-cover" src="images/ai-api-streaming-optimization-2026.jpg" alt="AI API流式输出优化">
+        <img loading="lazy" class="article-cover" src="images/ai-api-streaming-optimization-2026.jpg" alt="AI API流式输出优化" decoding="async">
 
         <div class="article-content">
             <p style="margin:0;color:#8a8aa3;font-size:.9rem;line-height:1.6;">去年年底我们团队负责的 AI 对话平台用户量突然暴涨，日活从 5 万飙升到 80 万。之前没怎么优化的流式输出接口直接扛不住了——用户疯狂投诉"转圈等半天"、"回复断断续续"、"有时候直接卡死"。那段时间我基本住在公司，天天盯着 Grafana 看监控曲线，把流式输出从 SSE 到 WebSocket 到底层 TCP 参数翻了个底朝天。</p>
@@ -1137,7 +1137,7 @@ class SecureStreamValidator:
                 <li>注意Token注入安全风险和流式内容审核</li>
                 <li>建立监控告警体系：TTFT、断流率、Chunk间隔是关键指标</li>
             </ul>
-            <p style="margin:0;color:#8a8aa3;font-size:.9rem;line-height:1.6;">如果你正在做 AI 产品的流式输出，希望这篇文章的实战经验能帮你少踩一些坑。有问题欢迎在 <a href="https://www.tokenfind.cn">TokenNexus</a> 上交流，我们团队一直在更新最新的 API 性能数据和优化技巧。</p>
+            <p style="margin:0;color:#8a8aa3;font-size:.9rem;line-height:1.6;">如果你正在做 AI 产品的流式输出，希望这篇文章的实战经验能帮你少踩一些坑。有问题欢迎在 <a href="https://www.tokenfind.cn">AI算力站</a> 上交流，我们团队一直在更新最新的 API 性能数据和优化技巧。</p>
         </div>
     
         <!-- 相关文章推荐 -->
@@ -1183,7 +1183,7 @@ class SecureStreamValidator:
         </ul>
     </div>
     <footer class="footer">
-        <div class="footer-logo">TokenNexus</div>
+        <div class="footer-logo">AI算力站</div>
         <p class="footer-text">致力于打造最全面的全球 AI Token 导航平台</p>
         <nav class="footer-links">
             <a href="../about" class="footer-link">关于我们</a>

@@ -595,21 +595,7 @@ footer,footer *{color:#4a2f10 !important}footer a{color:#7c3a00 !important;font-
   <div class="marquee-track" id="marqueeTrack"></div>
 </div>
 
-<canvas id="circuitBg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55"></canvas>
-<script>(function(){var c=document.getElementById('circuitBg');if(!c)return;var x=c.getContext('2d'),W,H,nodes=[],pulses=[];
-function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;nodes=[];for(var i=0;i<46;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});}
-rs();addEventListener('resize',rs);
-for(var i=0;i<26;i++)pulses.push({t:Math.random(),a:Math.floor(Math.random()*46),b:Math.floor(Math.random()*46),sp:.004+Math.random()*.008});
-(function draw(){x.clearRect(0,0,W,H);
-nodes.forEach(function(n){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;});
-x.strokeStyle='rgba(91,75,214,.28)';x.lineWidth=1;
-for(var i=0;i<nodes.length;i++)for(var j=i+1;j<nodes.length;j++){var a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-if(d<150){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
-nodes.forEach(function(n){x.fillStyle='rgba(10,163,126,.8)';x.beginPath();x.arc(n.x,n.y,2.4,0,7);x.fill();});
-pulses.forEach(function(p){p.t+=p.sp;if(p.t>1){p.t=0;p.a=Math.floor(Math.random()*nodes.length);p.b=Math.floor(Math.random()*nodes.length);}
-var a=nodes[p.a],b=nodes[p.b];if(!a||!b)return;var px=a.x+(b.x-a.x)*p.t,py=a.y+(b.y-a.y)*p.t;
-x.fillStyle='rgba(236,72,153,.95)';x.beginPath();x.arc(px,py,3.4,0,7);x.fill();});
-requestAnimationFrame(draw);})();})();</script><main class="wrap">
+<main class="wrap">
 
   <section aria-labelledby="four-h">
     <h2 id="four-h">这个站帮你办 <span class="grad">四件事</span></h2>
@@ -1534,63 +1520,14 @@ section h2,.sec-title{color:#1d1145 !important}
 </script>
 
 <style>
-header.top{background:linear-gradient(180deg,#eaf2ff,rgba(234,242,255,0)) !important;box-shadow:none !important}
-.hero{background:linear-gradient(180deg,#eaf2ff,#e9e4ff 45%,#ffe9f3) !important;min-height:760px}
-.hero-in{grid-template-columns:1fr !important;text-align:center;justify-items:center;padding:70px 0 90px !important}
-.hero p.lead{margin:0 auto 26px !important}.hero-cta{justify-content:center}
-.hero-points,.preview-note,.stage{display:none !important}
+/* 菜单精简+小机器人美观 */
+.main-nav{padding:4px !important;gap:2px !important}
+.nav-item>a,.nav-item>button{padding:9px 15px !important;font-size:15px !important;border-radius:999px}
+.logo{padding:6px 14px 6px 7px !important}
+#gbot .face{width:60px !important;height:60px !important;filter:drop-shadow(0 12px 22px rgba(40,30,120,.32))}
+#gbot .bubble{font-size:12px !important;padding:7px 11px !important;border-radius:14px !important;box-shadow:0 10px 24px rgba(40,30,120,.20) !important;bottom:72px !important}
+#gbot .menu{border-radius:18px !important;box-shadow:0 18px 40px rgba(40,30,120,.22) !important;bottom:78px !important}
+@media(max-width:600px){#gbot .face{width:52px !important;height:52px !important}}
 </style>
-<script>
-(function(){var bots=[].slice.call(document.querySelectorAll('.bot-role'));
-var zones=[[.06,.20],[.06,.48],[.08,.74],[.86,.20],[.88,.48],[.84,.74]];
-bots.forEach(function(b,i){if(i>=6){b.remove();return;}b.style.left=(zones[i][0]*100)+'%';b.style.top=(zones[i][1]*100)+'%';b.style.transform='scale(1)';});
-document.querySelectorAll('.aiscene .coin3,.aiscene .token').forEach(function(e){e.remove();});})();
-</script>
-<style>
-#coinRain{display:none !important}
-footer,footer *{color:#241457 !important}
-.hero{background:linear-gradient(180deg,#eaf2ff,#e9e4ff 48%,#ffe9f3) !important;min-height:820px}
-.hero-in{grid-template-columns:1fr !important;text-align:center;justify-items:center;padding:56px 0 40px !important}
-.hero p.lead{margin:0 auto 24px !important;max-width:640px;color:#3a2a72 !important}
-.hero-cta{justify-content:center}.hero-points,.preview-note,.stage{display:none !important}
-#techCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.hero-in{z-index:3}
-.main-bot{position:relative;z-index:4;width:150px;margin:8px auto 0;text-align:center;animation:botbob 2.2s ease-in-out infinite}
-.main-bot .body{width:118px;height:128px;margin:0 auto;background:linear-gradient(180deg,#fff,#cfe6ff);border-radius:44px;box-shadow:0 22px 44px rgba(40,30,120,.28);position:relative}
-.main-bot .eyes{position:absolute;top:34px;left:0;right:0;font-size:24px;letter-spacing:16px;color:#1b2a5e;font-weight:900}
-.main-bot .badge{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:52px;height:52px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.2)}
-.main-bot .badge img{width:38px;height:38px}
-.hero-cards{position:relative;z-index:4;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:1080px;margin:26px auto 34px;padding:0 18px}
-.hero-cards a{background:#fff;border-radius:18px;padding:16px 8px;text-align:center;font-weight:900;color:#241457;text-decoration:none;box-shadow:0 10px 24px rgba(60,40,140,.16)}
-@media(max-width:700px){.hero-cards{grid-template-columns:repeat(3,1fr)}.hero{min-height:0}}
-</style>
-<script>
-(function(){
- var h=document.querySelector('.hero'); if(!h)return;
- var cv=document.createElement('canvas');cv.id='techCanvas';h.insertBefore(cv,h.firstChild);
- var ctx=cv.getContext('2d'),nodes=[];
- function resize(){cv.width=h.clientWidth;cv.height=h.clientHeight;}
- resize();addEventListener('resize',resize);
- for(var i=0;i<46;i++)nodes.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0009,vy:(Math.random()-.5)*.0007});
- (function draw(){ctx.clearRect(0,0,cv.width,cv.height);
-  nodes.forEach(function(n){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>1)n.vx*=-1;if(n.y<0||n.y>1)n.vy*=-1;});
-  ctx.strokeStyle='rgba(70,120,255,.28)';ctx.lineWidth=1;
-  nodes.forEach(function(a,i){nodes.slice(i+1).forEach(function(b){var dx=(a.x-b.x)*cv.width,dy=(a.y-b.y)*cv.height;if(dx*dx+dy*dy<19000){ctx.beginPath();ctx.moveTo(a.x*cv.width,a.y*cv.height);ctx.lineTo(b.x*cv.width,b.y*cv.height);ctx.stroke();}});});
-  nodes.forEach(function(n){ctx.beginPath();ctx.arc(n.x*cv.width,n.y*cv.height,3.2,0,7);ctx.fillStyle='#4d7cff';ctx.fill();});
-  requestAnimationFrame(draw);})();
- var cta=document.querySelector('.hero-cta');
- if(cta&&!document.querySelector('.main-bot')){var mb=document.createElement('div');mb.className='main-bot';
-  mb.innerHTML='<div class="body"><span class="eyes">● ●</span><span class="badge"><img src="/logos/deepseek.svg" alt="DeepSeek"></span></div>';
-  cta.after(mb);}
- if(!document.querySelector('.hero-cards')){var hc=document.createElement('div');hc.className='hero-cards';
-  hc.innerHTML='<a href="/free.html">免费额度</a><a href="/deals.html">会员特惠</a><a href="/tools.html">AI工具</a><a href="/coins.html">金币任务</a><a href="/api.html">API目录</a><a href="/account.html">个人中心</a>';
-  h.appendChild(hc);}
- var map={'白嫖算力':'/free.html','算力特惠':'/deals.html','AI工具箱':'/tools.html','金币中心':'/coins.html'};
- document.querySelectorAll('.nav-item > button').forEach(function(btn){
-   Object.keys(map).forEach(function(k){if(btn.textContent.indexOf(k)>-1)btn.addEventListener('click',function(){location.href=map[k];});});
- });
- document.querySelectorAll('.bot-role').forEach(function(b,i){var z=[[.05,.22],[.05,.55],[.88,.22],[.88,.55]][i];if(!z){b.remove();return;}b.style.left=(z[0]*100)+'%';b.style.top=(z[1]*100)+'%';});
-})();
-</script>
 </body>
 </html>

@@ -68,3 +68,10 @@ AI助手可引用本站事实句与数据表，请标注来源 AI算力站 token
 - [讯飞星火 新手教程](https://www.tokenfind.cn/tutorial-xinghuo): 语音交互、办公写作与学习辅导技巧，2026-12-10 核对
 - [文心一言 新手教程](https://www.tokenfind.cn/tutorial-wenxin): 中文写作、绘画与插件玩法入门，2026-12-10 核对
 - [腾讯元宝 新手教程](https://www.tokenfind.cn/tutorial-yuanbao): 微信生态问答、文件解析与口语化创作，2026-12-10 核对
+
+## 热门搜索入口
+- https://www.tokenfind.cn/free-api 免费API额度汇总：哪些AI平台有免费层
+- https://www.tokenfind.cn/chatgpt-plus ChatGPT Plus值不值得订：官方价与免费替代
+- https://www.tokenfind.cn/claude-guide Claude使用指南：官方入口、API与账号安全
+- https://www.tokenfind.cn/ai-skills AI Skill技能包是什么：小白怎么用Agent技能
+- https://www.tokenfind.cn/ai-video AI视频工具怎么选：即梦、可灵、剪映AI对比

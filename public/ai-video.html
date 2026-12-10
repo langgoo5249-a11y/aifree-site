@@ -27,7 +27,7 @@ details{border-bottom:1px solid #e3e8f5;padding:12px 0}summary{font-weight:800;c
 footer{background:linear-gradient(90deg,#ffe4ec,#fff3c4);text-align:center;padding:28px 18px;color:#5a4a2a;font-size:14px}
 #toTop{position:fixed;right:18px;bottom:110px;z-index:999;width:46px;height:46px;border:none;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#14b8a6);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(124,92,255,.4);display:none}
 @media(max-width:640px){.hero{padding:26px 18px}.card{padding:18px}}
-</style></head><body>
+</style><link rel="stylesheet" href="/enhance.css"></head><body>
 <header class="top"><div class="in"><a class="logo" href="/">AI算力站</a><a href="/free">免费领算力</a><a href="/deals">算力特惠</a><a href="/tools">AI工具箱</a><a href="/api">API目录</a><a href="/tutorials">教程中心</a><a href="/account">个人中心</a></div></header>
 <main class="wrap">
 <section class="hero"><h1>AI视频工具对比：即梦、可灵、剪映怎么选</h1><p>生成画面、生成视频、剪辑成片是三件事。选对工具，比堆提示词重要。</p></section>
@@ -47,4 +47,4 @@ footer{background:linear-gradient(90deg,#ffe4ec,#fff3c4);text-align:center;paddi
 <script>addEventListener("scroll",()=>{document.getElementById("toTop").style.display=scrollY>400?"block":"none"});document.getElementById("toTop").onclick=()=>scrollTo({top:0,behavior:"smooth"});function decide(){var s=document.getElementById('step').value,r=document.getElementById('result');
 var m={img:'先用即梦生成画面，定好风格再图生视频。',vid:'即梦与可灵同脚本各生成一次，对比质感与稳定性再选。',edit:'直接剪映成片：自动字幕+配音+模板，效率最高。'};
 r.textContent=m[s]}</script>
-</body></html>
+<script src="/enhance.js" defer></script></body></html>

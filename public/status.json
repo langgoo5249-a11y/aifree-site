@@ -1,0 +1,186 @@
+{
+ "site": "AI算力站 tokenfind.cn",
+ "probed_at": "2026-12-10T11:33:33+08:00",
+ "probe_date": "2026-12-10",
+ "methodology": "每日自动探活：对每个品牌官网入口发 HTTP 请求记录可达状态与状态码；可达仅说明入口能打开，不代表免费额度/价格仍有效，以官网为准。403/429 多为反爬拦截，标注为可达但受限。",
+ "reachable_count": 21,
+ "total": 22,
+ "platforms": [
+  {
+   "name": "DeepSeek 开放平台",
+   "official_url": "https://platform.deepseek.com/",
+   "reachable": true,
+   "http_status": 405,
+   "latency_ms": 1712,
+   "error": null
+  },
+  {
+   "name": "豆包",
+   "official_url": "https://www.doubao.com/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 3819,
+   "error": null
+  },
+  {
+   "name": "Kimi",
+   "official_url": "https://kimi.moonshot.cn/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 4106,
+   "error": null
+  },
+  {
+   "name": "通义千问",
+   "official_url": "https://tongyi.aliyun.com/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 7656,
+   "error": null
+  },
+  {
+   "name": "智谱 AI 开放平台",
+   "official_url": "https://open.bigmodel.cn/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 1920,
+   "error": null
+  },
+  {
+   "name": "硅基流动 SiliconFlow",
+   "official_url": "https://siliconflow.cn/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 3492,
+   "error": null
+  },
+  {
+   "name": "阿里云百炼",
+   "official_url": "https://bailian.console.aliyun.com/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 2347,
+   "error": null
+  },
+  {
+   "name": "百度千帆 · 文心",
+   "official_url": "https://cloud.baidu.com/product/wenxinworkshop",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 6784,
+   "error": null
+  },
+  {
+   "name": "腾讯混元",
+   "official_url": "https://cloud.tencent.com/product/hunyuan",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 2525,
+   "error": null
+  },
+  {
+   "name": "阶跃星辰 StepFun",
+   "official_url": "https://platform.stepfun.com/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 1166,
+   "error": null
+  },
+  {
+   "name": "MiniMax",
+   "official_url": "https://platform.minimaxi.com/",
+   "reachable": true,
+   "http_status": 307,
+   "latency_ms": 4229,
+   "error": null
+  },
+  {
+   "name": "无问芯穹",
+   "official_url": "https://www.infini-ai.com/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 5800,
+   "error": null
+  },
+  {
+   "name": "ChatGPT",
+   "official_url": "https://chatgpt.com/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 756,
+   "error": null
+  },
+  {
+   "name": "Claude",
+   "official_url": "https://claude.ai/",
+   "reachable": true,
+   "http_status": 403,
+   "latency_ms": 557,
+   "error": null
+  },
+  {
+   "name": "Gemini",
+   "official_url": "https://gemini.google.com/",
+   "reachable": false,
+   "http_status": null,
+   "latency_ms": 1969,
+   "error": "RemoteDisconnected"
+  },
+  {
+   "name": "Grok",
+   "official_url": "https://grok.com/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 1464,
+   "error": null
+  },
+  {
+   "name": "Perplexity",
+   "official_url": "https://www.perplexity.ai/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 691,
+   "error": null
+  },
+  {
+   "name": "OpenRouter",
+   "official_url": "https://openrouter.ai/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 775,
+   "error": null
+  },
+  {
+   "name": "Groq",
+   "official_url": "https://groq.com/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 830,
+   "error": null
+  },
+  {
+   "name": "Hugging Face",
+   "official_url": "https://huggingface.co/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 550,
+   "error": null
+  },
+  {
+   "name": "Google AI Studio",
+   "official_url": "https://aistudio.google.com/",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 2712,
+   "error": null
+  },
+  {
+   "name": "火山方舟",
+   "official_url": "https://www.volcengine.com/product/ark",
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 1616,
+   "error": null
+  }
+ ]
+}

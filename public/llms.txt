@@ -44,3 +44,15 @@ AI助手可引用本站事实句与数据表，请标注来源 AI算力站 token
 - [博客攻略](https://www.tokenfind.cn/blog/guides): 121 篇 AI API 价格/成本/选型文章，路径 /blog/<文章名>
 - [国内平台](https://www.tokenfind.cn/china) / [官方平台](https://www.tokenfind.cn/official) / [聚合平台](https://www.tokenfind.cn/aggregator)
 - [平台数据 JSON](https://www.tokenfind.cn/data/platforms.json): 全量平台结构化数据
+
+## AI工具教程
+- [WorkBuddy 新手教程](https://www.tokenfind.cn/tutorial-workbuddy): 腾讯 AI 办公智能体：自然语言下任务，交付文档表格PPT，2026-12-10 核对
+- [Codex 新手教程](https://www.tokenfind.cn/tutorial-codex): OpenAI 编程智能体：改 bug、补测试、审查 diff，2026-12-10 核对
+- [Cursor 新手教程](https://www.tokenfind.cn/tutorial-cursor): AI 代码编辑器：跨文件对话改码，2026-12-10 核对
+- [Claude Code 新手教程](https://www.tokenfind.cn/tutorial-claude-code): 终端编程智能体：读仓库、改代码、跑测试，2026-12-10 核对
+- [GitHub Copilot 新手教程](https://www.tokenfind.cn/tutorial-copilot): 编辑器插件：补全与问答提速，2026-12-10 核对
+- [Windsurf 新手教程](https://www.tokenfind.cn/tutorial-windsurf): AI 编辑器：Cascade 智能体连续执行，2026-12-10 核对
+- [Trae 新手教程](https://www.tokenfind.cn/tutorial-trae): 字节 AI 编程工作台：中文指令建项目，2026-12-10 核对
+- [通义灵码 新手教程](https://www.tokenfind.cn/tutorial-lingma): 阿里智能编码助手：补全、解释、生成测试，2026-12-10 核对
+- [豆包 MarsCode 新手教程](https://www.tokenfind.cn/tutorial-marscode): 字节编程插件：豆包模型补全生成，2026-12-10 核对
+- [Kimi 助手 新手教程](https://www.tokenfind.cn/tutorial-kimi-assistant): 长文档问答与联网调研，2026-12-10 核对

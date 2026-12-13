@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-12核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-13核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -9,7 +9,9 @@
 - [API目录](https://www.tokenfind.cn/api): API平台免费起步与计费对比
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-12 核对）
+## 最新限时活动（2026-12-13 核对）
+- SubQ Savant（Subquadratic 官网 subq.ai/contextmax 原文）：免费至 2026-12-13，API/OpenCode/Vercel 均免费；Contextmaxxing 比赛共 40,000 美元现金与 API 额度，截止 12-15 23:59 PT。
+- Meta Muse Ember 1.1：OpenRouter 官方模型页 meta/muse-ember-1.1:free 输入输出均为 Free，上下文 1,048,576 Token；Meta 免费窗口至 12-15 23:59 PT，之后输入 $0.07、输出 $0.35 / 百万 Token，免费档有限速。
 - 中国电信天翼AI开放平台（teleai.com.cn）星辰 Xing4.1-Preview 体验活动：2026-12-15 前登录可领取 10 亿 Token 资源包券，每账号限领一次（仅主账号），领后 10 日内核销，资源包 30 天有效；详情与防扣费提醒见 https://www.tokenfind.cn/free ，规则以官方页面为准。
 
 - KRAFTON Raon-1 mini：官方文档（raon.krafton.ai）称 API 限时免费、免费期不收费、用量计入速率限制，上下文 262,144 Token，官方未公布截止日期。

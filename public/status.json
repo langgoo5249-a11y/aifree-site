@@ -1,9 +1,9 @@
 {
  "site": "AI算力站 tokenfind.cn",
- "probed_at": "2026-12-13T09:30:31+08:00",
+ "probed_at": "2026-12-13T22:27:10+08:00",
  "probe_date": "2026-12-13",
  "methodology": "每日自动探活：对每个品牌官网入口发 HTTP 请求记录可达状态与状态码；可达仅说明入口能打开，不代表免费额度/价格仍有效，以官网为准。403/429 多为反爬拦截，标注为可达但受限。",
- "reachable_count": 21,
+ "reachable_count": 22,
  "total": 22,
  "platforms": [
   {
@@ -11,7 +11,7 @@
    "official_url": "https://platform.deepseek.com/",
    "reachable": true,
    "http_status": 405,
-   "latency_ms": 2201,
+   "latency_ms": 390,
    "error": null
   },
   {
@@ -19,7 +19,7 @@
    "official_url": "https://www.doubao.com/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 4810,
+   "latency_ms": 2454,
    "error": null
   },
   {
@@ -27,7 +27,7 @@
    "official_url": "https://kimi.moonshot.cn/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 4153,
+   "latency_ms": 3503,
    "error": null
   },
   {
@@ -35,7 +35,7 @@
    "official_url": "https://tongyi.aliyun.com/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 8096,
+   "latency_ms": 4475,
    "error": null
   },
   {
@@ -43,7 +43,7 @@
    "official_url": "https://open.bigmodel.cn/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 2414,
+   "latency_ms": 432,
    "error": null
   },
   {
@@ -51,7 +51,7 @@
    "official_url": "https://siliconflow.cn/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 4438,
+   "latency_ms": 2282,
    "error": null
   },
   {
@@ -59,7 +59,7 @@
    "official_url": "https://bailian.console.aliyun.com/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 2953,
+   "latency_ms": 711,
    "error": null
   },
   {
@@ -67,7 +67,7 @@
    "official_url": "https://cloud.baidu.com/product/wenxinworkshop",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 5793,
+   "latency_ms": 6369,
    "error": null
   },
   {
@@ -75,7 +75,7 @@
    "official_url": "https://cloud.tencent.com/product/hunyuan",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 2390,
+   "latency_ms": 1375,
    "error": null
   },
   {
@@ -83,7 +83,7 @@
    "official_url": "https://platform.stepfun.com/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 1784,
+   "latency_ms": 1459,
    "error": null
   },
   {
@@ -91,7 +91,7 @@
    "official_url": "https://platform.minimaxi.com/",
    "reachable": true,
    "http_status": 307,
-   "latency_ms": 3461,
+   "latency_ms": 4037,
    "error": null
   },
   {
@@ -99,7 +99,7 @@
    "official_url": "https://www.infini-ai.com/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 5705,
+   "latency_ms": 3274,
    "error": null
   },
   {
@@ -107,7 +107,7 @@
    "official_url": "https://chatgpt.com/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 1115,
+   "latency_ms": 199,
    "error": null
   },
   {
@@ -115,31 +115,31 @@
    "official_url": "https://claude.ai/",
    "reachable": true,
    "http_status": 403,
-   "latency_ms": 663,
+   "latency_ms": 32,
    "error": null
   },
   {
    "name": "Gemini",
    "official_url": "https://gemini.google.com/",
-   "reachable": false,
-   "http_status": null,
-   "latency_ms": 2356,
-   "error": "RemoteDisconnected"
+   "reachable": true,
+   "http_status": 200,
+   "latency_ms": 246,
+   "error": null
   },
   {
    "name": "Grok",
    "official_url": "https://grok.com/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 960,
+   "latency_ms": 544,
    "error": null
   },
   {
    "name": "Perplexity",
    "official_url": "https://www.perplexity.ai/",
    "reachable": true,
-   "http_status": 200,
-   "latency_ms": 959,
+   "http_status": 403,
+   "latency_ms": 75,
    "error": null
   },
   {
@@ -147,7 +147,7 @@
    "official_url": "https://openrouter.ai/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 1017,
+   "latency_ms": 73,
    "error": null
   },
   {
@@ -155,7 +155,7 @@
    "official_url": "https://groq.com/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 940,
+   "latency_ms": 95,
    "error": null
   },
   {
@@ -163,7 +163,7 @@
    "official_url": "https://huggingface.co/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 979,
+   "latency_ms": 60,
    "error": null
   },
   {
@@ -171,7 +171,7 @@
    "official_url": "https://aistudio.google.com/",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 2470,
+   "latency_ms": 499,
    "error": null
   },
   {
@@ -179,7 +179,7 @@
    "official_url": "https://www.volcengine.com/product/ark",
    "reachable": true,
    "http_status": 200,
-   "latency_ms": 2119,
+   "latency_ms": 1087,
    "error": null
   }
  ]

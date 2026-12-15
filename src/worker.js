@@ -69,6 +69,30 @@ async function handleApi(request, env) {
   }
 }
 
+
+// 内链枢纽注入（2026-12-15 收录优化）：博客/平台/教程页服务端回链核心页与教程，
+// 爬虫在初始 HTML 即可见，解决旧页孤岛、权重不回流核心页的问题。
+const HUB_TUTORIALS = [
+  ["/tutorial-deepseek","DeepSeek新手教程"],["/tutorial-doubao","豆包新手教程"],
+  ["/tutorial-kimi","Kimi新手教程"],["/tutorial-qwen","通义千问新手教程"],
+  ["/tutorial-chatgpt","ChatGPT新手教程"],["/tutorial-claude","Claude新手教程"],
+  ["/tutorial-gemini","Gemini新手教程"],["/tutorial-cursor","Cursor新手教程"],
+  ["/tutorial-codex","Codex新手教程"],["/tutorial-claude-code","Claude Code新手教程"],
+  ["/tutorial-workbuddy","WorkBuddy新手教程"],["/tutorial-jimeng","即梦AI新手教程"],
+  ["/tutorial-kling","可灵AI新手教程"],["/tutorial-free-quota","免费额度领取全攻略"],
+  ["/tutorial-api-first-call","API第一次调用教程"],["/tutorial-siliconflow","硅基流动新手教程"],
+];
+function hubHtml(path) {
+  let h = 0; for (const c of path) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const tuts = Array.from({length: 8}, (_, i) => HUB_TUTORIALS[(h + i * 2) % HUB_TUTORIALS.length])
+    .map(([u, t]) => `<a href="${u}">${t}</a>`).join(" · ");
+  return `<section class="seo-hub" aria-label="站内导航" style="max-width:1120px;margin:36px auto;padding:22px 18px;background:#fff;border:1px solid #e3e8f5;border-radius:20px;font-family:system-ui,sans-serif">`
+    + `<h2 style="margin:0 0 10px;font-size:1.15rem">AI算力站核心入口</h2>`
+    + `<p style="line-height:2;margin:0 0 8px"><a href="/">AI算力站首页</a> · <a href="/free">免费领算力</a> · <a href="/deals">算力特惠</a> · <a href="/tools">AI工具箱</a> · <a href="/coins">金币中心</a> · <a href="/api">API目录</a> · <a href="/tutorials">教程中心</a> · <a href="/downloads">AI工具下载</a> · <a href="/free-api">免费API额度</a> · <a href="/chatgpt-plus">ChatGPT Plus值不值得订</a> · <a href="/claude-guide">Claude使用指南</a> · <a href="/ai-skills">AI技能包</a> · <a href="/ai-video">AI视频工具对比</a></p>`
+    + `<h3 style="margin:14px 0 8px;font-size:1rem">热门AI新手教程</h3>`
+    + `<p style="line-height:2;margin:0">${tuts} · <a href="/tutorials">全部36篇教程</a></p></section>`;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -108,6 +132,15 @@ export default {
     // API 接口与预览域名禁止收录，避免重复内容。
     if (host.endsWith(".workers.dev") || path.startsWith("/api/")) {
       headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    const isHtml = (headers.get("Content-Type") || "").includes("text/html");
+    const hubPath = path.startsWith("/blog/") || path.startsWith("/platform/") || path.startsWith("/tutorial-");
+    if (request.method === "GET" && response.status === 200 && isHtml && hubPath) {
+      headers.delete("Content-Length");
+      const res = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+      return new HTMLRewriter()
+        .on("body", { element(el) { el.append(hubHtml(path), { html: true }); } })
+        .transform(res);
     }
     return new Response(response.body, {
       status: response.status,

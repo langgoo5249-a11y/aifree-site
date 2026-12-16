@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-15核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-16核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -9,15 +9,18 @@
 - [API目录](https://www.tokenfind.cn/api): API平台免费起步与计费对比
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-15 核对）
-- packet.ai Token Factory（官方 packet.ai/token-factory-free 与计费文档）：DeepSeek-V4.1-Flash-NVFP4、MiniMax-M3.1-Flash、Qwen2.5-1.5B-Instruct 三模型输入输出全 $0，2026-12-16 00:00 UTC（北京时间12月16日08:00）前用量不扣钱包，之后按每百万 Token 计费（DeepSeek $0.23/$0.85、MiniMax $0.15/$0.60、Qwen $0.10/$0.10）；无需信用卡，需邮箱加手机号验证，OpenAI 兼容 Base URL 为 https://api.packet.ai/v1。
+## 最新限时活动（2026-12-16 核对）
+- ScaleDown（官方 2026-12-15 公告与官网 scaledown.ai）：Classify、Extract、Summarize、Compress、Tool Calling 五款单任务模型在 ScaleDown API 免费且不限量至 2026-12-31，Tool Calling 在 OpenRouter/Vercel 亦限时免费、其余模型在两网关输入 $0.05/百万 Token 输出免费；官网常设口径新账号 5000 万免费起步 Token、无需信用卡、1M 上下文。单任务模型不是通用聊天模型。
+- TRAE Kuka-T（TRAE 官方文档 docs.trae.cn/ide_kuka-t-model-two-week-free-trial.md）：2026-12-03 12:00 至 12-17 12:00 北京时间，个人版全体用户每日使用限额内 0 积分、不消耗套餐额度，企业版不参与；官方未公布每日次数上限，同账号多设备共用、每日 0 点重置不累计。
+- 云知声 U Plan Free（官方文档 maas.unisound.com/docs/token-plan/overview）：每周 2500 积分、5 小时动态窗口 500 积分，可用 U2-Flash/U2-Med 等 U-Model 系列，另有 U2-ASR 8 小时、U2-TTS 4 万字、U2-OCR 与 U2-OCR-Med 各 737.5 万 Token、U2-RadiMed 47.5 万 Token 赠额；周积分每 7 天刷新不累积，官方估算缓存命中 90% 以上约 6068 万 Token/周（估算非保底），官方未公布截止日。
+- packet.ai Token Factory（官方 packet.ai/token-factory-free 与计费文档）：DeepSeek-V4.1-Flash-NVFP4、MiniMax-M3.1-Flash、Qwen2.5-1.5B-Instruct 三模型输入输出全 $0，2026-12-16 00:00 UTC（北京时间12月16日08:00）前用量不扣钱包，之后按每百万 Token 计费（该全免费窗口已于 2026-12-16 08:00 北京时间结束）（DeepSeek $0.23/$0.85、MiniMax $0.15/$0.60、Qwen $0.10/$0.10）；无需信用卡，需邮箱加手机号验证，OpenAI 兼容 Base URL 为 https://api.packet.ai/v1。
 - 商汤 SenseNova 6.9 Flash（商汤官方 2026-12-14 发布）：API 每百万 Token 输入 1 元、输出 4 元、缓存命中输入 0.1 元；SenseNova Token Plan 注册用户可限时免费体验，官方未公布限免截止日与具体额度，入口 platform.sensenova.cn/docs。
 - Qoder Bot（Qoder 官方活动文档 docs.qoder.cn/en/events/qbot）：Qoder CN 个人/团队/企业订阅用户领 1000 Bot Credits，领取与使用均至 2026-12-17 23:59 北京时间，仅限 Bot 自行执行任务，企业版须管理员先启用，免费档不在范围内。
 - 腾讯云 TokenHub 新人免费体验包（腾讯云官方文档 2026-12-07 更新）：每主账号一次，所有语言模型与多模态理解模型各 100 万 Tokens、有效期 1 年，活动截至 2026-12-31；模型广场「新用户福利免费体验」领取，免费额度用尽且未开后付费时服务自动停止。
 - AMD AI 开发者计划（AMD 官方 developer.amd.com/cloud-credit）：会员可申请 100 美元 AMD Instinct Developer Cloud 额度、约合 50 小时，激活后 30 天有效，须经资格审核，官方未公布截止日；另有 Token Lab 5 点免费点数。
 - SubQ Savant（Subquadratic 官网 subq.ai/contextmax 原文）：免费至 2026-12-13（已结束），API/OpenCode/Vercel 均免费；Contextmaxxing 比赛共 40,000 美元现金与 API 额度，截止 12-15 23:59 PT。
 - Meta Muse Ember 1.1：OpenRouter 官方模型页 meta/muse-ember-1.1:free 输入输出均为 Free，上下文 1,048,576 Token；Meta 免费窗口至 12-15 23:59 PT，之后输入 $0.07、输出 $0.35 / 百万 Token，免费档有限速。
-- 中国电信天翼AI开放平台（teleai.com.cn）星辰 Xing4.1-Preview 体验活动：2026-12-15 前登录可领取 10 亿 Token 资源包券，每账号限领一次（仅主账号），领后 10 日内核销，资源包 30 天有效；详情与防扣费提醒见 https://www.tokenfind.cn/free ，规则以官方页面为准。
+- 中国电信天翼AI开放平台（teleai.com.cn）星辰 Xing4.1-Preview 体验活动：2026-12-15 前登录可领取 10 亿 Token 资源包券（领券已截止，已领券需 10 日内核销），每账号限领一次（仅主账号），领后 10 日内核销，资源包 30 天有效；详情与防扣费提醒见 https://www.tokenfind.cn/free ，规则以官方页面为准。
 
 - KRAFTON Raon-1 mini：官方文档（raon.krafton.ai）称 API 限时免费、免费期不收费、用量计入速率限制，上下文 262,144 Token，官方未公布截止日期。
 - 阿里云百炼新人免费额度（阿里云帮助中心原文）：首次开通自动发放，每模型通常 100 万 Token、相互独立，有效期 90 天，仅华北2（北京）地域，需实名认证；用完默认转按量付费，可开启「免费额度用完即停」。

@@ -144,9 +144,13 @@ export default {
           const c = el.getAttribute("content");
           if (c && c.includes("TokenNexus")) el.setAttribute("content", c.replaceAll("TokenNexus", "AI算力站"));
         } })
-        .on("title, body", { text(chunk) {
-          if (chunk.text.includes("TokenNexus") || chunk.text.includes("API API")) {
-            chunk.replace(chunk.text.replaceAll("TokenNexus", "AI算力站").replaceAll("API API", "API"));
+        .on("title, head, body", { text(chunk) {
+          if (chunk.text.includes("TokenNexus") || chunk.text.includes("tokennexus") || chunk.text.includes("API API")) {
+            chunk.replace(chunk.text
+              .replaceAll("www.tokennexus.com", "www.tokenfind.cn")
+              .replaceAll("tokennexus.com", "tokenfind.cn")
+              .replaceAll("TokenNexus", "AI算力站")
+              .replaceAll("API API", "API"));
           }
         } })
         .transform(res);

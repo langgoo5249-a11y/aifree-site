@@ -11,3 +11,4 @@ User-agent: Bytespider
 Allow: /
 Sitemap: https://www.tokenfind.cn/sitemap.xml
 Sitemap: https://www.tokenfind.cn/image-sitemap.xml
+Sitemap: https://www.tokenfind.cn/sitemap-core.xml

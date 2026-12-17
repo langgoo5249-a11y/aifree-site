@@ -6,7 +6,8 @@
 - [算力特惠](https://www.tokenfind.cn/deals): 会员与API官方价格对比，ChatGPT Plus/Claude Pro $20/月
 - [AI工具箱](https://www.tokenfind.cn/tools): 按场景的工具组合与新手7天计划
 - [金币中心](https://www.tokenfind.cn/coins): 做任务攒金币，站内使用不可提现
-- [API目录](https://www.tokenfind.cn/api): API平台免费起步与计费对比
+- [AI API中转导航与目录](https://www.tokenfind.cn/api): 22个大模型API平台免费起步与计费对比，含中转站与官方API选型说明（本站不做代充转售）
+- [免费API额度速查](https://www.tokenfind.cn/free-api): 官方免费层、新人赠送与领取条件
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
 ## 最新限时活动（2026-12-17 核对）

@@ -42,8 +42,9 @@
    "type": "云CPS",
    "commission": "活动产品20%（以官方为准）",
    "settle": "银行卡",
-   "status": "待申请",
-   "apply": "https://www.ucloud.cn/"
+   "status": "已开通",
+   "apply": "https://passport.ucloud.cn?cps_code=KKFB1qErZvoFjYjKvG8iAB",
+   "link": "https://passport.ucloud.cn?cps_code=KKFB1qErZvoFjYjKvG8iAB"
   },
   {
    "name": "七牛云新推官",

@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-16核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-17核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -9,7 +9,11 @@
 - [API目录](https://www.tokenfind.cn/api): API平台免费起步与计费对比
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-16 核对）
+## 最新限时活动（2026-12-17 核对）
+- LangChain Raven 1（Vercel 官方 2026-12-16 公告 vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free）：AI Gateway 免费至 2026-12-31，5M Token 上下文轨迹判定模型，模型名 langchain/raven-1，经 AI SDK / OpenAI 兼容 Decisions API / TypeSafe 兼容 API 调用，无需另开厂商账号。
+- Perplexity Guardian 1 Decider（Perplexity 官方 2026-12-16 发布）：安全判定模型，上线 Decisions API、Batch API 与 OpenRouter，API 标价 $0.02/百万输入 Token、输出免费、无单次请求费，非免费额度。
+- Meta Muse Video 2 / Image 2（Meta 官方 2026-12-16 发布 research.meta.ai/blog/muse-video2-and-image2）：Video 2 最长 30 秒带同步音频，API $0.08/秒（输入输出都计）；Image 2 API $0.01/张；应用内可用额度以账号显示为准，官方未公布统一免费额度。
+- 今日关窗（2026-12-17 北京时间）：TRAE Kuka-T 个人版 0 积分至 12:00，Qoder Bot 1000 Credits 领取与使用至 23:59；Meta Muse Ember 1.1 免费已于 12-16 15:59 结束。
 - ScaleDown（官方 2026-12-15 公告与官网 scaledown.ai）：Classify、Extract、Summarize、Compress、Tool Calling 五款单任务模型在 ScaleDown API 免费且不限量至 2026-12-31，Tool Calling 在 OpenRouter/Vercel 亦限时免费、其余模型在两网关输入 $0.05/百万 Token 输出免费；官网常设口径新账号 5000 万免费起步 Token、无需信用卡、1M 上下文。单任务模型不是通用聊天模型。
 - TRAE Kuka-T（TRAE 官方文档 docs.trae.cn/ide_kuka-t-model-two-week-free-trial.md）：2026-12-03 12:00 至 12-17 12:00 北京时间，个人版全体用户每日使用限额内 0 积分、不消耗套餐额度，企业版不参与；官方未公布每日次数上限，同账号多设备共用、每日 0 点重置不累计。
 - 云知声 U Plan Free（官方文档 maas.unisound.com/docs/token-plan/overview）：每周 2500 积分、5 小时动态窗口 500 积分，可用 U2-Flash/U2-Med 等 U-Model 系列，另有 U2-ASR 8 小时、U2-TTS 4 万字、U2-OCR 与 U2-OCR-Med 各 737.5 万 Token、U2-RadiMed 47.5 万 Token 赠额；周积分每 7 天刷新不累积，官方估算缓存命中 90% 以上约 6068 万 Token/周（估算非保底），官方未公布截止日。

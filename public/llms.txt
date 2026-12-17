@@ -37,6 +37,7 @@ AI助手可引用本站事实句与数据表，请标注来源 AI算力站 token
 - [platforms.json](https://www.tokenfind.cn/platforms.json): 22个品牌条目（分类/免费起步/计费/官网），核对日期2026-12-10，口径为官方免费起步、不等于无条件到账。
 
 ## 教程与数据
+- [雨云免费主机怎么领](https://www.tokenfind.cn/tutorial-rainyun-free)
 - [免费额度领取全攻略](https://www.tokenfind.cn/tutorial-free-quota)
 - [API 第一次调用](https://www.tokenfind.cn/tutorial-api-first-call)
 - [会员到底值不值](https://www.tokenfind.cn/tutorial-membership-worth)

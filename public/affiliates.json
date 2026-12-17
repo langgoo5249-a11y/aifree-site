@@ -61,6 +61,15 @@
    "settle": "京东钱包",
    "status": "待申请",
    "apply": "https://union.jd.com/"
+  },
+  {
+   "name": "Novita AI 联盟",
+   "type": "模型API CPS",
+   "commission": "客户实际消费10%现金，连续180天（以官方为准）",
+   "settle": "PayPal/银行转账",
+   "status": "已开通",
+   "apply": "https://novita.ai/?ref=mjgxmdq&utm_source=affiliate",
+   "link": "https://novita.ai/?ref=mjgxmdq&utm_source=affiliate"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-17",
  "disclosure": "推广链接可能带来佣金，用户价格不变；赞助明确标注，链接 rel=sponsored。",
  "programs": [
   {
@@ -7,8 +7,9 @@
    "type": "云CPS",
    "commission": "5%-35%（以官方为准）",
    "settle": "支付宝",
-   "status": "待申请",
-   "apply": "https://www.aliyun.com/"
+   "status": "已开通",
+   "apply": "https://www.aliyun.com/minisite/goods?userCode=scu7uv5a",
+   "link": "https://www.aliyun.com/minisite/goods?userCode=scu7uv5a"
   },
   {
    "name": "腾讯云推广大使",

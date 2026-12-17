@@ -140,7 +140,7 @@ export default {
       const res = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
       return new HTMLRewriter()
         .on("body", { element(el) { el.append(hubHtml(path), { html: true }); } })
-        .on('meta[name="description"], meta[property="og:description"]', { element(el) {
+        .on('meta[name="description"], meta[property="og:description"], meta[property="og:title"], meta[name="twitter:title"], meta[name="twitter:description"]', { element(el) {
           const c = el.getAttribute("content");
           if (c && c.includes("TokenNexus")) el.setAttribute("content", c.replaceAll("TokenNexus", "AI算力站"));
         } })

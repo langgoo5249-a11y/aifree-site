@@ -88,7 +88,7 @@ function hubHtml(path) {
     .map(([u, t]) => `<a href="${u}">${t}</a>`).join(" · ");
   return `<section class="seo-hub" aria-label="站内导航" style="max-width:1120px;margin:36px auto;padding:22px 18px;background:#fff;border:1px solid #e3e8f5;border-radius:20px;font-family:system-ui,sans-serif">`
     + `<h2 style="margin:0 0 10px;font-size:1.15rem">AI算力站核心入口</h2>`
-    + `<p style="line-height:2;margin:0 0 8px"><a href="/">AI算力站首页</a> · <a href="/free">免费领算力</a> · <a href="/deals">算力特惠</a> · <a href="/tools">AI工具箱</a> · <a href="/coins">金币中心</a> · <a href="/api">API目录</a> · <a href="/tutorials">教程中心</a> · <a href="/downloads">AI工具下载</a> · <a href="/free-api">免费API额度</a> · <a href="/chatgpt-plus">ChatGPT Plus值不值得订</a> · <a href="/claude-guide">Claude使用指南</a> · <a href="/ai-skills">AI技能包</a> · <a href="/ai-video">AI视频工具对比</a></p>`
+    + `<p style="line-height:2;margin:0 0 8px"><a href="/">AI导航与免费算力</a> · <a href="/free">免费领AI算力额度</a> · <a href="/deals">算力特惠</a> · <a href="/tools">AI工具箱</a> · <a href="/coins">金币中心</a> · <a href="/api">AI API中转导航与目录</a> · <a href="/tutorials">AI新手教程中心</a> · <a href="/downloads">AI工具下载大全</a> · <a href="/free-api">免费大模型API额度速查</a> · <a href="/chatgpt-plus">ChatGPT Plus值不值得订</a> · <a href="/claude-guide">Claude使用指南</a> · <a href="/ai-skills">AI技能包</a> · <a href="/ai-video">AI视频工具对比</a></p>`
     + `<h3 style="margin:14px 0 8px;font-size:1rem">热门AI新手教程</h3>`
     + `<p style="line-height:2;margin:0">${tuts} · <a href="/tutorials">全部36篇教程</a></p></section>`;
 }
@@ -140,6 +140,15 @@ export default {
       const res = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
       return new HTMLRewriter()
         .on("body", { element(el) { el.append(hubHtml(path), { html: true }); } })
+        .on('meta[name="description"], meta[property="og:description"]', { element(el) {
+          const c = el.getAttribute("content");
+          if (c && c.includes("TokenNexus")) el.setAttribute("content", c.replaceAll("TokenNexus", "AI算力站"));
+        } })
+        .on("title, body", { text(chunk) {
+          if (chunk.text.includes("TokenNexus") || chunk.text.includes("API API")) {
+            chunk.replace(chunk.text.replaceAll("TokenNexus", "AI算力站").replaceAll("API API", "API"));
+          }
+        } })
         .transform(res);
     }
     return new Response(response.body, {

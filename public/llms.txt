@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-18核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-19核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -10,7 +10,11 @@
 - [免费API额度速查](https://www.tokenfind.cn/free-api): 官方免费层、新人赠送与领取条件
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-18 核对）
+## 最新限时活动（2026-12-19 核对）
+- Gemini Helium（Google 官方 2026-12-18 发布 blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium）：Gemini Hydrogen 后继快速模型，API 输入 $1.50、输出 $7.50 / 百万 Token，1M 上下文，Gemini API / Google AI Studio / Google Antigravity / Gemini for business / Gemini app 推出，AI Pro 与 Ultra 订阅用户可在 Search AI Mode 使用；免费层口径以 AI Studio 项目页显示为准，官方发布文未承诺统一免费额度。
+- AMD Radeon Cloud Token Factory（AMD 官方文档 amd-aim.github.io/radeon-cloud-docs/zh-cn/guides/token-factory）：仅中国站，免费试用与开发服务，OpenAI 兼容 Base URL 为 https://developer.amd.com.cn/radeon/api/v1，API Key 以 rc- 开头，不启动实例、不消耗积分；每日用量以 pts 计量、北京时间 0 点重置，请求与并发按账号和 Key 限流，超限 429；模型由平台选定不定期调整，示例 DeepSeek-V4-Flash；不适合生产环境，禁止转售访问权限。
+- Seedance 2.6（Vercel 官方 2026-12-18 公告 vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway）：ByteDance 视频模型上架 AI Gateway，模型名 bytedance/seedance-2.6，4-30 秒、24 fps、720p/1080p/4K、原生音频，最多 50 个参考素材；付费模型，官方公告未提免费窗口。
+- 已结束（2026-12-18）：QuiverAI Arrow 2.5 在 Vercel AI Gateway 免费窗口结束。
 - QuiverAI Arrow 2.5（Vercel 官方 2026-12-15 公告 vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free）：AI Gateway 免费至 2026-12-18（官方未标注时区），SVG 生成/编辑/矢量化/动画预览模型，131K 上下文，模型名 quiverai/arrow-2.5、最大输出 65,536 Token；同批 Arrow 2.5 Telos（quiverai/arrow-2.5-telos，最大输出 125,000 Token）官方未明确同享免费截止日。
 - Upstage Solar Mini 4.5（Kilo 官方博客 2026-12-14 blog.kilo.ai/p/solar-mini-45-is-free-in-kilo-for）：Kilo 内 2026-12-14 至 12-21 免费，34B MoE、3B 激活、512K 上下文，模型名 upstage/solar-mini-4-5（须确认选免费版）；免费周后 Kilo Gateway 输入 $0.10、输出 $0.40、缓存输入 $0.01 / 百万 Token。
 - Mistral 5 Nano / Flash（Mistral 官方 2026-12-17 发布 mistral.ai/news/mistral-5/）：开源权重预览，Nano 95B 总参数/7B 激活、Flash 422B/24B 激活，与 NVIDIA 及 Nemotron Coalition 合作，Mistral Ecosystem Open-Weight 5 许可（修改版 MIT），权重在 Hugging Face，API 预览价 Flash 输入 $0.21/缓存 $0.025/输出 $0.60、Nano $0.105/$0.0125/$0.30 每百万 Token，权重免费不等于 API 免费。

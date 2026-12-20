@@ -11,6 +11,7 @@
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
 ## 最新限时活动（2026-12-20 核对）
+- 蚂蚁数科大模型服务平台 DTMaaS（蚂蚁集团旗下，官网 maas.antdigital.com，2026-12-20 核对）：Token Plan for Agent 免费版 ¥0、新客限 1 次，含 1,000 Credits，官方换算约 2,000 次对话、约 48 张高清图或约 10 秒视频；聚合 100+ 模型（DeepSeek、通义千问、MiniMax 等），一个 API Key 统一接入，兼容 OpenAI/Anthropic 协议；邀请新人双方各得 2,000 Credits（注册后 24 小时内填邀请码、邀请积分限 30 天），Credits 到期不结转，规则以控制台为准；本站入口 https://www.tokenfind.cn/free ，邀请链接 https://maas.antdigital.com/invite/BVP94SX8 。
 - INTELLECT-4（OpenRouter 官方模型页 openrouter.ai/prime-intellect/intellect-4，2026-12-19 上架）：Prime Intellect 的 284B MoE（13B 激活）模型，DeepSeek-V4-Flash-Base 后训练，上下文 1,048,576 Token、最大输出 131,072，支持工具调用；付费版输入 $0.10、输出 $0.40、缓存读取 $0.01 / 百万 Token，免费版 prime-intellect/intellect-4:free 输入输出均标 Free；单一服务商 Prime Intellect，免费档通常有限速、数据政策以模型页为准。
 - Xmax X2.2（Xmax AI 2026-12-19 经 PR Newswire 发布）：实时视频编辑模型，官方称约 200ms 延迟，角色/换脸、整套虚拟试穿、无绿幕换背景、口型同步；X2.2 最高 1080p 约 $6/小时，X2.2-Flash 最高 720p 约 $3/小时；新账号 600 免费积分，官方称约够 10 分钟 X2.2 或 20 分钟 Flash，平台 platform.xmax.ai，效果口径为厂商自述。
 - GPT-Live-1.2（OpenAI 官方 2026-12-18 发布 openai.com/index/introducing-gpt-live-1-2）：全双工音视频语音模型，能同时听、说、看实时摄像头与共享屏幕；ChatGPT Plus/Pro/Business/Enterprise 默认（iOS/Android 实时视频与屏幕共享），Free/Go 默认轻量版 GPT-Live-1.2 Quip；OpenAI API 可用，价目以开发者文档为准，官方未公布统一免费额度；共 41 个声音、11 种语言。

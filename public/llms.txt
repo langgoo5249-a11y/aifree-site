@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-19核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-20核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -10,7 +10,10 @@
 - [免费API额度速查](https://www.tokenfind.cn/free-api): 官方免费层、新人赠送与领取条件
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-19 核对）
+## 最新限时活动（2026-12-20 核对）
+- INTELLECT-4（OpenRouter 官方模型页 openrouter.ai/prime-intellect/intellect-4，2026-12-19 上架）：Prime Intellect 的 284B MoE（13B 激活）模型，DeepSeek-V4-Flash-Base 后训练，上下文 1,048,576 Token、最大输出 131,072，支持工具调用；付费版输入 $0.10、输出 $0.40、缓存读取 $0.01 / 百万 Token，免费版 prime-intellect/intellect-4:free 输入输出均标 Free；单一服务商 Prime Intellect，免费档通常有限速、数据政策以模型页为准。
+- Xmax X2.2（Xmax AI 2026-12-19 经 PR Newswire 发布）：实时视频编辑模型，官方称约 200ms 延迟，角色/换脸、整套虚拟试穿、无绿幕换背景、口型同步；X2.2 最高 1080p 约 $6/小时，X2.2-Flash 最高 720p 约 $3/小时；新账号 600 免费积分，官方称约够 10 分钟 X2.2 或 20 分钟 Flash，平台 platform.xmax.ai，效果口径为厂商自述。
+- GPT-Live-1.2（OpenAI 官方 2026-12-18 发布 openai.com/index/introducing-gpt-live-1-2）：全双工音视频语音模型，能同时听、说、看实时摄像头与共享屏幕；ChatGPT Plus/Pro/Business/Enterprise 默认（iOS/Android 实时视频与屏幕共享），Free/Go 默认轻量版 GPT-Live-1.2 Quip；OpenAI API 可用，价目以开发者文档为准，官方未公布统一免费额度；共 41 个声音、11 种语言。
 - Gemini Helium（Google 官方 2026-12-18 发布 blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium）：Gemini Hydrogen 后继快速模型，API 输入 $1.50、输出 $7.50 / 百万 Token，1M 上下文，Gemini API / Google AI Studio / Google Antigravity / Gemini for business / Gemini app 推出，AI Pro 与 Ultra 订阅用户可在 Search AI Mode 使用；免费层口径以 AI Studio 项目页显示为准，官方发布文未承诺统一免费额度。
 - AMD Radeon Cloud Token Factory（AMD 官方文档 amd-aim.github.io/radeon-cloud-docs/zh-cn/guides/token-factory）：仅中国站，免费试用与开发服务，OpenAI 兼容 Base URL 为 https://developer.amd.com.cn/radeon/api/v1，API Key 以 rc- 开头，不启动实例、不消耗积分；每日用量以 pts 计量、北京时间 0 点重置，请求与并发按账号和 Key 限流，超限 429；模型由平台选定不定期调整，示例 DeepSeek-V4-Flash；不适合生产环境，禁止转售访问权限。
 - Seedance 2.6（Vercel 官方 2026-12-18 公告 vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway）：ByteDance 视频模型上架 AI Gateway，模型名 bytedance/seedance-2.6，4-30 秒、24 fps、720p/1080p/4K、原生音频，最多 50 个参考素材；付费模型，官方公告未提免费窗口。

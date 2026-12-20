@@ -4,6 +4,15 @@
  "methodology": "官方免费起步口径：注册/新用户/免费层额度，不等于无条件到账；价格额度以各平台官网为准；每月复核，过期条目标注待复核。",
  "platforms": [
   {
+   "category": "聚合平台",
+   "name": "蚂蚁数科大模型服务平台（DTMaaS）",
+   "summary": "蚂蚁集团旗下企业级 MaaS，聚合 100+ 模型，一个 API Key 统一接入，兼容 OpenAI/Anthropic 协议。",
+   "free_start": "新客免费版 ¥0，1,000 Credits（约 2,000 次对话），邀请新人双方各得 2,000 Credits",
+   "billing": "Token Plan 套餐 / 按量",
+   "official_url": "https://maas.antdigital.com/",
+   "verified_at": "2026-12-20"
+  },
+  {
    "category": "国产大模型",
    "name": "DeepSeek 开放平台",
    "summary": "推理与代码强，网页版免费开聊，API 价格亲民。",

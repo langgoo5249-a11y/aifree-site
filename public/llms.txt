@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-20核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-21核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -10,7 +10,10 @@
 - [免费API额度速查](https://www.tokenfind.cn/free-api): 官方免费层、新人赠送与领取条件
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-20 核对）
+## 最新限时活动（2026-12-21 核对）
+- Qoder Ultimate 限免（Qoder 官方论坛 2026-12-16 公告 forum.qoder.com/t/ultimate-tier-limited-time-free-and-60-off/14735）：12月16日至21日 23:59（UTC+8），国际版个人付费订阅者 Pro/Pro+/Ultra（Lite 不含）免费使用 Ultimate 档，活动期所有个人用户 0.8× 计费（官方称 60% off）；免费额度数值官方未公布、以产品内显示为准，今晚关窗。
+- Solar Mini 4.5 临期（Kilo 官方 2026-12-14 公告 blog.kilo.ai/p/solar-mini-45-is-free-in-kilo-for）：Upstage Solar Mini 4.5 在 Kilo 免费至 2026-12-21，须选免费版 upstage/solar-mini-4-5；之后输入 $0.10、输出 $0.40、缓存 $0.01 / 百万 Token。
+- Nebius Builder Program（Nebius 官方条款 nebius.com/builders-terms-and-conditions，2026-12-21 核对）：免费加入，注册并邮箱验证后发 Token Factory $25 与 Tavily $25 推广额度码，90 天过期、不可退款不可转让，仅限开发/研究/实验/学习，不得生产负载或转售；一邮箱一账号。
 - 蚂蚁数科大模型服务平台 DTMaaS（蚂蚁集团旗下，官网 maas.antdigital.com，2026-12-20 核对）：Token Plan for Agent 免费版 ¥0、新客限 1 次，含 1,000 Credits，官方换算约 2,000 次对话、约 48 张高清图或约 10 秒视频；聚合 100+ 模型（DeepSeek、通义千问、MiniMax 等），一个 API Key 统一接入，兼容 OpenAI/Anthropic 协议；邀请新人双方各得 2,000 Credits（注册后 24 小时内填邀请码、邀请积分限 30 天），Credits 到期不结转，规则以控制台为准；本站入口 https://www.tokenfind.cn/free ，邀请链接 https://maas.antdigital.com/invite/BVP94SX8 。
 - INTELLECT-4（OpenRouter 官方模型页 openrouter.ai/prime-intellect/intellect-4，2026-12-19 上架）：Prime Intellect 的 284B MoE（13B 激活）模型，DeepSeek-V4-Flash-Base 后训练，上下文 1,048,576 Token、最大输出 131,072，支持工具调用；付费版输入 $0.10、输出 $0.40、缓存读取 $0.01 / 百万 Token，免费版 prime-intellect/intellect-4:free 输入输出均标 Free；单一服务商 Prime Intellect，免费档通常有限速、数据政策以模型页为准。
 - Xmax X2.2（Xmax AI 2026-12-19 经 PR Newswire 发布）：实时视频编辑模型，官方称约 200ms 延迟，角色/换脸、整套虚拟试穿、无绿幕换背景、口型同步；X2.2 最高 1080p 约 $6/小时，X2.2-Flash 最高 720p 约 $3/小时；新账号 600 免费积分，官方称约够 10 分钟 X2.2 或 20 分钟 Flash，平台 platform.xmax.ai，效果口径为厂商自述。

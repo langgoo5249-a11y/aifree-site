@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-21核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-22核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -10,7 +10,11 @@
 - [免费API额度速查](https://www.tokenfind.cn/free-api): 官方免费层、新人赠送与领取条件
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-21 核对）
+## 最新限时活动（2026-12-22 核对）
+- Claude Opus 5.6 / Sonnet 5.6（Anthropic 2026-12-21 发布，Reuters 与多家媒体同日报道）：API 价不变，Opus 5.6 输入 $4/输出 $20、Sonnet 5.6 输入 $2/输出 $10 每百万 Token，模型 ID claude-opus-5-6 / claude-sonnet-5-6，已上 Claude Platform/AWS/Google Cloud/Microsoft Foundry；Sonnet 5.6 成 Claude 免费档默认模型，12月21日至1月3日符合条件付费套餐用量上限最高 2 倍；免费档额度以账号内显示为准。
+- Voyage AI 免费 Token（官方定价文档 docs.voyageai.com/docs/pricing，2026-12-22 核对）：每账号 voyage-4-large/voyage-4/voyage-4-lite/voyage-context-4/voyage-code-4 与 rerank-3/rerank-3-lite 每模型前 2 亿 Token 免费，voyage-finance-2/voyage-law-2 前 5000 万免费，多模态前 2 亿文本 Token+150B 像素免费；旧模型不送、Batch API 不抵免费额度；用完后 voyage-4 $0.06、voyage-4-lite $0.02、voyage-4-large $0.12 每百万 Token。
+- Bright Data 免费层（官方文档 brightdata.mintlify.app/general/account/billing-and-pricing/free-tier，2026-12-22 核对）：新账号每月 5000 免费 credits 共用池，Web Unlocker/SERP/Web Scraper API 1 credit/次、Scraper Studio 1 credit/页、Browser API 5 credits/MB，每月 1 日重置不结转，代理产品不在免费池内，用完后从预付余额按量扣费。
+- 已结束：Qoder Ultimate 每日限免与 Solar Mini 4.5 在 Kilo 免费均于 2026-12-21 结束。
 - Qoder Ultimate 限免（Qoder 官方论坛 2026-12-16 公告 forum.qoder.com/t/ultimate-tier-limited-time-free-and-60-off/14735）：12月16日至21日 23:59（UTC+8），国际版个人付费订阅者 Pro/Pro+/Ultra（Lite 不含）免费使用 Ultimate 档，活动期所有个人用户 0.8× 计费（官方称 60% off）；免费额度数值官方未公布、以产品内显示为准，今晚关窗。
 - Solar Mini 4.5 临期（Kilo 官方 2026-12-14 公告 blog.kilo.ai/p/solar-mini-45-is-free-in-kilo-for）：Upstage Solar Mini 4.5 在 Kilo 免费至 2026-12-21，须选免费版 upstage/solar-mini-4-5；之后输入 $0.10、输出 $0.40、缓存 $0.01 / 百万 Token。
 - Nebius Builder Program（Nebius 官方条款 nebius.com/builders-terms-and-conditions，2026-12-21 核对）：免费加入，注册并邮箱验证后发 Token Factory $25 与 Tavily $25 推广额度码，90 天过期、不可退款不可转让，仅限开发/研究/实验/学习，不得生产负载或转售；一邮箱一账号。

@@ -11,6 +11,7 @@
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
 ## 最新限时活动（2026-12-25 核对）
+- NVIDIA NIM 开发者免费试用（build.nvidia.com，2026-12-25 核对）：注册 NVIDIA 开发者账号即可免费调用托管模型 API（OpenAI 兼容格式，可调用 DeepSeek、Kimi、GLM 等多家模型），不绑卡；现行规则不是送额度（旧的 1000 免费额度已取消），而是按模型限速、官方不公布数值；条款限内部测试与评估，不能用于生产环境，生产需 AI Enterprise 授权；有用户反馈免费档响应偏慢，适合尝鲜评估。
 - Fireworks 免费训练（官方博客 fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free，2026-12-07 发布、2026-12-25 核对）：Inkling 2 Small 与 GLM-5.3-Flash 免费训练至 2027-01-07，可用编程 Agent 或 Serverless Training API，须用 Training SDK 1.2.44；每账号每模型同时 1 个免费任务、闲置容量可能排队，训练期采样免费，部署与推理按正常价收费。
 - Lovable 移动应用免费积分（官方条款 docs.lovable.dev/promotions/mobile-app-promo-december，2026-12-25 核对）：2026-12-17 15:00 至 12-31 23:59 CET，把移动应用加入尚无移动应用项目的那一条消息最高 20 积分免费，每账号一次，除 Enterprise 外各套餐可用，导入/模板/Remix 项目不参加，后续修改与构建正常扣积分。
 - TRAE 中国版 Kimi-K3.2-Flash 限免（TRAE 官方中文社区 forum.trae.cn/t/topic/616490，2026-12-24 核对）：Day 0 同步接入并向全量用户开放体验；即日起至 2026-12-26 00:00，新注册用户免费体验该模型，升级最新版即可；老用户是否免扣积分官方未写明，以客户端显示为准。

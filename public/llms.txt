@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-25核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-26核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -10,11 +10,13 @@
 - [免费API额度速查](https://www.tokenfind.cn/free-api): 官方免费层、新人赠送与领取条件
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-25 核对）
+## 最新限时活动（2026-12-26 核对）
+- 智谱 ZCode 圣诞 GLM-5.4 礼包（IT之家 2026-12-25 报道、2026-12-26 核对）：每账号可领 1 亿 Token，分两轮，首轮 12-25 21:00、第二轮 12-27 00:00 北京时间，须最新版 ZCode 客户端弹窗领取，每账号每设备限领一次、限量先到先得；限 12-25 23:00 至 12-28 09:00 在 ZCode Start Plan 内使用、逾期失效，不是通用 API 额度，规则以客户端弹窗为准，官方入口 zcode.z.ai。
+- ScaleDown 新账号免费额度（官网 scaledown.ai，2026-12-26 核对）：新账号送 50M 免费 Token、免绑卡，正常价 $0.05/百万 Token、1M 上下文；公司 12-15 公告五款单任务模型（Classify/Extract/Summarize/Compress/Tool Calling）12 月内在自家 API 免费不限量至 12-31，网关上仅 Tool Calling 限时免费；单任务模型不是通用聊天，官网首页当前列四款，以当日名单为准。
 - NVIDIA NIM 开发者免费试用（build.nvidia.com，2026-12-25 核对）：注册 NVIDIA 开发者账号即可免费调用托管模型 API（OpenAI 兼容格式，可调用 DeepSeek、Kimi、GLM 等多家模型），不绑卡；现行规则不是送额度（旧的 1000 免费额度已取消），而是按模型限速、官方不公布数值；条款限内部测试与评估，不能用于生产环境，生产需 AI Enterprise 授权；有用户反馈免费档响应偏慢，适合尝鲜评估。
 - Fireworks 免费训练（官方博客 fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free，2026-12-07 发布、2026-12-25 核对）：Inkling 2 Small 与 GLM-5.3-Flash 免费训练至 2027-01-07，可用编程 Agent 或 Serverless Training API，须用 Training SDK 1.2.44；每账号每模型同时 1 个免费任务、闲置容量可能排队，训练期采样免费，部署与推理按正常价收费。
 - Lovable 移动应用免费积分（官方条款 docs.lovable.dev/promotions/mobile-app-promo-december，2026-12-25 核对）：2026-12-17 15:00 至 12-31 23:59 CET，把移动应用加入尚无移动应用项目的那一条消息最高 20 积分免费，每账号一次，除 Enterprise 外各套餐可用，导入/模板/Remix 项目不参加，后续修改与构建正常扣积分。
-- TRAE 中国版 Kimi-K3.2-Flash 限免（TRAE 官方中文社区 forum.trae.cn/t/topic/616490，2026-12-24 核对）：Day 0 同步接入并向全量用户开放体验；即日起至 2026-12-26 00:00，新注册用户免费体验该模型，升级最新版即可；老用户是否免扣积分官方未写明，以客户端显示为准。
+- TRAE 中国版 Kimi-K3.2-Flash 限免（TRAE 官方中文社区 forum.trae.cn/t/topic/616490，2026-12-24 核对）：Day 0 同步接入并向全量用户开放体验；至 2026-12-26 00:00 已截止，新注册用户免费体验窗口已关，升级最新版即可；老用户是否免扣积分官方未写明，以客户端显示为准。
 - Devin 连 ChatGPT 免费 30 天（Cognition 官方账号 2026-12-23 宣布，领取页 app.devin.ai/chatgpt，2026-12-24 核对）：连接 ChatGPT 账号得最高相当于 Devin Max 套餐的用量、GPT 模型驱动，兑换后 30 天有效、2027-01-03 前兑换；面向 Devin 免费档与新用户，须连接 GitHub，模型用量走自身 ChatGPT 套餐额度，ChatGPT 免费档/Enterprise 支持与否公告未写明，以领取页为准。
 - GLM-5.4 权重开源（智谱 Z.ai 2026-12-23 于 Hugging Face zai-org/GLM-5.4 公开，2026-12-24 核对）：约 754B 参数 Loop Transformer、1M 上下文，SGLang/vLLM/TokenSpeed/Transformers 部署；MXFP8 权重约 780GB、BF16 约 1.5TB，个人自托管门槛高；自定义 GLM-5.4 License 非 MIT，大体量 MaaS 商用有安全审查门槛；官方 API 输入 $1.40/缓存 $0.26/输出 $4.40 每百万 Token 不变。
 - Kimi K3.2 Flash（月之暗面官方博客 kimi.ai/blog/kimi-k3-2-flash，2026-12-22 发布）：首款 Flash 模型，1M Token 上下文、原生图片与视频输入，已上线 Kimi Work/Kimi Code/Kimi.ai/Kimi App（最多 12 小时覆盖全部用户），免费档可用范围以账号内显示为准；API 与开源权重未来几周开放，公布 API 价输入 $0.30/输出 $1.20/缓存命中输入 $0.006 每百万 Token，API 未开前勿按此排生产预算。

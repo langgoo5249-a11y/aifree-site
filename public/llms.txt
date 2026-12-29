@@ -8,6 +8,10 @@
 - [金币中心](https://www.tokenfind.cn/coins): 做任务攒金币，站内使用不可提现
 - [AI API中转导航与目录](https://www.tokenfind.cn/api): 22个大模型API平台免费起步与计费对比，含中转站与官方API选型说明（本站不做代充转售）
 - [免费API额度速查](https://www.tokenfind.cn/free-api): 官方免费层、新人赠送与领取条件
+- [AI API价格表](https://www.tokenfind.cn/ai-api-prices): DeepSeek/通义千问/Kimi/GLM/GPT/Claude/Gemini每百万Token官方单价，2026-12-29核对
+- [DeepSeek vs 通义千问](https://www.tokenfind.cn/deepseek-vs-qwen): API价格、免费额度与用途对比
+- [Kimi vs GLM](https://www.tokenfind.cn/kimi-vs-glm): 长文与代码、单价对比
+- [ChatGPT vs Claude](https://www.tokenfind.cn/chatgpt-vs-claude): Plus/Pro会员同价$20/月，Claude年付$17/月
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
 ## 最新限时活动（2026-12-29 核对）

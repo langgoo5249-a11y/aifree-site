@@ -133,6 +133,10 @@ export default {
     if (host.endsWith(".workers.dev") || path.startsWith("/api/")) {
       headers.set("X-Robots-Tag", "noindex, nofollow");
     }
+    // 旧迁移薄页 noindex：309个platform模板页+旧blog拖累抓取与质量信号，核心52页聚焦收录（可逆，删此段即恢复）
+    if (path.startsWith("/platform/") || (path.startsWith("/blog/") && path !== "/blog/guides")) {
+      headers.set("X-Robots-Tag", "noindex, follow");
+    }
     const isHtml = (headers.get("Content-Type") || "").includes("text/html");
     const hubPath = path.startsWith("/blog/") || path.startsWith("/platform/") || path.startsWith("/tutorial-");
     if (request.method === "GET" && response.status === 200 && isHtml && hubPath) {

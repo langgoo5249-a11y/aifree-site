@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-28核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-29核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -10,7 +10,10 @@
 - [免费API额度速查](https://www.tokenfind.cn/free-api): 官方免费层、新人赠送与领取条件
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-28 核对）
+## 最新限时活动（2026-12-29 核对）
+- E2B 新用户 $100 免费额度（官方定价 e2b.dev/pricing 与计费文档 docs.e2b.dev/billing，2026-12-29 核对）：Hobby 档 $0/月，新用户一次性 $100 使用额度（非每月），10 并发沙箱、单会话最长 1 小时、最高 8 vCPU/8 GiB 内存/10 GiB 磁盘，按秒计费扣额度；部分账号须一次性付 $5 卡验证、转为使用额度不退款，额度用完且无支付方式项目被拦停。
+- Modal Starter 每月 $30 免费算力（官方 modal.com/resources/best-free-cloud-gpu-tiers，2026-12-29 核对）：Starter $0 月费、每月 $30 算力额度用于 GPU/CPU/内存 Functions 与 Sandboxes，3 席位、10 GPU 并发；跑 GPU 须绑有效支付方式，超出按秒扣费建议设预算上限；$30 只抵算力不抵 Model API Token 费，Model API 从第一笔请求按 Token 计费。
+- 12月31日集中到期只剩 2 天（2026-12-29 核对）：微信小程序成长计划 10 亿 Token 报名、SCNet 新客 1000 万 Token、七牛 Conatus 每日 1 亿 Token、腾讯 TokenHub 新人包领取、Kimi K2 退役均在 12-31；Inception Mercury 已于 12-28 停服。
 - 微信小程序成长计划二期（腾讯云开发 CloudBase 官方文档 docs.cloudbase.net/ai/ai-inspire-plan，2026-12-28 核对）：二期 2026-07-01 至 12-31 截止报名，成功报名得 AI 资源包 Token 10 亿 + 图片生成 10 万张，自申请成功起 6 个月有效，文本模型 hy4-flash/hy4/deepseek-v4.1-flash/deepseek-v4.1-flash-1017；一个小程序账号只能参与一次，领后不支持换腾讯云账号与云开发环境；12-24 起来源治理，仅限小程序基础库、小程序调用云函数/云托管、云开发控制台三类来源，其他来源不扣免费额度、改扣套餐或调用失败，不是通用 API Key。报名走微信公众平台「行业能力 → 小程序成长计划」。
 - 国家超算互联网 SCNet 新客 1000 万 Token（官方活动页 scnet.cn/home/subject/maas，2026-12-28 核对）：活动期 2026-08-13 至 12-31 23:59，仅活动期间新注册用户，注册即享 1000 万 Token（GLM-5.3-Flash、1024K 上下文）、实时到账、到账后 30 天有效、每账号限领 1 次、总量有限；官方规则写明赠送 Token 用完自动扣减现金余额，不想扣费须在用完前停用；新客首单 0.10 元量包为付费包（6 款合计限购 1 次、每天 10:00、最高 1 亿 Token），与免费包分开。
 - Inception Mercury API 关停（官方 docs.inceptionlabs.ai/support/wind-down，2026-12-28 核对）：API 与平台控制台完整可用至 2026-12-28，之后 API 请求停止服务、平台与提交数据不可访问；还在调 api.inceptionlabs.ai 的须在今天导出请求日志/账单/发票并迁走，官方未写时区。

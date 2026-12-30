@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-29核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-30核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -14,7 +14,11 @@
 - [ChatGPT vs Claude](https://www.tokenfind.cn/chatgpt-vs-claude): Plus/Pro会员同价$20/月，Claude年付$17/月
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-29 核对）
+## 最新限时活动（2026-12-30 核对）
+- Fish Audio S3 Pro + Transcribe 2 Pro 免费至 2026-12-31（Vercel 官方更新日志 vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free，2026-12-30 核对）：两模型在 Vercel AI Gateway 作为上线优惠免费，一把 Key 调用、无需另开 Fish Audio 账号；另有 fish-audio/s3-pro-free 慢速免费端点无延迟/可用性保证，只适合批处理；S3 Pro 按 UTF-8 字节计文本。
+- MAGI-2 权重公开（官方模型卡与代码仓 github.com/SandAI-org/MAGI-2，2026-12-30 核对）：482B 参数（激活约 27B）、音视频一次生成、权重约 965GB，推理需 8 张约 240GB 显存 GPU；MAGI Model Community License 1.0 非商用免费，商用（含公司内部评估）须书面授权，不得用输出训练其他模型。
+- MOSS-MOVA-1.1 已收费（官方文档 platform.moss.cn/en/docs/models/moss-mova-1.1，2026-12-30 核对）：480p 0.50 元/秒（10 积分/秒）、768p 0.90 元/秒（18 积分/秒），4–15 秒带同步声音、水印可关；限时 0 积分口径已失效。12月31日集中到期只剩 1 天：微信小程序 10 亿 Token 报名、SCNet 新客 1000 万、七牛每日 1 亿、腾讯 TokenHub 新人包。
+- E2B/Modal 等 2026-12-29 条目见下。
 - E2B 新用户 $100 免费额度（官方定价 e2b.dev/pricing 与计费文档 docs.e2b.dev/billing，2026-12-29 核对）：Hobby 档 $0/月，新用户一次性 $100 使用额度（非每月），10 并发沙箱、单会话最长 1 小时、最高 8 vCPU/8 GiB 内存/10 GiB 磁盘，按秒计费扣额度；部分账号须一次性付 $5 卡验证、转为使用额度不退款，额度用完且无支付方式项目被拦停。
 - Modal Starter 每月 $30 免费算力（官方 modal.com/resources/best-free-cloud-gpu-tiers，2026-12-29 核对）：Starter $0 月费、每月 $30 算力额度用于 GPU/CPU/内存 Functions 与 Sandboxes，3 席位、10 GPU 并发；跑 GPU 须绑有效支付方式，超出按秒扣费建议设预算上限；$30 只抵算力不抵 Model API Token 费，Model API 从第一笔请求按 Token 计费。
 - 12月31日集中到期只剩 2 天（2026-12-29 核对）：微信小程序成长计划 10 亿 Token 报名、SCNet 新客 1000 万 Token、七牛 Conatus 每日 1 亿 Token、腾讯 TokenHub 新人包领取、Kimi K2 退役均在 12-31；Inception Mercury 已于 12-28 停服。

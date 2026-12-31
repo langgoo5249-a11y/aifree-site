@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-30核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-31核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -14,7 +14,10 @@
 - [ChatGPT vs Claude](https://www.tokenfind.cn/chatgpt-vs-claude): Plus/Pro会员同价$20/月，Claude年付$17/月
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-30 核对）
+## 最新限时活动（2026-12-31 核对）
+- 七牛云 Conatus 已延期至 2027-01-31 23:59（官方活动页 qiniu.com/ai/free-models/conatus-2026，2026-12-31 核对）：实名认证每日 1 亿 Token，任意一笔大于 100 元已到账充值（多笔不累计）升至每日 10 亿；qiniu/conatus-free，1M 上下文、128K 最大输出，工具调用/深度思考/结构化输出；输入+输出计量、缓存输入也计，每日 00:00 重置不结转，同账号所有 Key 共享；额度用尽直接报错、不扣余额不自动转付费；底层模型官方不公开。此前 12-31 截止口径已失效。
+- 2026-12-31 今天最后一天：微信小程序成长计划 10 亿 Token 报名（仅小程序内用）、腾讯云 TokenHub 新人包每模型 100 万 Token 领取（已领有效期 1 年）、SCNet 新客 1000 万、Fish Audio 两语音模型在 Vercel AI Gateway 免费、Lovable 最高 20 积分、ScaleDown 12 月限免；Kimi K2 系列月底退役迁 K3。
+- 硅基流动旧版 API Key 明天失效（2026-12-10 公告口径，2026-12-31 核对）：2026-12-09 20:00 前在 siliconflow.cn 创建的旧版 Key 未轮换将于 2027-01-01 统一失效清理；先在 cloud.siliconflow.cn 新建新版、替换验证后再删旧 Key；siliconflow.com 与 tokenplus.cn 不受影响。
 - Fish Audio S3 Pro + Transcribe 2 Pro 免费至 2026-12-31（Vercel 官方更新日志 vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free，2026-12-30 核对）：两模型在 Vercel AI Gateway 作为上线优惠免费，一把 Key 调用、无需另开 Fish Audio 账号；另有 fish-audio/s3-pro-free 慢速免费端点无延迟/可用性保证，只适合批处理；S3 Pro 按 UTF-8 字节计文本。
 - MAGI-2 权重公开（官方模型卡与代码仓 github.com/SandAI-org/MAGI-2，2026-12-30 核对）：482B 参数（激活约 27B）、音视频一次生成、权重约 965GB，推理需 8 张约 240GB 显存 GPU；MAGI Model Community License 1.0 非商用免费，商用（含公司内部评估）须书面授权，不得用输出训练其他模型。
 - MOSS-MOVA-1.1 已收费（官方文档 platform.moss.cn/en/docs/models/moss-mova-1.1，2026-12-30 核对）：480p 0.50 元/秒（10 积分/秒）、768p 0.90 元/秒（18 积分/秒），4–15 秒带同步声音、水印可关；限时 0 积分口径已失效。12月31日集中到期只剩 1 天：微信小程序 10 亿 Token 报名、SCNet 新客 1000 万、七牛每日 1 亿、腾讯 TokenHub 新人包。

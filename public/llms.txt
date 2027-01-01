@@ -1,5 +1,5 @@
 # AI算力站 (tokenfind.cn)
-> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2026-12-31核对，价格额度以各平台官网为准，只指引官方渠道。
+> 免费领AI算力额度、便宜买会员和API、AI工具箱、金币任务。数据2027-01-01核对，价格额度以各平台官网为准，只指引官方渠道。
 
 ## 核心页面
 - [免费领算力](https://www.tokenfind.cn/free): 12个平台官方免费额度入口与领取步骤，含限时活动
@@ -14,7 +14,10 @@
 - [ChatGPT vs Claude](https://www.tokenfind.cn/chatgpt-vs-claude): Plus/Pro会员同价$20/月，Claude年付$17/月
 - [个人中心](https://www.tokenfind.cn/account): 金币账本与订单
 
-## 最新限时活动（2026-12-31 核对）
+## 最新限时活动（2027-01-01 核对）
+- 微信小程序成长计划三期今日新开（腾讯云开发 CloudBase 官方文档 docs.cloudbase.net/ai/ai-inspire-plan，2027-01-01 核对）：2027-01-01 至 2027-06-30，文本模型 10 亿 Token、生图 10 万张与二期相同，新增视频模型 14 亿 Token（pixverse-video-v7，须在计划页单独领取、不自动发放）；AI 资源包自申请成功起 6 个月有效，一个小程序账号只能参加一次、二期已领不能再领；额度仅限小程序基础库/小程序调用云函数或云托管/云开发控制台三类来源，不是通用 API Key，单次文本输入超 50k Token 触发风控停服。报名：微信公众平台「行业能力 → 小程序成长计划」。
+- SCNet 新客 1000 万 Token 延期至 2027-02-28（官方活动页 scnet.cn/home/subject/maas/index.html 规则原文，2027-01-01 核对）：活动期 2026-08-13 至 2027-02-28 23:59，此前 12-31 截止口径作废；活动期间新注册用户免费领 GLM-5.3-Flash 1000 万 Token，每账号 1 次、实时到账、30 天有效，总量有限；赠送额度用尽后继续调用自动扣现金余额，先设用量上限。
+- 2026-12-31 已到期：腾讯云 TokenHub 新人包领取（已领每模型 100 万 Token 有效期 1 年照旧）、Fish Audio 两模型 Vercel AI Gateway 上线免费、Lovable 最高 20 积分、ScaleDown 12 月限免、Raven 免费期；Kimi K2 系列月底退役迁 K3。硅基流动 siliconflow.cn 2026-12-09 20:00 前旧版 API Key 未轮换的 2027-01-01 起统一失效，401 先新建新版替换，siliconflow.com/tokenplus.cn 不受影响。Sybil 免费至北京时间 2027-01-02 01:00、七牛 Conatus 每日 1 亿至 2027-01-31 仍有效。
 - 七牛云 Conatus 已延期至 2027-01-31 23:59（官方活动页 qiniu.com/ai/free-models/conatus-2026，2026-12-31 核对）：实名认证每日 1 亿 Token，任意一笔大于 100 元已到账充值（多笔不累计）升至每日 10 亿；qiniu/conatus-free，1M 上下文、128K 最大输出，工具调用/深度思考/结构化输出；输入+输出计量、缓存输入也计，每日 00:00 重置不结转，同账号所有 Key 共享；额度用尽直接报错、不扣余额不自动转付费；底层模型官方不公开。此前 12-31 截止口径已失效。
 - 2026-12-31 今天最后一天：微信小程序成长计划 10 亿 Token 报名（仅小程序内用）、腾讯云 TokenHub 新人包每模型 100 万 Token 领取（已领有效期 1 年）、SCNet 新客 1000 万、Fish Audio 两语音模型在 Vercel AI Gateway 免费、Lovable 最高 20 积分、ScaleDown 12 月限免；Kimi K2 系列月底退役迁 K3。
 - 硅基流动旧版 API Key 明天失效（2026-12-10 公告口径，2026-12-31 核对）：2026-12-09 20:00 前在 siliconflow.cn 创建的旧版 Key 未轮换将于 2027-01-01 统一失效清理；先在 cloud.siliconflow.cn 新建新版、替换验证后再删旧 Key；siliconflow.com 与 tokenplus.cn 不受影响。
